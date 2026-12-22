@@ -16,3 +16,5 @@ Para Eventos, ler docs/product/campaigns.md e docs/architecture/campaign-engine.
 Para Analytics e delegação, testar mesmo ator em dois clubes, revogação, convites, escalada, isolamento de métricas/denúncias, dedupe, coortes, filtros e estados, sem alegar testes não executados.
 
 ADR 0008: testar duas navegações sem sobreposição, retorno/foco/scroll, ausência de principal, interesses não contam torcida, filtrar público/privado em dois clubes, match dedup, palpite após início/correção e alertas opt-in.
+
+ADR 0009: testar estado manual, cobertura/atraso/correção, identidade e dedup, orientação espacial e limites, seleção de atleta atualizando painel/camada, acessibilidade, sem PNG solto, sem dados ausentes como zero.

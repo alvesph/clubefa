@@ -10,3 +10,5 @@ Leia docs/engineering/operations.md, docs/architecture/overview.md e ADRs. Escol
 Para integrações de Agenda, leia docs/architecture/sports-integrations.md. Avalie quotas/custo, freshness, indisponibilidade, reprocessamento e backoff sem bloquear leitura da Agenda.
 
 Para analytics, leia docs/architecture/product-analytics.md: separar produto de OpenTelemetry técnico, cardinalidade, lag/erro/volume/custo, retenção, reprocessamento e agregação; worker simples antes de adotar mensageria/warehouse.
+
+ADR 0009: leia docs/architecture/match-data-and-analysis.md; avaliar custo total, quotas, freshness e budget; ingestão por match/lote, reconciliação e backoff, post-match agregação proporcional. Sem API paga, GPU ou stack nova no MVP.

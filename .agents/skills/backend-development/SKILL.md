@@ -18,3 +18,5 @@ Para Eventos, ler docs/product/campaigns.md e docs/architecture/campaign-engine.
 Para analytics e staff, leia docs/architecture/product-analytics.md e docs/product/roles.md. Contratos/eventos allowlist versionados, autoridade backend para domínio, dedupe, rollups e distincts corretos, permissão local e global separadas, revogação; sem infraestrutura extra.
 
 Leia docs/architecture/explore-and-predictions.md para Explorar/Jogos; projeção pública sem bypass de tenant, match canônico, ClubSupport/UserInterest/MatchFollow separados, ScorePrediction privado/idempotente com cutoff e apuração no backend.
+
+ADR 0009: leia docs/architecture/match-data-and-analysis.md. MVP manual, sem API externa; futuro match canônico, provenance/freshness/capabilities, ingestão compartilhada, validação de identidade e versões; análise pós-jogo opcional por dataset, sem tracking/infra antecipados.

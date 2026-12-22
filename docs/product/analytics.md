@@ -36,3 +36,6 @@ Coletar dados de exposição/posição/versão da ordenação desde o início do
 
 ## Explorar e Jogos
 Distinguir torcida, interesse editorial, acompanhamentos, palpites gratuitos e associação; não misturar com engajamento positivo de publicação. Monitorar exposição/origem (global ou perfil), CTR/engajamento por exposição, descoberta de clubes e cobertura de conteúdos, acompanhamentos e conversão a torcida apenas como métricas candidatas agregadas. Não expor preferências/palpites individuais, separar contagem de partidas por identidade canônica, registrar evento mínimo e rankingVersion. Ver [Explorar](explore.md) e ADR 0008.
+
+## Central da partida (futuro)
+Medir abertura de detalhe, utilização de acompanhamento, retorno durante/após partida e, quando existir análise pós-jogo, seleção de atleta/camada e adoção agregada. Análise esportiva não é analytics de torcida nem telemetria técnica. Sem coletar coordenadas brutas ou saúde/treino de atleta no pipeline de product analytics; não confundir acerto de palpite com métrica de jogador. Definições e instrumentação somente na fase correspondente (ADR 0009).

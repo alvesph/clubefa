@@ -50,3 +50,6 @@ Analytics como domínio lógico modular de ingestão, catálogo de métricas e l
 
 ## Explorar e Jogos globais
 Projeções de Feed/Agenda/Campaigns/Clubs de conteúdo público, não domínios de autoria ou permissão global. ClubSupport distinto de UserInterest/MatchFollow/ClubMembership; ScorePrediction gratuito por partida canônica. Monólito modular, reutilizar dados/contratos, sem portal de notícias, ML ou nova infraestrutura agora. Ver [arquitetura](explore-and-predictions.md).
+
+## Evolução de dados esportivos
+ADR 0009: MVP Agenda manual sem API, modelo de identidade/proveniência preparado; após base, ingestão central por partida/lote para placar quase em tempo real se cobertura/custo/licença aprovados. Análise interativa pós-jogo como read model opcional posterior de dados de escalação, eventos, estatísticas e resumos espaciais, distinta de Product Analytics. Sem provider, GPU, streaming ou código adiantado. Ver [dados de partidas](match-data-and-analysis.md).

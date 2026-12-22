@@ -42,3 +42,6 @@ Quatro destinos: Explorar (compass), Jogos (calendar-days), Meu clube (shield ou
 Global: AppBar → filtros compactos → cards públicos/partidas → [Explorar | Jogos | Meu clube | Perfil].
 Clube: AppBar com Voltar → perfil completo na Home ou cabeçalho compacto nas internas → conteúdo → [Início | Agenda | Memorial | Elenco | Eventos?].
 Apenas uma barra ativa; rótulo selecionado comunica a aba, títulos funcionais necessários à acessibilidade/ações permanecem. Conceito visual aprovado em chat, não há novo PNG neste commit.
+
+## Central da partida (ADR 0009)
+Jogo global ou card no Explorar abre o mesmo detalhe canônico. Placar manual no MVP; prioridade quase em tempo real depois da base, sem API agora. Acompanhar/alertas continuam opt-in e palpites gratuitos; análise pós-jogo posterior com campo interativo e seleção de jogador apenas quando dados/licença permitirem. Retorno ao contexto anterior, sem nova aba inferior. Ver [Central da partida](match-analysis.md).

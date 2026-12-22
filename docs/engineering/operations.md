@@ -17,3 +17,6 @@ Integração futura não pode bloquear leitura pública. Medir última atualiza�
 
 ## Analytics de produto
 Separar dados de produto de sinais técnicos OpenTelemetry; monitorar ingestão, atraso, erro, volume/custo, expiração e job de agregação. Sem dados pessoais/IDs de alta cardinalidade em métricas operacionais. Adotar worker simples inicialmente e avaliar filas/warehouse só por baseline medido. Ver docs/architecture/product-analytics.md.
+
+## Freshness de placares e análise pós-jogo (futuro)
+Medir atraso origem→persistência→UI, cobertura por conjunto, p95 e custo por partida/janela, quota, 429/retry, correções e duplicação de alertas. SLO apenas após baseline do fornecedor, budget e kill switch antes de ativar. Modelo de consumo central por match/lote; cache e agregado pós-jogo sem payload cru de tracking para cada usuário. Separar sinais técnicos e adoção de feature dos dados esportivos. ADR 0009: sem chamadas externas/infra nova no MVP. Ver docs/architecture/match-data-and-analysis.md.

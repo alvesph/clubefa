@@ -5,6 +5,7 @@ Plataforma de engajamento para clubes de futebol, com foco inicial em clubes de 
 ## Antes de implementar
 - [AGENTS.md](AGENTS.md): regras obrigatórias para agentes e colaboradores.
 - [Visão e escopo](docs/product/vision.md)
+- [Central da partida e análise pós-jogo](docs/product/match-analysis.md)
 - [Explorar, Jogos e Meu clube](docs/product/explore.md)
 - [Home e Mural](docs/product/home-feed.md)
 - [Agenda — torcedor e administração](docs/product/agenda.md)
@@ -17,6 +18,8 @@ Plataforma de engajamento para clubes de futebol, com foco inicial em clubes de 
 - [Navegação mobile](docs/design/mobile-shell.md)
 - [Referências visuais](assets/references/README.md)
 - [Arquitetura](docs/architecture/overview.md)
+- [Dados de partidas e análise](docs/architecture/match-data-and-analysis.md)
+- [ADR 0009 — Placares e análise pós-jogo](docs/adr/0009-match-freshness-and-post-match-analysis.md)
 - [Integrações esportivas](docs/architecture/sports-integrations.md)
 - [Pessoas e vínculos esportivos](docs/architecture/people-affiliations.md)
 - [Motor de campanhas](docs/architecture/campaign-engine.md)

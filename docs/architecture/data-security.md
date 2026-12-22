@@ -38,3 +38,6 @@ ClubStaffAssignment representa capacidade local, não associação; ClubStaffInv
 
 ## Explorar global e palpites
 Leitura transversal limitada a DTOs públicos elegíveis; não desativar tenant filters de dados privados, autoria de cada objeto validada. Toda ação de clube usa tenant de origem (ex. sócio A não comenta B). Preferências, acompanhamento e palpites escopados ao usuário autenticado; cache segregado e sem lista individual para clubes. Palpite único por partida canônica e usuário, cutoff/status no servidor, resultados de fonte autorizada, transações e idempotência. Sem entidade financeira/aposta. Testar despublicação/URL direta, ID falsificado, cruzamento de tenant, alteração concorrente após início e revogação de alertas. Ver docs/architecture/explore-and-predictions.md.
+
+## Central da partida e dados táticos
+Validar relação canônica match/equipe/atleta/fonte, status, publicação, visibilidade, licença e entitlement futuro em backend; não expor tracking bruto, credenciais ou dados pessoais/saúde/treino privado de atletas. Cache/versionamento e invalidação de dados corrigidos, quotas e budget no worker de provedor, nunca acesso direto pelo app. MVP sem API. Ver docs/architecture/match-data-and-analysis.md e ADR 0009.

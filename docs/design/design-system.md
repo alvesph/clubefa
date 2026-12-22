@@ -112,3 +112,17 @@ Ler [Explorar](../product/explore.md), [shell](mobile-shell.md) e ADR 0008. Não
 | PredictionHistoryItem | partida, palpite próprio, resultado confirmado opcional e status, sem dados de terceiros |
 
 Novos componentes/variantes são contratos propostos a validar. Tema light/Dracula, sem gradient/background decorativo, menus/labels mínimos, controles acessíveis. Títulos de detalhe realmente informativos continuam permitidos.
+
+## Central da partida e análise pós-jogo (futuro)
+Consultar [Central da partida](../product/match-analysis.md), ADR 0009. Sem nova aba inferior; abrir detalhe contextual com Voltar, título funcional/placar compacto, segmentos internos só quando dados disponíveis. Não usar PNG solto como mapa/escalação; visualização renderizada de dados, toque e lista alternativa selecionam jogador, painel atualiza métricas e mapa com mesmo contexto. Tema light/Dracula e paleta/legenda acessíveis, teclado/leitor de tela/contraste, escala e estado de dados. Não implementar nesta fase.
+| Componente candidato | Contrato visual |
+|---|---|
+| MatchDetailHeader / ScoreFreshness | equipes, placar opcional, estado, última atualização/atraso, sem selo ao vivo enganoso |
+| MatchTimeline | sequência de eventos publicados, correções, tempo/período, estados sem cobertura |
+| LineupPitch | campo responsivo renderizado, posições nominais e titulares/reservas, seleção de atleta via mapa ou lista |
+| TacticalPitch / SpatialLayer | dados estruturados agregados, tipo de dado, equipe/atleta/recorte, orientação/legenda/unidade/cobertura; heatmap eventos distinto de tracking |
+| PlayerMatchDetail | painel contextual ao selecionar atleta, nome/posição/camisa, minutos/substituição, métricas e período disponíveis, sem perfil avançado obrigatório |
+| MatchStatsComparison | métricas por equipe/atleta, unidades/denominador, tabela acessível, cobertura parcial |
+| MatchAnalysisAvailability | ausência/atraso/parcial/processamento real/erro/versão atualizada; não mostrar dado ausente como zero |
+
+Reusar MatchCard/MatchScoreCard, primitives, AppShell e tokens. Sem escalação inventada ou gráfico animado sem dados, sem biblioteca gráfica nova antes de validar desempenho e acessibilidade.

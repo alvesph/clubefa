@@ -16,3 +16,5 @@ Para Eventos, ler docs/product/campaigns.md e docs/architecture/campaign-engine.
 Validar delegação por tenant, convites/expiração, revogação, menor privilégio, acesso direto e separação de operação global. Moderador não herda Insights. Revisar ingestão, cache/rollup, export e PII conforme docs/product/roles.md e docs/architecture/product-analytics.md.
 
 Explorar global não é superadmin: validar visibilidade e tenant do objeto, preferências/palpites privados, cache por usuário, notificação opt-in, cutoff e eventos minimizados conforme docs/architecture/explore-and-predictions.md.
+
+ADR 0009: validar fonte/direitos, publicação, match/equipe/atleta, cache/autorização/entitlement, sem raw tracking/PII de atletas ou segredo no app. Nenhum provedor externo no MVP.

@@ -48,3 +48,6 @@ Ler docs/product/analytics.md, docs/architecture/product-analytics.md, docs/prod
 
 ## Explorar e Jogos
 Ler docs/product/explore.md, docs/architecture/explore-and-predictions.md e ADR 0008. Explorar é descoberta de todos os clubes com conteúdo público, não só interesses; não criar feed jornalístico ou novo nome. Perfil do clube mantém Torcer/Seja sócio, sem Seguir. Apoio declarado, interesse, partida acompanhada e associação são distintos; não inflar torcida. Meu clube atalho opcional ao principal, sem exigir torcida. Palpites gratuitos, sem apostas, com identidade canônica, cutoff backend, privacidade e apuração final proposta. Testar acesso público/privado cross-tenant e dados pessoais. Sem implementar antecipadamente.
+
+## Central da partida e análise futura
+Ler docs/product/match-analysis.md, docs/architecture/match-data-and-analysis.md e ADR 0009. MVP Agenda manual sem consumo de API externa nem contratação; priorizar placares oportunos somente após base e gate de fornecedor/cobertura/licença/custo. Análise interativa pós-jogo posterior, dados estruturados, seleção de atleta, distinguir escalação/eventos/tracking; sem PNG solto ou métricas inventadas, sem nova aba inferior, sem GPU/pipeline antecipado. Não misturar análise esportiva com product analytics. Preparar contratos/identidade sem implementar feature fora da fase.

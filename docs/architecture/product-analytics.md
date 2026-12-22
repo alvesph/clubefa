@@ -26,3 +26,5 @@ Inicial: monólito modular, PostgreSQL e worker/cron, sem Kafka, ClickHouse, ser
 
 ## Descoberta global
 ADR 0008 distingue suporte, interesses, acompanhamento e palpite. Candidatos: content_interest_changed, match_follow_changed, score_prediction_saved/settled e notification_preference_changed após sucesso do backend. Não registrar valor do palpite, preferências detalhadas ou listas individuais. Usar origem global/clube, conteúdo e tenant de origem validados, rankingVersion e posição; nunca tratar tela global como autorização global. Eventos analíticos não substituem voto, preferência ou palpite. Definição de torcida conforme ClubSupport/ClubMembership; excluir outras ações.
+
+ADR 0009 diferencia dados esportivos (Agenda/MatchAnalysisReadModel), product analytics (adoção agregada, eventos candidatos match_detail_opened, post_match_analysis_opened, analysis_player_selected sem PII ou payload tático) e observabilidade (freshness, custo, erros, lag). Sem instrumentar recurso inexistente ou usar analytics como fonte de placar/posição.

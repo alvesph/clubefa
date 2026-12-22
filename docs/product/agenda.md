@@ -41,3 +41,6 @@ Datas públicas de campanhas participativas são projeção do domínio Campanha
 
 ## Jogos globais (ADR 0008)
 Aba Jogos consolida partidas/resultados publicados de todos os clubes, usa mesma fonte da Agenda, permite destacar partidas acompanhadas e interesses de jogos por clube sem declarar torcida. Acompanhar não é notificação automática nem Torcer. Reusar MatchCard/ScoreCard; garantir identidade canônica confirmada de jogo entre clubes, nunca deduplicar por nome/data apenas. Palpites gratuitos separados do resultado oficial, conforme [Explorar](explore.md), sem apostar. Sem fornecedor ou placar ao vivo antecipado.
+
+## Central da partida e evolução de placar (ADR 0009)
+Detalhe de jogo reutilizado na Agenda, Jogos, Explorar e Home. No MVP dados manuais, sem API. Após base priorizar placares quase em tempo real com atualização e cobertura honestas, sem promessa até validar fornecedor. Análise interativa pós-jogo futura, não nova aba inferior; seleção de atleta, mapa renderizado de dados, estatísticas disponíveis, sem PNG estático. Ver [Central da partida](match-analysis.md).

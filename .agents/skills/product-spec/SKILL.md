@@ -18,3 +18,5 @@ Para Eventos, ler docs/product/campaigns.md e docs/architecture/campaign-engine.
 Para Analytics e níveis de acesso, ler docs/product/analytics.md e docs/product/roles.md; manter métricas com definições, escopos, regras de privacidade e papéis predefinidos, pendências explícitas.
 
 Explorar é descoberta pública transversal, sem portal jornalístico; leia docs/product/explore.md e ADR 0008. Manter torcida/interesse/acompanhamento/associação distintos, regra de palpites sem dinheiro e pendências explícitas.
+
+ADR 0009: MVP manual sem API; priorizar placar oportuno após base e análise interativa pós-jogo como etapa posterior. Validar cobertura, licenças, custo, regras e flags antes de implementar; nenhum preço premium ou fornecedor aprovado.
