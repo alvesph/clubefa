@@ -10,3 +10,5 @@ Leia docs/design/design-system.md e docs/design/tokens.proposed.json antes de al
 Para Agenda, ler docs/product/agenda.md e composições de calendário no Design System; reusar MatchCard da Home, manter SyncStatus e origem de integração exclusivamente na administração.
 
 Ao trabalhar em navegação mobile ou Memorial, consultar docs/design/mobile-shell.md e docs/product/memorial.md. Preservar shell, busca única, viewer acessível e classificação/proveniência/autorizações; não duplicar componentes, dados ou registros.
+
+Ao trabalhar no Elenco, ler docs/product/squad.md e docs/architecture/people-affiliations.md. Preservar lista vertical e shell, identidade estável, vínculo temporal por clube/equipe, governança e testes cross-tenant; perfil avançado/estatísticas são futuros.

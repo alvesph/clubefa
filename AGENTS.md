@@ -38,3 +38,6 @@ Esta é a base documental canônica em docs/ai. Leia docs/engineering/branch-wor
 4. Rodar checks disponíveis e testar casos negativos, inclusive cross-tenant. Não alegar testes não executados.
 5. Atualizar docs/ADRs quando aprovado; descrever decisões, limitações, riscos e comandos realmente executados no PR.
 6. Entregar via branch/PR pequeno. Não iniciar próxima fase sem aceite da atual.
+
+## Elenco
+Ler docs/product/squad.md e docs/architecture/people-affiliations.md; lista vertical de um integrante por linha com PersonListItem e variantes. Identidade de pessoa separada de clube/vínculo/conta, histórico temporal e isolamento; não criar login, estatística ou perfil avançado sem aprovação.

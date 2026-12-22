@@ -38,3 +38,6 @@ Começar com ambientes dev/test e piloto; simplificar deploy e custo. Adicionar 
 
 ## Memorial
 Domínio Memorial mantém registros tipados, relações autorizadas no tenant e precisão/ fonte de data histórica. Coleções Memórias são projeção curada de registros publicados; não duplicar acervo. Relacionar estrelas e conquistas publicadas conforme configuração explícita. Modelo definitivo/armazenamento de mídia pendentes; ver docs/product/memorial.md.
+
+## Elenco e identidade esportiva
+Domínio de pessoas/vínculos distingue Person, Club, Squad, ClubAffiliation e UserAccount; governança de identidade global e autorização escopada ao próprio clube. Preparar trajetória e vínculo com Memorial, sem construir conta social ou provedor de estatísticas antecipadamente. Ver docs/architecture/people-affiliations.md.

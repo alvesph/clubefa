@@ -10,3 +10,5 @@ Leia docs/architecture/overview.md, docs/architecture/data-security.md, docs/pro
 Para Agenda, leia docs/architecture/sports-integrations.md e docs/product/agenda.md. Implemente manual primeiro; normalize provedores no backend, preserve IDs e override, teste duplicatas, status separados e autorização de sincronização.
 
 Ao trabalhar em navegação mobile ou Memorial, consultar docs/design/mobile-shell.md e docs/product/memorial.md. Preservar shell, busca única, viewer acessível e classificação/proveniência/autorizações; não duplicar componentes, dados ou registros.
+
+Ao trabalhar no Elenco, ler docs/product/squad.md e docs/architecture/people-affiliations.md. Preservar lista vertical e shell, identidade estável, vínculo temporal por clube/equipe, governança e testes cross-tenant; perfil avançado/estatísticas são futuros.

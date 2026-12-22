@@ -26,3 +26,6 @@ Permissões explícitas para criar, publicar, cancelar, revisar e sincronizar, c
 
 ## Memorial e busca
 Proteger estado de publicação em consulta, busca, mídia, compartilhamento, coleção, contadores e relações. Validar direitos/consentimento de imagens e dados pessoais, fonte/precisão, vínculos e tenancy (incluindo pessoa histórica e conquista/estrela). Salvos são privados; bloquear acesso a rascunhos/arquivados e cross-tenant. Não inventar fatos, dados ou direitos de uso.
+
+## Pessoas e vínculos esportivos
+Identidade compartilhada não implica edição global por staff. Escopar vínculos, imagens, atributos e publicação ao tenant; governar Person centralmente, evitar merge por homônimos e manter identidade esportiva separada de conta. Dados públicos mínimos/autorizados, atenção especial a menores e dados de saúde/PII, nenhum login ou permissão automática. Testar vínculos de clubes diferentes da mesma pessoa. Ver docs/architecture/people-affiliations.md.

@@ -31,3 +31,6 @@ ChampionshipStars no ClubProfileHeader deriva de configuração explícita aprov
 
 ## Referências visuais
 [Memorial administrativo](../../assets/references/memorial-admin.png) e [Memórias imersivas](../../assets/references/memorias-viewer.png). Visões públicas antigas supersedidas por [shell revisado](../../assets/references/mobile-shell-home-agenda-memorial.png); consultar [ressalvas](../../assets/references/README.md).
+
+## Integração com Elenco
+Reutilizar PersonProfile e referência à Person canônica para ídolos com identidade confirmada, sem duplicar cadastro nem confundir atuação histórica com vínculo atual. Manter biografia e marcos do clube com fontes e visibilidade. Ver [Elenco](squad.md) e [vínculos esportivos](../architecture/people-affiliations.md).

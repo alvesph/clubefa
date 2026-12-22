@@ -8,3 +8,5 @@ description: "Revisar isolamento multi-tenant, autorização, autenticação, pr
 Leia docs/architecture/data-security.md e docs/product/roles.md. Trace ator, tenant, ação, objeto e fronteira: API, DB, cache, storage, job, logs, export. Exija validação servidor-side e negar por padrão. Teste tenant cruzado, slug/id adulterado, ausência/expiração de membership, staff de outro clube, arquivo cruzado. Não publicar @ sem preferência/consentimento, nem misturar premium e associação. Verifique minimização, rate limits, segredos, PII em logs e trilha auditável. Bloqueie entrega diante de vazamento ou bypass. Nunca alegar conformidade legal sem avaliação.
 
 Ao trabalhar em navegação mobile ou Memorial, consultar docs/design/mobile-shell.md e docs/product/memorial.md. Preservar shell, busca única, viewer acessível e classificação/proveniência/autorizações; não duplicar componentes, dados ou registros.
+
+Ao trabalhar no Elenco, ler docs/product/squad.md e docs/architecture/people-affiliations.md. Preservar lista vertical e shell, identidade estável, vínculo temporal por clube/equipe, governança e testes cross-tenant; perfil avançado/estatísticas são futuros.

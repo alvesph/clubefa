@@ -7,3 +7,5 @@ Todos os arquivos desta pasta são mockups gerados para o projeto, não evidênc
 - [memorial-admin.png](memorial-admin.png) — referência do painel administrativo do Memorial (lado direito); o layout público antigo à esquerda está supersedido. Limites de upload e fatos fictícios ainda não definidos.
 
 Os agentes devem verificar os docs de produto e Design System antes de implementar; não copiar mockup pixel a pixel quando contradisser regra aprovada.
+
+- [elenco-lista-perfil.png](elenco-lista-perfil.png) — referência revisada do Elenco: lista vertical agrupada por posição, comissão em lista e perfil individual futuro. Nas telas de detalhe, observar cabeçalho contextual sem repetir barras; dados/rostos e temporadas são fictícios, não identificação de atletas reais. Exibir vínculos atuais somente quando vigentes; perfil avançado/estatísticas não fazem parte do escopo imediato.

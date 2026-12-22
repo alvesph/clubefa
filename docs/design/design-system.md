@@ -53,3 +53,18 @@ Ler [Memorial](../product/memorial.md) e [Mobile shell](mobile-shell.md). Compon
 | ChampionshipStars | composição compartilhada; vínculo autorizado a conquista, sem geração automática ou duplicar estrelas integradas ao escudo |
 
 Não inventar variante gótica, efeitos metálicos de interface, UI de redes sociais, busca duplicada ou tokens novos; ouro apenas em distinções/ativos de conquistas. Referência visual revisada: navegação persistente inferior e busca única; os cards de uniformes/ídolos não pertencem à lista de conquistas e “Ver registro” deve ter padrão consistente.
+
+## Elenco — composição em lista vertical
+Ler [Elenco](../product/squad.md). A lista vertical é padrão aprovado, não uma grade de fotos. Usar shell comum e um único cabeçalho compacto, tema e tokens existentes. Nome/posição/cargo têm prioridade; retratos de tamanho consistente, chevron somente se destino disponível, número opcional acessível, fallback e agrupamentos claros. Não duplicar barra de busca.
+
+| Componente | Contrato conceitual |
+|---|---|
+| PersonListItem | retrato/fallback, nome, descrição, contexto e estado opcional de navegação; um por linha |
+| PlayerListItem | variante com posição e número de camisa opcional, por vínculo/temporada |
+| StaffListItem | variante com função/especialidade, sem número de camisa |
+| SquadFilter | categoria/temporada/posição/função conforme seção, estados vazio/selecionado/reset |
+| PersonProfile | perfil comum reutilizável, cabeçalho contextual Voltar e vínculo atual quando confirmado; sem conta presumida |
+| CareerTimeline | vínculos históricos com datas/precisão, clube e função; dados verificáveis |
+| PlayerStatistics | futuro, por fonte/partida/temporada, ausência explícita; não inventar números |
+
+Reutilizar PersonProfile no Memorial quando identidade confirmada; LegendCard continua opção de apresentação histórica. Perfil avançado e estatísticas são preparação, não entrega de código.
