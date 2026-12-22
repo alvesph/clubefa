@@ -1,0 +1,75 @@
+{
+  "status": "proposal; validate before production",
+  "color": {
+    "light": {
+      "background": "#F8F9FC",
+      "surface": "#FFFFFF",
+      "surfaceAlt": "#F1F3F7",
+      "border": "#DDE1E8",
+      "text": "#202331",
+      "textSecondary": "#596171",
+      "accent": "#6940A5",
+      "onAccent": "#FFFFFF"
+    },
+    "dark": {
+      "background": "#282A36",
+      "surface": "#343746",
+      "surfaceAlt": "#44475A",
+      "border": "#50546B",
+      "text": "#F8F8F2",
+      "textSecondary": "#C5C9DA",
+      "accent": "#BD93F9",
+      "onAccent": "#282A36"
+    },
+    "semantic": {
+      "cardYellow": "#F1FA8C",
+      "cardRed": "#FF5555",
+      "success": "#2F855A",
+      "error": "#C53030"
+    },
+    "club": {
+      "source": "validated tenant configuration",
+      "fallback": "theme accent",
+      "contrast": "derive accessible foreground and outline per theme"
+    }
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius": {
+    "sm": 6,
+    "md": 12,
+    "lg": 16,
+    "pill": 999
+  },
+  "typography": {
+    "family": "sans-serif; select and license before implementation",
+    "sizes": {
+      "caption": 12,
+      "body": 16,
+      "heading": 20,
+      "title": 24,
+      "display": 32
+    },
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700
+    }
+  },
+  "icons": {
+    "sm": 16,
+    "md": 20,
+    "lg": 24
+  },
+  "touchTarget": {
+    "recommended": 44
+  }
+}

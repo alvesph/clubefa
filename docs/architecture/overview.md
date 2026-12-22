@@ -1,0 +1,34 @@
+# Arquitetura — proposta inicial
+
+## Stack alinhada
+TypeScript; Next.js + React para web, React Native + Expo para app, NestJS para API. Não fixar versões sem verificar compatibilidade na fase de scaffold. Um aplicativo móvel para todos os clubes, e um backend multi-tenant.
+
+## Topologia proposta para revisão
+```
+apps/
+  web/       # público, admin, mídia e editor de camisa
+  mobile/    # experiência do torcedor e votação final
+  api/       # NestJS, regras de negócio e autorização
+packages/
+  tokens/    # tokens semânticos, independentes de framework
+  contracts/ # schemas/DTOs compartilhados, validação em runtime
+  ui-web/    # componentes web documentados
+  ui-native/ # componentes equivalentes nativos
+  config/    # configuração compartilhada de lint/TS quando útil
+docs/
+.agents/skills/
+```
+Monorepo pnpm workspaces é recomendação, não decisão aprovada; não criar segunda infraestrutura de build sem necessidade. Compartilhar tokens, contratos e lógica pura; não tentar reutilizar DOM no React Native. API como monólito modular inicial, com interfaces claras, não microserviços adiantados. REST versionada/OpenAPI é proposta. Postgres relacional compartilhado com tenant_id e defesa em profundidade é proposta; ORM, autenticação, armazenamento, provedores, hosting e pagamentos pendentes.
+
+## Limites de domínio
+Identity (usuário global, autenticação), Clubs (tenant, identidade e membros de equipe), FanMembership (seguir, associação, preferências), Feed (postagens, reações, comentários, moderação), Matches (agenda e competições), Memorial, Campaigns (editor/submissão/finalistas/votos), Billing (entitlements), Media, Audit. Domínios são fronteiras lógicas, não serviços separados. Módulos dependem de contratos, não tabelas internas uns dos outros arbitrariamente.
+
+## Contratos e dados
+- API é fonte de verdade; clientes nunca substituem autorização.
+- DTOs validados, erros previsíveis com código estável, mensagem pt-BR na UI, IDs opacos e timestamps UTC; exibição em timezone do clube/usuário conforme contexto. Paginação por cursor proposta para mural.
+- Conteúdo de clubes público quando publicado; rascunhos e dados de associação privados. URLs canônicas por slug; slug não é mecanismo de autenticação.
+- Reações e vínculos únicos por usuário/escopo; transações ou estratégia concorrente documentada. Sem métricas duplicadas.
+- App-only final vote: controlar canal e direito de voto no servidor; uma API chamada de mobile não é prova de integridade. Definir proteção contra clientes modificados e abuso na fase da campanha. Se houver exigência forte de exclusividade, avaliar mecanismos de atestação e limitações antes de prometer.
+
+## Evolução
+Começar com ambientes dev/test e piloto; simplificar deploy e custo. Adicionar filas/cache somente com caso medido, não por hábito. Cada escolha relevante recebe ADR com alternativas, impacto, segurança e plano de reversão.

@@ -1,0 +1,12 @@
+# Operação e SRE — diretrizes propostas
+
+MVP precisa ser operável e econômico antes de sofisticado; não implantar Kubernetes, Kafka, múltiplos serviços, SaaS pago ou cloud específica automaticamente. Escolher hosting, banco gerenciado/alternativa, armazenamento e estratégia de backup por ADR, com custos estimados e limites de uso.
+
+## CI/CD
+Branch/PR, checks de lint/typecheck/test/build quando disponíveis, análise de dependências/segredos, artefatos imutáveis, configurações separadas por ambiente, credenciais de menor privilégio, aprovação explícita para produção e rollback. Infra versionada, sem permissões amplas ou credenciais estáticas sem justificativa. Definir estratégia de migrations e compatibilidade.
+
+## Observabilidade
+Instrumentar API e jobs com OpenTelemetry (proposta) e logs estruturados, IDs de correlação, métricas RED (rate/errors/duration), saúde dependências, saturação e indicadores de produto. Não colocar userId, e-mail, pagamentos ou tenantId sem controle em labels de alta cardinalidade; PII e tokens nunca em logs. Trace IDs correlacionam sinais; sampling e retenção a definir por custo/privacidade. Não pressupor Datadog ou outro fornecedor pago.
+- Liveness/readiness quando plataforma suportar, probes que não dependem de serviços irrelevantes, timeouts, retries limitados apenas para operações seguras, idempotência para escrituras suscetíveis a replay.
+- SLOs iniciais a propor após medir baseline (disponibilidade e latência da API, integridade de comentários/reação, fluxo mobile); não inventar meta de produção. Alertas acionáveis baseados em impacto ao usuário.
+- Backups criptografados e restore comprovado antes do piloto; RPO/RTO acordados. Runbooks: falha API/banco, vazamento cross-tenant, mídia, recuperação, transações duplicadas. Auditoria e trilha de incidentes sem PII. Monitorar custo total, logs, armazenamento e tráfego.

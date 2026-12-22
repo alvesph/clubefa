@@ -1,0 +1,22 @@
+# Multi-tenancy, dados e segurança
+
+## Modelo conceitual (não schema definitivo)
+- User global; Club tenant; ClubStaffAssignment(userId, clubId, role/permissions); ClubFollow(userId, clubId); ClubMembership(userId, clubId, status, validade, fonte).
+- ClubBranding, ChampionshipStar e Achievement vinculados a clubId; star pode referenciar conquista autorizada.
+- Post(clubId, type, status, authorId, content, mediaId, timestamps), Reaction(clubId, postId, userId, kind), Comment(clubId, postId, authorId, body, moderationStatus), Match/Competition, AuditEvent.
+- Media, Campaign, Submission, Vote e Billing com escopo e regras definidas na fase correspondente. IDs e relações devem impedir referências cruzadas não autorizadas. Dados compartilhados globais só quando explicitamente modelados.
+
+## Fronteiras
+Resolver tenant por identidade/routing confiável e autorização efetiva. Validar usuário, tenant, ação e objeto antes de toda leitura privada/escrita. Aplicar políticas por tenant em consultas, joins, updates/deletes, cache keys, object storage, jobs, exportações, logs e índices. Proposta: constraints compostas e política de nível de linha quando apropriada ao banco escolhido; não considerar RLS substituto de autorização. Superadmin é exceção auditada, explícita, de menor privilégio. Não incluir PII em public DTOs.
+
+## Invariantes e testes
+- Unique follow e membership por par usuário/clube conforme modelo de vigência; reação ativa única por post/usuário; idempotência com concorrência; contadores consistentes.
+- Um staff de A nunca lê/edita rascunhos, arquivos, comentários privados ou membros de B alterando path/body/query. Validar vínculos e status atual no servidor.
+- Comentários: membro ativo no clube específico, não apenas usuário autenticado; remover acesso após expiração/revogação. Moderadores usam permissões próprias, não associação implícita.
+- Rate limits por identidade/ação/tenant, controles de abuso, validação/sanitização e limites de tamanho. Upload: tipos e tamanho allowlist, validar bytes, armazenamento privado/quarentena, servir com headers adequados; negar execução de conteúdo arbitrário. URLs assinadas quando necessário, nunca confiar em nome do objeto.
+- Autenticação segura, expiração, revogação, CSRF conforme mecanismo de sessão web, CORS explícito, proteção de secretos, TLS, dependências verificadas. Evitar detalhes de PII e tokens em erros/logs.
+- Planejar direitos de acesso/exclusão/retificação, consentimento da exibição pública de @, minimização/retenção, auditoria de ações e processo de incidentes. Avaliar requisitos LGPD específicos com responsável antes do piloto; não afirmar conformidade jurídica.
+- Migration com estratégia de rollback/compatibilidade; backup e restore testados. Sem dados reais em fixtures ou repo público.
+
+## Testes obrigatórios quando houver código
+Cross-tenant em list/get/create/update/delete, associação errada/expirada, enum inválido, mídia de outro tenant, reação concorrente, autorização de moderador, vazamento em cache/export; positivos e negativos.

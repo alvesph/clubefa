@@ -1,1 +1,20 @@
-# clubefa
+# ClubeFã
+
+Plataforma de engajamento para clubes de futebol, com foco inicial em clubes de menor porte. Um ecossistema multi-tenant, não um conjunto de aplicativos separados.
+
+## Antes de implementar
+- [AGENTS.md](AGENTS.md): regras obrigatórias para agentes e colaboradores.
+- [Visão e escopo](docs/product/vision.md)
+- [Home e Mural](docs/product/home-feed.md)
+- [Papéis e permissões](docs/product/roles.md)
+- [Design System](docs/design/design-system.md)
+- [Arquitetura](docs/architecture/overview.md)
+- [Dados e segurança](docs/architecture/data-security.md)
+- [Qualidade e entrega](docs/engineering/quality.md)
+- [Operação e observabilidade](docs/engineering/operations.md)
+- [Decisões e pendências](docs/adr/0001-foundation.md)
+- [Roadmap de implementação](docs/roadmap/implementation.md)
+
+As skills do projeto estão em `.agents/skills/`; cada uma referencia a documentação relevante. Não são skills pessoais instaladas na conta.
+
+**Estado:** fundação documental; nenhuma aplicação implementada. Não há comandos de build até a fase de scaffold. Repositório público: jamais versionar credenciais, dados reais de torcedores ou materiais de terceiros sem autorização.

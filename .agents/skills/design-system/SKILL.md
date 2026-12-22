@@ -1,0 +1,8 @@
+---
+name: design-system
+description: "Aplicar o Design System do ClubeFã em tokens, composição, layout, componentes, tema light/Dracula e revisão visual."
+---
+
+# design-system
+
+Leia docs/design/design-system.md e docs/design/tokens.proposed.json antes de alterar UI; para Home leia docs/product/home-feed.md. Inspecione catálogo existente. Use tokens semânticos e componentes documentados; se não existir, proponha componente/variante antes de criar tela. Não adicione cores, espaçamentos, sombras, fontes, ícones ou backgrounds arbitrários. Garanta mesma hierarquia light/dark, identidade em detalhes parametrizados, estados acessíveis e responsivos. Preserve punho aprovado, cartões só em avaliação, gate de sócio contextual. Entregue contrato de componente, exemplos e verificação visual em ambos os temas; não declarar contraste sem medir.

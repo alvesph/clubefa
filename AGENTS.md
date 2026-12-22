@@ -1,0 +1,35 @@
+# ClubeFã — instruções para agentes
+
+## Missão e precedência
+Construir uma plataforma de engajamento de clubes multi-tenant, com web responsiva, aplicativo único para todos os clubes e API. Preservar decisões aprovadas; propostas e pendências não são autorização para implementar. Ler primeiro este arquivo, depois os documentos e skills relevantes. Se houver conflito ou decisão relevante não resolvida, pedir definição antes de modificar arquitetura, identidade, permissões ou produto. Alterações locais podem usar AGENTS.md mais específicos, sem contrariar estas regras.
+
+## Roteamento
+| Tarefa | Skill a consultar |
+|---|---|
+| Requisito, fluxo, critério de aceite | .agents/skills/product-spec/SKILL.md |
+| Tokens, layout, interação ou componentes | .agents/skills/design-system/SKILL.md |
+| Web/Next.js | .agents/skills/web-development/SKILL.md |
+| App/Expo | .agents/skills/mobile-development/SKILL.md |
+| NestJS, API, regras de negócio e dados | .agents/skills/backend-development/SKILL.md |
+| Identidade, isolamento, autorização, privacidade | .agents/skills/tenant-security/SKILL.md |
+| Testes, review e acessibilidade | .agents/skills/quality-review/SKILL.md |
+| CI/CD, custos, métricas, resiliência | .agents/skills/platform-sre/SKILL.md |
+
+## Regras inegociáveis
+- Design System primeiro. Não inventar cores, espaçamentos, ícones, componentes, menus, fontes, estados ou hierarquia. Usar tokens semânticos e componentes documentados; extensões exigem proposta/revisão.
+- Variar identidade do clube via configurações autorizadas, não via layouts arbitrários, CSS de terceiros ou forks do app.
+- Multi-tenancy e autorização no servidor desde o primeiro recurso; nunca confiar no tenantId, role, membership ou preço informado pelo cliente.
+- UI e API devem compartilhar contratos, não regras de autorização no cliente. Validação em runtime nas fronteiras.
+- Um aplicativo móvel para todos os clubes; editor/submissão de camisas na web, votação popular dos finalistas exclusivamente no app.
+- Sem curtidas convencionais: Torcer com o punho aprovado; cartões amarelo e vermelho apenas no tipo de postagem de avaliação. Comentários enviados somente por sócios-torcedores autorizados; regra aplicada no backend e convite apresentado após toque, sem selo de bloqueio na home.
+- Sem inventar dados reais, fornecedores, versões de libs, credenciais, Clubes/partidas, ou liberar conteúdo privado. Usar fixtures explícitas em dev.
+- Sem dependências novas, serviços pagos, alterações de schema destrutivas ou mudanças amplas sem justificar e revisar. Não fazer deploy/merge sem autorização.
+- Escrever código e identifiers em inglês; documentação e interface inicial em pt-BR. Não expor segredos ou PII no repositório, logs ou testes.
+
+## Workflow
+1. Identificar fase, objetivo, documentos e critérios de aceite. Classificar lacunas como pendência.
+2. Inspecionar estrutura e componentes existentes. Propor pequenas mudanças e testes.
+3. Implementar incrementalmente, dentro do escopo, com acessibilidade, estados de carregamento/erro/vazio e isolamento.
+4. Rodar checks disponíveis e testar casos negativos, inclusive cross-tenant. Não alegar testes não executados.
+5. Atualizar docs/ADRs quando aprovado; descrever decisões, limitações, riscos e comandos realmente executados no PR.
+6. Entregar via branch/PR pequeno. Não iniciar próxima fase sem aceite da atual.

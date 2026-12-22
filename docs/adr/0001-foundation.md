@@ -1,0 +1,22 @@
+# ADR 0001 — fundação do ClubeFã
+Data: 2026-12-22. Estado: decisões de produto alinhadas; decisões técnicas propostas aguardando revisão de PH.
+
+## Alinhado
+Multi-tenant desde o início; web Next.js/React, app único React Native/Expo e API NestJS/TypeScript; Design System antes das telas; light/dark Dracula sem fundos decorativos; branding parametrizado; Memorial; home com publicação oficial e avaliação; punho e cartões como ações específicas; comentar condicionado à associação; restrição contextual. Editor e submissão web; voto popular final app-only. Monetização híbrida como direção, sem preços ou fornecedores confirmados.
+
+## Propostas para aprovação (não executar como decisão final)
+- Monorepo pnpm workspaces, API REST/OpenAPI, monólito modular, Postgres compartilhado e tenant_id/RLS quando adequado.
+- Estrutura de packages com tokens e componentes nativos/web separados; primeira paleta numérica candidata em docs/design/tokens.proposed.json.
+- Torcedor segue vários clubes; uma reação ativa por pessoa/post, revogável; contadores deduplicados.
+- OpenTelemetry de forma vendor-neutral, CI com checks e deploy simples.
+- Roadmap por fases com aprovação entre elas.
+
+## Pendências antes do código correspondente
+- DS: fontes, tokens, ícone do punho vetorial licenciado, breakpoints/contraste, catálogo, nav labels finais, regras de estrelas.
+- Modelo de dados e autenticação/SSO, ORM, DB/storage, hospedagem, custos, política de consentimento/moderação, aprovação de materiais públicos, verificação de sócio, leitura de comentários.
+- Semântica amarelo versus vermelho numa interação tipo like/dislike, regras de voto/reatividade. Decidir se serão crítica leve/forte ou alternativas específicas por publicação. Não tratar como punição do indivíduo.
+- Layout Agenda ainda não aprovado; Elenco, Eventos, Torcida, Memorial, editor, admin e billing a refinar.
+- Planos/benefícios, VIP, cobrança, app-only enforcement e antifraude, regras de campanhas.
+
+## Processo
+Novo ADR para decisões irreversíveis/relevantes, com contexto, alternativas, decisão, consequências, status (proposed/accepted/superseded), data e responsável. Não guardar segredo ou dado pessoal neste documento.

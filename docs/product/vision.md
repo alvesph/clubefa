@@ -1,0 +1,27 @@
+# Produto — visão, escopo e canais
+
+## Decisões já alinhadas
+- SaaS multi-tenant self-service de engajamento para clubes de futebol; piloto planejado: Porto Velho EC, sem pressupor parceria formal já firmada.
+- Clube administra seu espaço no ecossistema; torcedor acompanha interações/comunicação e encontra informações oficiais. Não criar rede social aberta de posts de torcedores no MVP.
+- Web responsiva para clube/admin/operação de mídia, área pública e criação/submissão de uniformes. Um app mobile único com seleção/acompanhamento de clubes.
+- Editor de uniforme 2D parametrizado (cores permitidas, gola, manga, listras, estampas e posição de símbolos); usuário pode enviar material produzido externamente, sem IA geradora interna. Clube seleciona finalistas; votação popular apenas no app.
+- Monetização híbrida como direção: cobrança de recursos premium e patrocínios/publicidade. Iniciar desenho de cobrança sem fixar planos, valores, provedores ou aquisição automática de sócio-torcedor. Receita do clube e da plataforma distintas.
+
+## Módulos e status
+| Módulo | Objetivo | Status |
+|---|---|---|
+| Fundação | Identidade, tenant, autenticação, permissões, Design System | prioridade inicial |
+| Início | Perfil do clube, contadores, próximo jogo, mural | conceito visual aprovado |
+| Agenda | Calendário, partidas, placares e agenda unificada | próxima definição de UX |
+| Memorial | História, títulos, troféus, medalhas e honrarias | nome/alvo definidos; UX pendente |
+| Elenco | Jogadores e informações esportivas | navegação do conceito; detalhar |
+| Eventos/Concursos | Campanhas e editor/submissão/votação | regras de canal definidas; fluxos pendentes |
+| Torcida/Sócios | Identidade de torcida, associação, reconhecimento | conceito; privacidade e benefícios pendentes |
+| Administração | Gestão do clube, conteúdo, moderação, operação mídia | papéis e fluxo a detalhar |
+| Cobrança | Planos/entitlements do clube/plataforma | proposta; decisão antes de implementação |
+
+## Métricas de produto propostas
+Acompanhamentos, conversão a sócio (sócios ativos entre torcedores), engajamento por tipo de post, retorno de usuários, ativação de clubes, campanhas concluídas. Não confundir público total do clube fora da plataforma com usuários cadastrados.
+
+## Fora do escopo imediato
+Rede social irrestrita, chat direto, marketplace, apostas, geração interna de arte por IA, apps personalizados por clube, scraping de resultados ou contratação de serviços sem aprovação. Não implementar módulos pendentes por antecipação.

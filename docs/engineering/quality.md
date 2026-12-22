@@ -1,0 +1,14 @@
+# Engenharia, qualidade e entrega
+
+## Padrões
+TypeScript strict, contratos/schema runtime compartilhados quando úteis, separar regras de domínio e adaptadores. Evitar any e casts não justificados; nomes em inglês e UX pt-BR; migrations versionadas e revisadas; configuração por ambiente; .env.example sem segredo. Adotar dependências mínimas mantidas, lockfile, scripts consistentes. Definir e documentar comandos reais no scaffold antes de normas de CI.
+
+## Testes mínimos por mudança
+- Unitários: invariantes e cálculo de estado; API: integração com banco e guards, erros e autorização negativa; E2E: jornada crítica real; UI: testes de componente, tema, estados, acessibilidade e responsividade.
+- Casos críticos: tenant A/B; membro expirado; reações duplicadas; não sócio comentando; contadores; autenticação; conteúdo sem imagem; tema e contraste.
+- Equipe deve revisar screenshots light/dark e comparar com referência de Home; dados ilustrativos claramente marcados no ambiente demo.
+- Verificar build, lint, typecheck, testes unit/integration e, quando aplicável, e2e; CI bloqueia merge se checks configurados falharem. Não ignorar testes para passar pipeline. Reportar o que não pôde ser rodado.
+- Não inventar testes executados, endpoints existentes ou cobertura; ferramentas específicas definidas no scaffold.
+
+## PR e Definition of Done
+Escopo pequeno, requisito/documento associado, critérios verificáveis, sem print/debug/segredo, sem CSS/cores novos não autorizados, mudanças de contrato/migration explicadas, riscos e estratégia de reversão. Documentos e ADRs atualizados conforme decisão. Para UX, estados, navegação teclado/leitor, contraste e responsividade revisados. Para backend, autorização, validação, logs sem PII e casos negativos revisados. Para infra, impacto de custo e operação. PR aberto para revisão; merge/deploy somente autorizados.
