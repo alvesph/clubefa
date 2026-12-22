@@ -44,3 +44,6 @@ Domínio de pessoas/vínculos distingue Person, Club, Squad, ClubAffiliation e U
 
 ## Eventos e campanhas
 Domínio Campanhas com catálogo de templates versionado e controlado pela plataforma, instâncias por tenant, fases e participações tipadas; API de capabilities/visibilidade alimenta a quinta aba condicional. Agenda projeta datas, não duplica fonte. MVP concurso de uniformes web-submissão/admin-seleção/app-voto final, sem decisão de fornecedor ou código remoto. Ver docs/architecture/campaign-engine.md.
+
+## Analytics e administração delegada
+Analytics como domínio lógico modular de ingestão, catálogo de métricas e leitura agregada; operação global separada dos Insights por tenant. Worker periódico e banco relacional candidato, sem infraestrutura adicional antecipada. Identity/Clubs gerencia convites e atribuições locais de staff; autorização no backend, moderação distinta de edição e acesso de leitura. Ver [Product Analytics](product-analytics.md) e [papéis](../product/roles.md).

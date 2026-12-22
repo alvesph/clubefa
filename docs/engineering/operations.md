@@ -13,3 +13,7 @@ Instrumentar API e jobs com OpenTelemetry (proposta) e logs estruturados, IDs de
 
 ## Agenda e dados externos
 Integração futura não pode bloquear leitura pública. Medir última atualização, atraso por fonte, duração, 429, falhas, conflitos e quotas/custo; alertar por impacto e stale data. Aplicar timeout/backoff/jitter, limites de concorrência, idempotência e reprocessamento. Registrar correções de status e override com trilha de auditoria. Sem chamada automática ou fornecedor pago no MVP. Ver docs/architecture/sports-integrations.md.
+
+
+## Analytics de produto
+Separar dados de produto de sinais técnicos OpenTelemetry; monitorar ingestão, atraso, erro, volume/custo, expiração e job de agregação. Sem dados pessoais/IDs de alta cardinalidade em métricas operacionais. Adotar worker simples inicialmente e avaliar filas/warehouse só por baseline medido. Ver docs/architecture/product-analytics.md.

@@ -42,3 +42,6 @@ Esta é a base documental canônica em docs/ai. Leia docs/engineering/branch-wor
 
 ## Elenco
 Ler docs/product/squad.md e docs/architecture/people-affiliations.md; lista vertical de um integrante por linha com PersonListItem e variantes. Identidade de pessoa separada de clube/vínculo/conta, histórico temporal e isolamento; não criar login, estatística ou perfil avançado sem aprovação.
+
+## Analytics e equipe administrativa
+Ler docs/product/analytics.md, docs/architecture/product-analytics.md, docs/product/roles.md e ADR 0007. Analytics de clube e plataforma em ambientes separados, dados agregados, catálogo de métricas versionado, sem PII em eventos. Papéis locais predefinidos, convite/revogação auditáveis e menor privilégio; moderador não recebe leitura de Insights nem acesso global automaticamente. Testar isolamento, escalada, revogação, dedup e estados de dashboard. Sem stack adicional ou código antecipado.

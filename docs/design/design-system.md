@@ -82,3 +82,20 @@ ADR 0006 substitui a regra de cinco destinos fixos: 4 permanentes, quinto Evento
 | CampaignAction | CTA por fase/canal/capability: web submission, admin selection, mobile vote, resultado; loading/disabled/expired/error |
 
 Reusar componentes base e tokens; detalhes do editor e votação serão especificados antes de implementar. Referência [campanha e navegação dinâmica](../../assets/references/events-campaign-navigation.png) é fictícia e não fixa datas/limites, critérios ou arte oficial.
+
+## Analytics e equipe (web admin)
+Ler [Analytics](../product/analytics.md) e [Papéis](../product/roles.md). Mesmo sistema light/Dracula; ambiente de operação identificado sem escudo de clube, sidebar responsiva, sem bottom nav mobile no desktop. Exibir somente módulos/ações autorizados; ocultar não é segurança. Sem gráficos 3D, gradientes, dashboards inflados ou estados positivos artificiais.
+| Componente | Contrato conceitual |
+|---|---|
+| AnalyticsDashboardLayout | escopo e contexto explícitos, título, filtros, cards e grid responsivo; estado parcial/erro/vazio |
+| MetricCard | metricId, rótulo/unidade, valor, período, delta, definição e última atualização; ausência distinta de zero; sem cor como único sinal |
+| PeriodFilter | 7/30/90 dias, comparação com período equivalente, timezone e estado; preservar contexto |
+| TrendChart | séries/unidade/legenda, escala honesta, dados acessíveis por tabela e tooltip teclado |
+| BreakdownChart | valores/rótulos e dimensão consistente, ordenação por métrica; alternativa textual |
+| FunnelChart | etapas de mesma jornada/coorte, contagens e denominador claros, alternativa textual |
+| ContentPerformanceTable | título/módulo e métricas autorizadas, paginação/ordenação, estados vazio/erro |
+| StaffAccessList | equipe, papel, status e ações permitidas; confirmação de revogação, sem dados sensíveis desnecessários |
+| StaffInviteForm / RoleSummary | identificador privado, papel predefinido e resumo de permissões, validação/pendente/erro |
+| ModerationQueue | itens denunciados/estados/motivos, ação contextual autorizada, confirmação e trilha de auditoria |
+
+Usar tokens aprovados, não definir nova paleta de gráficos ad hoc; cartões de avaliação preservam semântica distinta de indicadores funcionais. Layouts de analytics são candidatos até validar responsividade, contraste e acessibilidade dos gráficos; sem gráficos nativos obrigatórios no app público.

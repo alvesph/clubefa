@@ -7,8 +7,11 @@ Separar identidade global, autorização administrativa por clube e associação
 | Visitante | Consultar conteúdo público permitido |
 | Torcedor autenticado | Acompanhar clubes, interagir com posts permitidos |
 | Sócio-torcedor ativo | Benefícios validados para aquele clube; comentar |
-| Operador de mídia do clube | Criar/editar conteúdo dentro do escopo delegado (publicação/moderação a detalhar) |
-| Administrador do clube | Gerenciar configurações, permissões locais e módulos habilitados |
+| Proprietário do clube | Titular do espaço, gerencia equipe, configurações e acessos, conteúdo e Insights do clube |
+| Administrador do clube | Gestão delegada de conteúdo/configurações operacionais e Insights; sem transferir propriedade, administrar acessos ou cobrança por padrão |
+| Editor / operador de mídia | Criar/editar/publicar conteúdo permitido no clube; não modera por padrão |
+| Moderador do clube | Revisar denúncias, ocultar/restaurar comentários e conteúdo sinalizado conforme política; sem publicar posts oficiais, editar configurações ou acessar Insights por padrão |
+| Analista (somente leitura) | Consultar Insights agregados do clube; sem modificar conteúdo ou acessos |
 | Operador da plataforma | Operação multi-tenant de menor privilégio, auditada, sem acesso arbitrário a informações privadas |
 
 Sócio é estado/vínculo com o clube, não uma permissão de staff nem premium da plataforma. VIP é possível plano de associação futuramente, ainda não aprovado. Não criar automaticamente VIP ou selo. Associação precisa fonte de verificação e estados definidos (proposta: pending, active, expired, revoked); usuário não autodeclara status. Torcedor deve poder acompanhar múltiplos clubes, sujeito à confirmação de UX.
@@ -17,4 +20,28 @@ Sócio é estado/vínculo com o clube, não uma permissão de staff nem premium 
 Sócios contidos no total de torcedores do clube; contagem sem duplicatas e metodologia explícita (proposta: seguidores ativos + sócios ativos que ainda não seguem, conjunto deduplicado). Exibição de @ e avatar de sócio em destaque somente mediante consentimento/preferência pública, com revogação; nunca publicar pagamentos, e-mail, telefone ou documentos. Selo de associação não significa identidade verificada globalmente.
 
 ## Pendências
-Mecanismo de validação da associação, modelo de convite de colaboradores, fluxo de moderação, limites e direitos de cada plano, possibilidade de leitura pública de comentários, política de consentimento e exclusão.
+Mecanismo de validação da associação, detalhes de identidade e recuperação/transferência de propriedade, política de denúncias e moderação, limites e direitos de cada plano, possibilidade de leitura pública de comentários, política de consentimento e exclusão.
+
+## Equipe e acessos — delegação no MVP
+Direção aprovada por PH em 22/12/2026: dono pode delegar moderação e níveis de visualização a outras pessoas. Matriz de papéis predefinidos abaixo é proposta inicial (não hierarquia automática, sem editor arbitrário de políticas ou RBAC global).
+ 
+| Capacidade | Proprietário | Admin | Editor/mídia | Moderador | Analista |
+|---|---|---|---|---|---|
+| Dados administrativos operacionais necessários | Sim | Sim | Escopo conteúdo | Escopo moderação | Não |
+| Editar/publicar conteúdo normal permitido | Sim | Sim | Sim | Não | Não |
+| Moderação (revisar denúncia, ocultar/restaurar) | Sim | Sim | Não | Sim | Não |
+| Insights agregados (club.analytics.read) | Sim | Sim | Não | Não | Sim |
+| Configurações operacionais do clube | Sim | Sim | Não | Não | Não |
+| Convites, alteração/revogação de acessos | Sim | Não | Não | Não | Não |
+| Propriedade, cobrança/dados financeiros | Titular, regras próprias futuras | Não | Não | Não | Não |
+| Operação global / analytics de plataforma | Não | Não | Não | Não | Não |
+
+Papéis são templates de capacidades explícitas por ClubStaffAssignment, não um número de nível nem um role do usuário global. MVP: um papel por vínculo usuário/clube; combinação de papéis, escopos por módulo, concessões granulares e delegação de gestão de equipe ficam para revisão futura. Capacidades propostas club.staff.manage, club.content.write, club.content.publish, club.content.moderate, club.settings.write, club.analytics.read; ações críticas de campanha (selecionar/homologar), membros e cobrança exigem permissões específicas e decisão de política — nunca inferir de content.publish. Dados públicos continuam sujeitos a regras de torcedor. Não confundir moderador com acesso de sócio ou direito de voto.
+ 
+### Fluxo web: Configurações → Equipe e acessos
+1. Proprietário acessa lista de nome/@ ou identificador autorizado, papel, status e última alteração de acesso; não mostrar PII desnecessária.
+2. Convidar colaborador pelo identificador/e-mail em fluxo privado; escolher um papel e conferir resumo de capacidades; convite single-use, escopado ao clube e destinatário verificado, expiração e cancelamento, sem acesso até aceitar com conta autenticada. Nunca compartilhar senha.
+3. Lista pendente/ativo/revogado; alterar papel ou revogar com confirmação, efeito servidor imediato (revalidar vínculo em chamadas seguintes, invalidar cache/sessões de staff apropriadas). Não permitir autoelevação, convidar como proprietário, transferir por fluxo de convite, remover último proprietário ou modificar titular sem fluxo específico.
+4. Registrar ator, clube, alvo, ação, estado anterior/novo, timestamp e motivo quando aplicável. Moderador acessa fila de denúncias e ações permitidas, não apaga irrevogavelmente evidência; ocultar/restaurar auditáveis. Estado de conteúdo e motivos conforme política; não usar cartões de avaliação como sanção. A UI oculta menus não autorizados, mas servidor nega acesso direto. Nenhum convite concede permissão de plataforma.
+
+Critérios: testar mesmo usuário moderador em A e analista em B, convite expirado/reutilizado/errado, revogação e cache, tentativa de escalada/último dono, acesso direto a Insights por moderador, isolamento de denúncias e auditoria; não conceder permissões extras ao aceitar convite. Fluxos de titularidade, política de verificação, MFA para ações críticas do titular e moderação detalhada pendentes antes da implementação.

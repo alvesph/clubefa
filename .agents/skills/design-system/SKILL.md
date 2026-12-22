@@ -14,3 +14,5 @@ Ao trabalhar em navegação mobile ou Memorial, consultar docs/design/mobile-she
 Ao trabalhar no Elenco, ler docs/product/squad.md e docs/architecture/people-affiliations.md. Preservar lista vertical e shell, identidade estável, vínculo temporal por clube/equipe, governança e testes cross-tenant; perfil avançado/estatísticas são futuros.
 
 Para Eventos, ler docs/product/campaigns.md e docs/architecture/campaign-engine.md. Quatro abas fixas + Eventos apenas por campanha visível (ADR 0006). Usar templates controlados, autorização e fases no servidor; submissão web, finalistas admin, voto final app. Não inventar tipos/regras, SDKs ou permissões; testar estado 4/5, expiração e isolamento.
+
+Para Analytics e Equipe/Acessos, leia docs/product/analytics.md, docs/product/roles.md e catálogo de analytics no Design System. Unidades, definição, períodos, estados e alternativa acessível de gráficos; separar operação global e clube sem inventar componentes ou tokens.

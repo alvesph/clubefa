@@ -32,3 +32,6 @@ Identidade compartilhada não implica edição global por staff. Escopar víncul
 
 ## Campanhas
 Servidor valida tenant, template/config permitido, publicação, fase/tempo, ação, canal e elegibilidade. Capability de nav não é autorização; impedir acesso direto cross-tenant, execução/config arbitrária, votos fora de janela ou a finalista inválido. Idempotência e integridade de apuração, antifraude e app-only a definir, sem confiar em header; mídia autorizada, votos privados conforme política, auditoria sem PII. Ver docs/architecture/campaign-engine.md.
+
+## Equipe delegada e Analytics
+ClubStaffAssignment representa capacidade local, não associação; ClubStaffInvitation é vínculo pendente com destinatário, papel, tenant, expiração e consumo único (token apenas hash armazenado); proprietário gerencia equipe, convites nunca transferem propriedade. Revogação efetiva, revalidar vínculo em toda operação privilegiada, audit trail e proteção contra escalada/último titular. Moderador não tem Insights por padrão, analista não escreve. Rotas globais separadas com MFA e privilégios internos explícitos; nenhuma herança do clube. Analytics minimizado, ingestão validada, agregados isolados, sem raw export do clube, testes de ID/filtros/cache/rollup e de adulteração/replay. Ver [papéis](../product/roles.md) e [product analytics](product-analytics.md).

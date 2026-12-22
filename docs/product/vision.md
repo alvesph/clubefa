@@ -17,7 +17,9 @@
 | Elenco | Jogadores, comissão técnica, equipe de apoio e perfis/vínculos | direção visual aprovada; ver [Elenco](squad.md) |
 | Eventos/Concursos | Aba condicional de campanhas, catálogo de modelos, editor/submissão/votação | direção aprovada; primeiro concurso de uniformes, detalhes pendentes; ver [Eventos](campaigns.md) |
 | Torcida/Sócios | Identidade de torcida, associação, reconhecimento | conceito; privacidade e benefícios pendentes |
-| Administração | Gestão do clube, conteúdo, moderação, operação mídia | papéis e fluxo a detalhar |
+| Administração | Gestão de conteúdo, equipe e acessos, moderação delegada | direção aprovada; [papéis](roles.md) |
+| Insights do clube | Engajamento e crescimento agregado por tenant | conceito aprovado; [Analytics](analytics.md) |
+| Operação ClubeFã | Uso global, jornada, retenção e saúde técnica em ambiente privado | conceito aprovado; [Analytics](analytics.md) |
 | Cobrança | Planos/entitlements do clube/plataforma | proposta; decisão antes de implementação |
 
 ## Métricas de produto propostas
