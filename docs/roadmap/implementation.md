@@ -1,6 +1,6 @@
 # Roadmap por fases
 
-A ordem é proposta; nenhuma fase de código iniciada. Abrir uma tarefa/PR por fatia vertical, não gerar aplicativo completo de uma vez. Gate de aceite entre fases.
+A ordem é aprovada como direção, com gates. PH autorizou iniciar fase 2 em 22/12/2026; rastrear execução no PR de código. Abrir uma tarefa/PR por fatia vertical, não gerar aplicativo completo de uma vez. Gate de aceite entre fases.
 
 | Fase | Entrega | Gate de aceite |
 |---|---|---|
@@ -9,18 +9,19 @@ A ordem é proposta; nenhuma fase de código iniciada. Abrir uma tarefa/PR por f
 | 2 — Scaffold web-first | Monorepo e web/API/packages mínimos, DB candidato, Docker Compose local e Storybook, gerenciador/libs/versões explicitamente aprovados, CI mínimo a definir, limites de módulos e build ID | build/run/health/testes reais, config validada, instrumentação OTel testada local com exportação off por padrão; setup/stories Light/Dracula e estados, sem integrações externas |
 | 3 — Tenancy/auth | Cadastro curto, catálogo canônico, inclusão e solicitação de gestão verificada, MFA staff/operação, clube/usuário/papéis, convites/revogação, autorização, configuração de marca | teste cross-tenant, fixture dois clubes, sessão, duplicidade/claim, acesso pendente, MFA/recuperação, convites, escalada e revogação |
 | 4 — Home/Mural | Instrumentação inicial de eventos versionados; Shell global/contextual e Explorar inicial de conteúdo público; Header, próximo jogo via mock/contrato, conteúdo oficial, avaliações, permissões de comentários, contadores | UI aprovada, reações idempotentes, membro certo, estados completos |
-| 5 — Agenda | Conceito aprovado; listagem/calendário, cadastro e gestão manual, partidas/resultados, base para fontes externas | contrato, CRUD e autorização; integração Home e Jogos global; identidade canônica, acompanhamentos e palpites gratuitos após regras validadas; sem API externa no MVP; identidade/proveniência e freshness preparados |
+| 5 — Agenda | Conceito aprovado; listagem/calendário, cadastro e gestão manual, partidas/resultados, local canônico de estádio opcional com fallback textual, base para fontes externas | contrato, CRUD e autorização; integração Home e Jogos global; identidade canônica, acompanhamentos e palpites gratuitos após regras validadas; sem API externa no MVP; identidade/proveniência e freshness preparados |
 | 6 — Memorial/Elenco/Torcida | Memorial/Memórias e Elenco com conceito aprovado; vínculos esportivos estáveis; Torcida pendente; destaque de sócios consentido | histórico com fonte, conteúdo autorizado, visibilidade, viewer acessível, lista vertical e isolamento de vínculos |
 | 7 — Eventos/Uniformes | Motor de campanhas por template único, aba condicional, editor 2D/submissão web, seleção clube, voto final mobile e resultado | 4/5 destinos por tenant, regras/antifraude aprovadas, arquivos moderados, fases/links consistentes |
 | 8 — Admin/analytics/billing evolutivo | Equipe/acessos, moderação, Insights Free/Premium por clube e Operação global, agregação simples, associação, parcerias/patrocínios e cobrança conforme gates | permissões e métricas auditadas, retenção/coortes, cross-tenant, custos e integração revisados |
 | 9 — Piloto | Dados validados, telemetria, runbook, backup/restore, QA e aceite do clube | readiness/rollback, restore off-host testado, TLS/hardening/RPO/RTO e privacidade revisados |
 | 10 — Evolução prioritária de placares | Após base, validar fornecedor e cobertura real para placares/eventos oportunos, ingestão compartilhada e alertas opt-in | ADR de licença/custo/cobertura/SLO, reconciliação e resiliência; sem compromisso de integração agora |
 | 11 — Análise pós-jogo | Posterior: escalações/estatísticas, camada tática interativa, seleção de atleta e métricas disponíveis; tracking e premium somente se viáveis | dados e direitos validados, qualidade, desempenho e acessibilidade; sem PNG ou tracking ao vivo, sem contratar antecipadamente |
+| 12 — Venues e FanJourney (pós-MVP) | Perfil e gestão verificada de estádios, associações, visitas/presença/assistiu e trajetória pessoal privada; map/conquistas posteriores | dados/licenças, claim, privacidade, dedup, fallback e UX revisados; sem nova aba |
 
 Admin/autorização mínima e onboarding precisam existir antes de publicar itens reais; fase 8 é evolução, não adiamento de controle. O cronograma pode evoluir: conceito da Agenda já aprovado e documentado, sem construir os fluxos pendentes antes de revisão.
 
 ## Próxima tarefa sugerida
-Fase 1: especificação do Design System consolidada e aceita, incluindo estados transversais. Validação real de referência Home, punho/logo autorizado, contraste, acessibilidade, motion e responsividade permanece no scaffold. Após revisão/merge documental autorizado, aprovar escolhas técnicas pendentes e abrir PR de scaffold web-first em feat/web-foundation a partir de main, Docker Compose e Storybook. Só então testar componentes/estados/temas e iniciar fatias web. Não iniciar código até pedido/aceite.
+Fase 1: especificação do Design System consolidada e aceita, incluindo estados transversais. Validação real de referência Home, punho/logo autorizado, contraste, acessibilidade, motion e responsividade permanece no scaffold. PH aprovou prosseguir para scaffold web-first em feat/web-foundation a partir de main, Docker Compose e Storybook. Vincular SHA documental aprovado no PR de código; consolidação da branch docs/ai sem mesclar em main e merge somente quando autorizado. Selecionar e validar escolhas técnicas do scaffold, declarar pendências. Só então testar componentes/estados/temas e iniciar fatias web. Aceite para fase 2 concedido; não iniciar fase 3 antes do gate.
 
 Instrumentação mínima acompanha as fatias desde a Home; dashboards podem evoluir quando houver dados, sem adiar autorização, convite/revogação, privacidade ou retenção para fase 8.
 
@@ -33,3 +34,6 @@ Cada fatia: registro/contratos, dependências, autorização e capability global
 
 ## Infraestrutura e API-first (ADRs 0013–0015)
 MVP Compose self-hosted sem componentes gerenciados, storage local com adapter e variáveis validadas; segurança, health/logs/OTel preparado desde scaffold, sem stack de observabilidade. Ativação posterior conforme métricas, custos e ADR; backup/restore e hardening antes de piloto. API própria com contratos versionados e futura API comercial separada, desligada/não implementada até fase de licenças, dados e monetização. Ver [infraestrutura](../architecture/infrastructure.md), [observabilidade](../architecture/observability.md), [API comercial](../architecture/public-api.md), [testes](../engineering/testing-strategy.md) e [estados transversais](../design/transversal-states.md).
+
+
+ADR 0016: estádio independente, referência canônica opcional na Agenda fase 5; perfil/gestão Venues e FanJourney após MVP, sem integração externa ou nova aba. [Spec](../product/venues-and-fan-journey.md).

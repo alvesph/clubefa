@@ -44,3 +44,6 @@ Aba Jogos consolida partidas/resultados publicados de todos os clubes, usa mesma
 
 ## Central da partida e evolução de placar (ADR 0009)
 Detalhe de jogo reutilizado na Agenda, Jogos, Explorar e Home. No MVP dados manuais, sem API. Após base priorizar placares quase em tempo real com atualização e cobertura honestas, sem promessa até validar fornecedor. Análise interativa pós-jogo futura, não nova aba inferior; seleção de atleta, mapa renderizado de dados, estatísticas disponíveis, sem PNG estático. Ver [Central da partida](match-analysis.md).
+
+## Estádios (ADR 0016)
+Na fase Agenda, prever Venue ID canônico opcional, fallback textual/local a definir e nome histórico, sem exigir perfil ou gestão do estádio. Vínculos multi-clube não concedem edição. Perfil completo de estádio e FanJourney após MVP. Ver [estádios e trajetória](venues-and-fan-journey.md).

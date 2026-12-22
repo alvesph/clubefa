@@ -67,3 +67,10 @@ As skills do projeto estão em `.agents/skills/`; cada uma referencia a document
 - [ADR 0015 — API comercial](docs/adr/0015-public-api-strategy.md)
 
 Especificação de produto e Design System consolidada: implementação/validação dos componentes no scaffold. Nenhuma infraestrutura, aplicação ou API comercial criada.
+
+## Estádios e jornada do torcedor
+- [Produto](docs/product/venues-and-fan-journey.md)
+- [Arquitetura](docs/architecture/venues-and-fan-journey.md)
+- [ADR 0016](docs/adr/0016-venues-and-fan-journey.md)
+
+PH autorizou iniciar fase 2 (scaffold web-first em Docker Compose). Perfil de estádio e FanJourney são pós-MVP, local canônico previsto na Agenda.

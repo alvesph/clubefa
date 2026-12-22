@@ -136,3 +136,6 @@ Shell e slots de conteúdo/admin compostos por registro tipado de módulos compi
 
 ## Fechamento documental
 [Estados transversais](transversal-states.md) complementa fundamentos: loading/skeleton, vazio, erro parcial, offline/stale, toast, confirmação, sessão/forbidden/feature off/upgrade, verificação e feedback de notificações. Reusar componentes, não criar menus ou temas novos. Especificação visual aceita e consolidada, mas tokens executáveis, assets finais licenciados, contraste, responsividade e Storybook precisam de implementação e testes antes de liberação.
+
+## Estádios e trajetória pessoal (futuro)
+Venues e FanJourney reutilizam Card, Button/Toggle (Já estive aqui, Estive neste jogo, Assisti ao jogo), dados de origem e contadores distintos, estados acessíveis e galeria, sem nova aba inferior. Agenda MVP exibe local textual ou referência canônica, não exige tela nova. [Spec](../product/venues-and-fan-journey.md).

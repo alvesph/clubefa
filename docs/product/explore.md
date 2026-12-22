@@ -45,3 +45,6 @@ Apenas uma barra ativa; rótulo selecionado comunica a aba, títulos funcionais 
 
 ## Central da partida (ADR 0009)
 Jogo global ou card no Explorar abre o mesmo detalhe canônico. Placar manual no MVP; prioridade quase em tempo real depois da base, sem API agora. Acompanhar/alertas continuam opt-in e palpites gratuitos; análise pós-jogo posterior com campo interativo e seleção de jogador apenas quando dados/licença permitirem. Retorno ao contexto anterior, sem nova aba inferior. Ver [Central da partida](match-analysis.md).
+
+## Descoberta de estádios (futuro)
+Quando Venues estiver ativo, a busca/Explorar pode apresentar locais publicados, sem aba extra. Perfil pessoal poderá exibir FanJourney privado por padrão, sem confundir visita/presença com apoio ou interesse. [ADR 0016](../adr/0016-venues-and-fan-journey.md).

@@ -41,3 +41,6 @@ Todos os módulos de produto seguem [arquitetura modular](../architecture/modula
 
 ## API comercial futura
 Direção aceita, não escopo MVP: disponibilizar datasets próprios/autorizados por API comercial separada da API que serve web/app. Sandbox/Starter/Pro/Enterprise como hipóteses, sem preços, quotas ou direitos de terceiros presumidos. Ver [API-first](../architecture/public-api.md).
+
+## Estádios e trajetória pessoal (ADR 0016)
+Agenda MVP prepara identidade de estádio. Venues completo e FanJourney pós-MVP: catálogo/gestão verificada, visitas e presença autodeclaradas, histórico pessoal e contadores, sem nova tab. [Especificação](venues-and-fan-journey.md).

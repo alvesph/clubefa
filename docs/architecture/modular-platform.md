@@ -29,3 +29,6 @@ Servidor intersecta condições e valida cada leitura privada/escrita/ação pú
 
 ## Contrato de entrega de uma feature
 Cada módulo novo tem spec/ADR quando necessário, dono/limites, dependências, interfaces, migrations (se necessárias), permissões/capabilities, regras de habilitação, contribuições UX light/Dracula responsivas, fallback e deep-link, testes unitários/contrato/integração e cross-tenant, observabilidade sem PII, plano de rollback/desativação. Incluir casos ativado/desativado, dependência ausente, usuário sem direito, cliente antigo, cache/revogação e navegação direta; testar outros módulos não afetados. Usar PR pequeno a partir de main com SHA docs/ai; regras locais por módulo podem complementar AGENTS.md. Não desenvolver módulo não priorizado só para preencher registro.
+
+## Venues e FanJourney (futuro)
+Agenda mantém local canônico opcional/texto mesmo com perfil Venues desativado; módulo FanJourney posterior consome contratos publicados, não dados internos de outros módulos; privada por padrão, UI contextual opcional, sem novo destino inferior. Ver [arquitetura](venues-and-fan-journey.md).

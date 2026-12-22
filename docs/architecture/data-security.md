@@ -51,3 +51,6 @@ ADR 0012: validar capability instalada/compatível/habilitada, papel, escopo, en
 
 ## Infraestrutura e API-first (ADRs 0013/0014/0015)
 Rede privada, TLS, menores privilégios, configuração/segredos por ambiente validados, volume privado, metadata/IDs estáveis e validação de upload, backup criptografado fora do host com restore. OTel redaction/allowlist, nenhuma PII ou token em telemetry, logs stdout limitados, health sem detalhes privados. API comercial futura com credencial própria/escopos, licença e objet/property authorization, limites/rate limit/quota, metering auditável e kill switch; proibida exposição de dados privados, analytics brutos ou dados sem direito de redistribuição. Ver docs/architecture/infrastructure.md, configuration.md, storage-and-persistence.md, observability.md e public-api.md.
+
+## Venues/FanJourney
+Identidade global de estádio e staff local independentes de clube; claim humano/MFA/privacidade, relação clube–estádio não autoriza editar identidade. Visita/presença autodeclaradas e privadas, contadores dedup, opt-in revogável, sem GPS obrigatório ou exposição individual em analytics. [ADR 0016](../adr/0016-venues-and-fan-journey.md).
