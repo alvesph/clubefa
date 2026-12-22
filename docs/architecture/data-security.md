@@ -23,3 +23,6 @@ Cross-tenant em list/get/create/update/delete, associação errada/expirada, enu
 
 ## Agenda
 Permissões explícitas para criar, publicar, cancelar, revisar e sincronizar, com isolamento de tenant e IDs estáveis. Não permitir que importação/override de um clube altere dados privados de outro. Mapeamentos e referências compartilhadas só quando autorizados e modelados. Provedores são fronteira não confiável; validar payload, proteger credenciais e impedir SSRF. Ver docs/architecture/sports-integrations.md.
+
+## Memorial e busca
+Proteger estado de publicação em consulta, busca, mídia, compartilhamento, coleção, contadores e relações. Validar direitos/consentimento de imagens e dados pessoais, fonte/precisão, vínculos e tenancy (incluindo pessoa histórica e conquista/estrela). Salvos são privados; bloquear acesso a rascunhos/arquivados e cross-tenant. Não inventar fatos, dados ou direitos de uso.

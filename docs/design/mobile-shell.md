@@ -1,0 +1,25 @@
+# AppShell mobile — navegação e contexto
+
+Status: padrão aprovado por PH em 22/12/2026, substitui a navegação horizontal superior do conceito antigo da Home/Agenda (mobile somente). Web usa navegação responsiva lateral ou horizontal conforme contexto; não impor barra inferior de app em desktop administrativo. Tema light/Dracula e tokens semânticos continuam iguais.
+
+## Contrato estrutural
+| Superfície | Cabeçalho | Navegação inferior |
+|---|---|---|
+| Home/perfil público do clube | AppBar global com marca, uma lupa, notificações e perfil conforme fluxo; ClubProfileHeader completo com escudo/estrelas, nome/@/local, contadores e CTAs | persistente |
+| Agenda, Memorial, Elenco, Eventos | CompactClubHeader: escudo pequeno, nome do clube ativo, troca de clube contextual, uma lupa, perfil conforme fluxo | persistente |
+| Detalhe/experiência imersiva | cabeçalho contextual mínimo (voltar, título, progresso quando necessário); não repetir contexto completo | oculta quando imersivo ou fluxo que exige foco |
+| Autenticação/fluxo independente | cabeçalho próprio do fluxo | oculta |
+
+AppShell fornece top bar, área de conteúdo com safe areas e bottom nav; conteúdo não desenha shell próprio. No mobile, não duplicar menu de módulos no header. ClubProfileHeader é exclusivo da Home/perfil, não replicar contadores, estrelas grandes ou CTAs nas páginas internas. Preservar logo da plataforma no AppBar global; identidade no compacto por clube; acesso à troca de clube e perfil consistente. Não inventar menu novo sem aprovação.
+
+## BottomNavigation
+Cinco destinos fixos e mesma ordem: Início (house), Agenda (calendar-days), Memorial (trophy), Elenco (users), Eventos (ticket). Ícones de família consistente com rótulos curtos; altura compacta, distribuição uniforme, foco/pressed/selected/disabled conforme tokens; ativo com destaque suave (ícone/texto e fundo sutil), não botões grandes. Alvos de toque confortáveis, safe area inferior, fonte escalável, contraste e rótulo acessível de item selecionado; sem depender apenas de cor. Persistir nas telas principais, não nas experiências imersivas, autenticação ou outros fluxos focados aprovados. Ajustar teclado e scroll para não cobrir conteúdo/ações. Ao sair do detalhe, restaurar contexto/tab/filtro/posição quando possível. Navegação entre clubes limpa contexto/cache escopado; não mostrar dados do clube anterior.
+
+## Busca
+Uma única entrada de busca no topo das telas principais. Não duplicar campo “Buscar no Memorial” (ou similar). SearchOverlay reutilizável abre contexto inicial (módulo/clube atual), opção de ampliar a toda plataforma, estados loading/vazio/erro; resultados autorizados e publicados respeitando escopo. No modo Memórias a barra de busca fica oculta. Backend deve aplicar permissões e não indexar dados privados em busca pública. Critérios e escopo de busca global a detalhar; não implementar busca global antecipada.
+
+## Componentes
+AppShell, ClubProfileHeader (composição do ClubHeader existente), CompactClubHeader, BottomNavigation, ImmersiveLayout e SearchOverlay; manter uma família de componentes, tokens e padrões. Exemplos em light/dark, viewport estreito/largo representativo, fluxo normal/imersivo, safe areas, escala, teclado/leitor de tela, textos longos e troca de tenant. Padrão definitivo de composição; medidas/tokens numéricos são candidatos até validação. Os mockups são ilustrativos, não dados reais.
+
+## Referência visual
+[Home, Agenda e Memorial — shell revisado](../../assets/references/mobile-shell-home-agenda-memorial.png). As três telas ilustram a mesma estrutura. Reusar MatchCard em variantes compactas documentadas; não copiar os dados exibidos. Ver [observações de referência](../../assets/references/README.md).

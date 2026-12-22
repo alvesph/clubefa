@@ -19,6 +19,7 @@ Esta é a base documental canônica em docs/ai. Leia docs/engineering/branch-wor
 | CI/CD, custos, métricas, resiliência | .agents/skills/platform-sre/SKILL.md |
 
 ## Regras inegociáveis
+- Mobile AppShell obrigatório: ClubProfileHeader completo só na Home, CompactClubHeader nas internas; BottomNavigation com destinos Início/Agenda/Memorial/Elenco/Eventos; ImmersiveLayout oculta nav/global header nos fluxos imersivos; uma única lupa contextual. Ler docs/design/mobile-shell.md. Memorial respeita classificação, fontes e relações; nenhuma estrela automática nem dado histórico inventado. Ler docs/product/memorial.md.
 - Design System primeiro. Não inventar cores, espaçamentos, ícones, componentes, menus, fontes, estados ou hierarquia. Usar tokens semânticos e componentes documentados; extensões exigem proposta/revisão.
 - Variar identidade do clube via configurações autorizadas, não via layouts arbitrários, CSS de terceiros ou forks do app.
 - Agenda manual primeiro, com origem externa preparada; web/app consultam apenas API ClubeFã. Manter item estável, separar status editorial/esportivo, não duplicar jogos nem sobrescrever override sem revisão. Reusar MatchCard na Home; não contratar API sem ADR. Ler docs/product/agenda.md e docs/architecture/sports-integrations.md ao tocar Agenda.

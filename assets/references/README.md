@@ -1,0 +1,9 @@
+# Referências visuais — ClubeFã (conceitos, não dados reais)
+
+Todos os arquivos desta pasta são mockups gerados para o projeto, não evidência histórica/esportiva e não devem ser usados como assets oficiais/runtime. Nomes, placares, fotos, datas, estatísticas e identidade de exemplo são ilustrativos. Tokens/layout/semântica documentados têm precedência; validar licenças e dados reais antes de qualquer uso em produção.
+
+- [mobile-shell-home-agenda-memorial.png](mobile-shell-home-agenda-memorial.png) — nova referência de composição mobile das três telas: cabeçalho completo só Home, compacto nas internas, barra inferior comum e busca única. Conteúdo, escalas, iconografia e dimensões candidatos; não inferir fatos dos exemplos.
+- [memorias-viewer.png](memorias-viewer.png) — referência para os dois visores imersivos; a visão de Memorial à esquerda está supersedida pelo shell atual; não repetir o campo de busca nem misturar tipos na seção Conquistas. Uniformizar Ver registro, alternativa ao gesto vertical e controles acessíveis.
+- [memorial-admin.png](memorial-admin.png) — referência do painel administrativo do Memorial (lado direito); o layout público antigo à esquerda está supersedido. Limites de upload e fatos fictícios ainda não definidos.
+
+Os agentes devem verificar os docs de produto e Design System antes de implementar; não copiar mockup pixel a pixel quando contradisser regra aprovada.

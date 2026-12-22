@@ -15,7 +15,7 @@ A fonte de propostas de tokens está em tokens.proposed.json. Antes de qualquer 
 - Reações selecionadas: além de cor, estado visível (preenchimento/contorno) e rótulo acessível. Votos, contadores e botões não dependem só da cor.
 
 ## Layout visual
-Espaço neutro, tipografia sem serifa, identidade centralizada quando adequada ao viewport, sem grandes cabeçalhos sólidos. Mockup dark aprovado usa identidade lado a lado em viewport largo; mobile prioriza legibilidade e pode empilhar. Alinhar títulos/conteúdo à esquerda, não centralizar tudo. Logo no AppBar, separadores sutis, pouca sombra e nenhum gradiente pesado. Próximo jogo seguido imediatamente do mural. Ações de compartilhamento/comentário como ícones + contadores; restrição sócio após toque. Não adicionar imagem de background, texto redundante ou badges de bloqueio.
+Espaço neutro, tipografia sem serifa, identidade centralizada quando adequada ao viewport, sem grandes cabeçalhos sólidos. Mockup dark aprovado usa identidade lado a lado em viewport largo; mobile prioriza legibilidade e pode empilhar. Alinhar títulos/conteúdo à esquerda, não centralizar tudo. No mobile, aplicar [AppShell e navegação](mobile-shell.md): ClubProfileHeader completo só na Home; CompactClubHeader nas internas, BottomNavigation persistente e ImmersiveLayout nas experiências imersivas. Isso substitui menu de módulos abaixo do escudo no mobile dos mockups anteriores. Uma única lupa contextual no topo. Web responsiva mantém navegação adequada. Logo no AppBar, separadores sutis, pouca sombra e nenhum gradiente pesado. Próximo jogo seguido imediatamente do mural. Ações de compartilhamento/comentário como ícones + contadores; restrição sócio após toque. Não adicionar imagem de background, texto redundante ou badges de bloqueio.
 
 ## Acessibilidade
 Meta WCAG 2.2 AA, contraste de texto normal >=4.5:1, texto grande >=3:1, contraste de controles/indicadores >=3:1 quando pertinente. Verificar foco visível e navegação teclado web, leitor de tela nativo, escala de fonte, redução de movimento e alvos de toque confortáveis (44–48 unidades como objetivo). Não usar apenas cor para transmitir significado. Localizar labels e formatos pt-BR. Revisar tamanhos compactos e telas grandes, temas e identidades contrastantes, conteúdo longo, vazio/erro/loading. Não afirmar conformidade antes de testar.
@@ -36,3 +36,20 @@ Consultar [Agenda](../product/agenda.md). Usar os mesmos componentes nos temas e
 | SyncStatus (admin) | fonte, última sincronização bem-sucedida, erro/revisão/andamento, ação quando habilitada; nunca na home pública |
 
 Reutilizar primitives existentes e tokens propostos após validação; adicionar novos tokens só com revisão. CalendarStrip e filtros acessíveis a teclado, leitor de tela e toque; MatchCard/ScoreCard com descrição dos times e placar. Mockup aprovado “Agenda do clube em dois painéis” é ilustrativo; imagens e calendário não são dados reais. Ainda não foi versionado.
+
+## Memorial — composições
+Ler [Memorial](../product/memorial.md) e [Mobile shell](mobile-shell.md). Componentes da Agenda e Home continuam compartilhados.
+
+| Componente | Contrato / estados |
+|---|---|
+| AchievementCard | conquista e categoria, data com precisão, mídia associada, vínculo para registro; sem dupla contagem |
+| TrophyCard / ArtifactCard | objeto, fotografia/miniatura, data, categoria, alt, missing media; não confundir objeto e título |
+| LegendCard | nome, função, período, retrato ou fallback, link histórico independente do elenco atual |
+| HistoricalTimeline | marcos ordenados por data/precisão, estado data desconhecida explícito, alternativa acessível em lista |
+| MemorialGallery | agrupamento, filtros, estados loading/vazio/erro, galerias responsivas sem conteúdo fictício |
+| MemorialEntryForm | formulário dinâmico por tipo, fontes, relações, mídia, state draft/review/published, permissão e validação |
+| MemoryPreviewCard / MemoryCollection | miniatura vertical, categoria/título, registro publicado e ordem curada, fallback visual |
+| ImmersiveMemoryViewer / MemoryDetailPanel | gesto vertical e alternativa acessível, item atual/total, mídia preservando proporção, contexto, Voltar e Ver registro consistentes, ações salvar/compartilhar |
+| ChampionshipStars | composição compartilhada; vínculo autorizado a conquista, sem geração automática ou duplicar estrelas integradas ao escudo |
+
+Não inventar variante gótica, efeitos metálicos de interface, UI de redes sociais, busca duplicada ou tokens novos; ouro apenas em distinções/ativos de conquistas. Referência visual revisada: navegação persistente inferior e busca única; os cards de uniformes/ídolos não pertencem à lista de conquistas e “Ver registro” deve ter padrão consistente.

@@ -6,7 +6,7 @@ Status: conceito visual e direção de produto aprovados por PH em 22/12/2026. R
 Centralizar partidas, resultados e acontecimentos do clube em uma linha do tempo e calendário. Funcionar mesmo para clubes sem cobertura em APIs; começar com cadastro manual, preparar a evolução para importação externa. Não confundir Agenda (quando acontece) com Eventos (participar de campanhas, concursos, votações etc.). Campanhas podem aparecer na Agenda por suas datas, com uma ligação à experiência de participação; não duplicar sua fonte de verdade.
 
 ## Visão do torcedor (web e app)
-- AppBar, ClubHeader e ClubNav consistentes com Home; Agenda ativa, sem repetir marca ou usar banner.
+- Mobile: CompactClubHeader (sem contadores, CTAs nem escudo/estrelas grandes) e BottomNavigation persistente com Agenda ativa; uma lupa contextual no topo, sem busca duplicada. Web usa navegação responsiva apropriada; ver docs/design/mobile-shell.md. Sem banner.
 - Filtros Todos | Jogos | Eventos; calendário mensal ou lista, navegação por mês e faixa semanal com marcação de dias. Seleção de data e filtro funcionam em conjunto; definir comportamento de seleção e navegação nos detalhes antes de implementar.
 - Próximos: MatchCard com mandante/visitante, escudos, competição, hora, local, status quando necessário; EventCard com título, categoria, data/hora e local. Ordenar por início, com desempate estável; partida em andamento em destaque sem exigir placar ao vivo no MVP.
 - Resultados anteriores: MatchScoreCard, placar e status Encerrado. Não mostrar 0–0 quando resultado desconhecido. Adiado/cancelado não aparece como encerrado; datas indefinidas explicitamente indicadas.

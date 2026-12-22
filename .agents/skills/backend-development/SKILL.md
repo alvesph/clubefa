@@ -8,3 +8,5 @@ description: "Implementar ou revisar NestJS, módulos de domínio, contratos API
 Leia docs/architecture/overview.md, docs/architecture/data-security.md, docs/product/roles.md e spec. Modele domínio antes de endpoint. Valide DTOs runtime, identifique tenant/ator no servidor, proteja ID de objetos, aplique invariantes e transações. Não permita reações incompatíveis com tipo de post; comentário exige status ativo no clube. Evite N+1, contadores duplicados e escrita sem idempotência. Documente contrato/erros/versionamento e migrations, escreva testes unitários e integração negativos. Não introduzir ORM/provedor sem decisão aprovada.
 
 Para Agenda, leia docs/architecture/sports-integrations.md e docs/product/agenda.md. Implemente manual primeiro; normalize provedores no backend, preserve IDs e override, teste duplicatas, status separados e autorização de sincronização.
+
+Ao trabalhar em navegação mobile ou Memorial, consultar docs/design/mobile-shell.md e docs/product/memorial.md. Preservar shell, busca única, viewer acessível e classificação/proveniência/autorizações; não duplicar componentes, dados ou registros.

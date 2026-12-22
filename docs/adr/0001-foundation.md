@@ -15,7 +15,7 @@ Multi-tenant desde o início; web Next.js/React, app único React Native/Expo e 
 - DS: fontes, tokens, ícone do punho vetorial licenciado, breakpoints/contraste, catálogo, nav labels finais, regras de estrelas.
 - Modelo de dados e autenticação/SSO, ORM, DB/storage, hospedagem, custos, política de consentimento/moderação, aprovação de materiais públicos, verificação de sócio, leitura de comentários.
 - Semântica amarelo versus vermelho numa interação tipo like/dislike, regras de voto/reatividade. Decidir se serão crítica leve/forte ou alternativas específicas por publicação. Não tratar como punição do indivíduo.
-- Conceito visual da Agenda aprovado em 22/12/2026; fornecedor, política de sync/override e notificações pendentes, conforme ADR 0002; Elenco, Eventos, Torcida, Memorial, editor, admin e billing a refinar.
+- Conceito visual da Agenda aprovado em 22/12/2026; fornecedor, política de sync/override e notificações pendentes, conforme ADR 0002; Memorial e navegação mobile conceitualmente aprovados conforme ADR 0004; Elenco, Eventos, Torcida, editor, admin e billing a refinar.
 - Planos/benefícios, VIP, cobrança, app-only enforcement e antifraude, regras de campanhas.
 
 ## Processo

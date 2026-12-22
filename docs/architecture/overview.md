@@ -35,3 +35,6 @@ MVP manual e persistido, depois adaptadores de fornecedores com IDs estáveis, n
 
 ## Evolução
 Começar com ambientes dev/test e piloto; simplificar deploy e custo. Adicionar filas/cache somente com caso medido, não por hábito. Cada escolha relevante recebe ADR com alternativas, impacto, segurança e plano de reversão.
+
+## Memorial
+Domínio Memorial mantém registros tipados, relações autorizadas no tenant e precisão/ fonte de data histórica. Coleções Memórias são projeção curada de registros publicados; não duplicar acervo. Relacionar estrelas e conquistas publicadas conforme configuração explícita. Modelo definitivo/armazenamento de mídia pendentes; ver docs/product/memorial.md.
