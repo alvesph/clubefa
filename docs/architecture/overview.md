@@ -41,3 +41,6 @@ Domínio Memorial mantém registros tipados, relações autorizadas no tenant e 
 
 ## Elenco e identidade esportiva
 Domínio de pessoas/vínculos distingue Person, Club, Squad, ClubAffiliation e UserAccount; governança de identidade global e autorização escopada ao próprio clube. Preparar trajetória e vínculo com Memorial, sem construir conta social ou provedor de estatísticas antecipadamente. Ver docs/architecture/people-affiliations.md.
+
+## Eventos e campanhas
+Domínio Campanhas com catálogo de templates versionado e controlado pela plataforma, instâncias por tenant, fases e participações tipadas; API de capabilities/visibilidade alimenta a quinta aba condicional. Agenda projeta datas, não duplica fonte. MVP concurso de uniformes web-submissão/admin-seleção/app-voto final, sem decisão de fornecedor ou código remoto. Ver docs/architecture/campaign-engine.md.

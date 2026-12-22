@@ -11,11 +11,11 @@ A ordem é proposta; nenhuma fase de código iniciada. Abrir uma tarefa/PR por f
 | 4 — Home/Mural | Header, próximo jogo via mock/contrato, conteúdo oficial, avaliações, permissões de comentários, contadores | UI aprovada, reações idempotentes, membro certo, estados completos |
 | 5 — Agenda | Conceito aprovado; listagem/calendário, cadastro e gestão manual, partidas/resultados, base para fontes externas | contrato, CRUD e autorização; integração Home; fornecedor externo opcional em etapa posterior aprovada |
 | 6 — Memorial/Elenco/Torcida | Memorial/Memórias e Elenco com conceito aprovado; vínculos esportivos estáveis; Torcida pendente; destaque de sócios consentido | histórico com fonte, conteúdo autorizado, visibilidade, viewer acessível, lista vertical e isolamento de vínculos |
-| 7 — Eventos/Uniformes | Editor 2D web, submissão, seleção pelo clube, votação final mobile | regras/antifraude validadas, arquivos moderados |
+| 7 — Eventos/Uniformes | Motor de campanhas por template único, aba condicional, editor 2D/submissão web, seleção clube, voto final mobile e resultado | 4/5 destinos por tenant, regras/antifraude aprovadas, arquivos moderados, fases/links consistentes |
 | 8 — Admin/billing evolutivo | Operação/mídia, associação, planos e cobrança conforme decisões | entitlements auditados, custos e integração revisados |
 | 9 — Piloto | Dados validados, telemetria, runbook, backup/restore, QA e aceite do clube | readiness e rollback, privacidade revisada |
 
 Admin/autorização mínima e onboarding precisam existir antes de publicar itens reais; fase 8 é evolução, não adiamento de controle. O cronograma pode evoluir: conceito da Agenda já aprovado e documentado, sem construir os fluxos pendentes antes de revisão.
 
 ## Próxima tarefa sugerida
-Fase 1: especificar catálogo de tokens/componentes e estados, validar referência Home e ícone do punho, incorporar AppShell e componentes de Agenda, Memorial, Memórias e Elenco aprovados, com estados e contratos, sem implementar tela. Depois aprovar stack de scaffold. Não iniciar código até pedido/aceite.
+Fase 1: especificar catálogo de tokens/componentes e estados, validar referência Home e ícone do punho, incorporar AppShell e componentes de Agenda, Memorial, Memórias, Elenco e Eventos aprovados, com estados e contratos, sem implementar tela. Depois aprovar stack de scaffold. Não iniciar código até pedido/aceite.

@@ -9,3 +9,5 @@ Todos os arquivos desta pasta são mockups gerados para o projeto, não evidênc
 Os agentes devem verificar os docs de produto e Design System antes de implementar; não copiar mockup pixel a pixel quando contradisser regra aprovada.
 
 - [elenco-lista-perfil.png](elenco-lista-perfil.png) — referência revisada do Elenco: lista vertical agrupada por posição, comissão em lista e perfil individual futuro. Nas telas de detalhe, observar cabeçalho contextual sem repetir barras; dados/rostos e temporadas são fictícios, não identificação de atletas reais. Exibir vínculos atuais somente quando vigentes; perfil avançado/estatísticas não fazem parte do escopo imediato.
+
+- [events-campaign-navigation.png](events-campaign-navigation.png) — referência de Home sem campanha (4 tabs), Eventos com campanha (5 tabs) e configuração admin. ADR 0006 prevalece sobre quinta aba fixa dos mockups anteriores. Datas, elegibilidade, limites de arquivo e arte são fictícios/candidatos; arte não oficial, não reutilizar como runtime.

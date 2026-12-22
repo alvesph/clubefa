@@ -15,7 +15,7 @@
 | Agenda | Calendário/lista, partidas, placares, eventos próprios e gestão manual; integração externa futura | conceito visual e direção aprovados; ver [Agenda](agenda.md) |
 | Memorial | Conquistas, Acervo, Ídolos, História e Memórias imersivas | conceito aprovado; ver [Memorial](memorial.md) |
 | Elenco | Jogadores, comissão técnica, equipe de apoio e perfis/vínculos | direção visual aprovada; ver [Elenco](squad.md) |
-| Eventos/Concursos | Campanhas e editor/submissão/votação | regras de canal definidas; fluxos pendentes |
+| Eventos/Concursos | Aba condicional de campanhas, catálogo de modelos, editor/submissão/votação | direção aprovada; primeiro concurso de uniformes, detalhes pendentes; ver [Eventos](campaigns.md) |
 | Torcida/Sócios | Identidade de torcida, associação, reconhecimento | conceito; privacidade e benefícios pendentes |
 | Administração | Gestão do clube, conteúdo, moderação, operação mídia | papéis e fluxo a detalhar |
 | Cobrança | Planos/entitlements do clube/plataforma | proposta; decisão antes de implementação |

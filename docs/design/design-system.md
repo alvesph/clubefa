@@ -68,3 +68,17 @@ Ler [Elenco](../product/squad.md). A lista vertical é padrão aprovado, não um
 | PlayerStatistics | futuro, por fonte/partida/temporada, ausência explícita; não inventar números |
 
 Reutilizar PersonProfile no Memorial quando identidade confirmada; LegendCard continua opção de apresentação histórica. Perfil avançado e estatísticas são preparação, não entrega de código.
+
+## Eventos e campanhas
+ADR 0006 substitui a regra de cinco destinos fixos: 4 permanentes, quinto Eventos condicional com campanha elegível. Usar [shell](mobile-shell.md) e [especificação](../product/campaigns.md). Visual idêntico em light/Dracula; nenhuma tela de eventos vazia permanente, nenhum layout arbitrário por clube.
+
+| Componente | Contrato conceitual |
+|---|---|
+| DynamicNavigationItem | componente/composição de BottomNavigation, capacidade por tenant, estado selecionado, foco/4 e 5 destinos, fallback |
+| CampaignCard | imagem autorizada, título, fase/status, período, CTA contextual único, lista se múltiplas campanhas |
+| CampaignTimeline | etapas ordenadas e datas, estado atual/concluído/pendente/cancelado acessível, sem depender de cor |
+| CampaignStatus | status editorial/fase explícitos, labels consistentes, sem badges redundantes |
+| CampaignConfigurator | admin web: catálogo controlado, formulário validado por tipo, prévia, rascunho/publicação/permissão |
+| CampaignAction | CTA por fase/canal/capability: web submission, admin selection, mobile vote, resultado; loading/disabled/expired/error |
+
+Reusar componentes base e tokens; detalhes do editor e votação serão especificados antes de implementar. Referência [campanha e navegação dinâmica](../../assets/references/events-campaign-navigation.png) é fictícia e não fixa datas/limites, critérios ou arte oficial.

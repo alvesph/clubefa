@@ -19,12 +19,13 @@ Esta é a base documental canônica em docs/ai. Leia docs/engineering/branch-wor
 | CI/CD, custos, métricas, resiliência | .agents/skills/platform-sre/SKILL.md |
 
 ## Regras inegociáveis
-- Mobile AppShell obrigatório: ClubProfileHeader completo só na Home, CompactClubHeader nas internas; BottomNavigation com destinos Início/Agenda/Memorial/Elenco/Eventos; ImmersiveLayout oculta nav/global header nos fluxos imersivos; uma única lupa contextual. Ler docs/design/mobile-shell.md. Memorial respeita classificação, fontes e relações; nenhuma estrela automática nem dado histórico inventado. Ler docs/product/memorial.md.
+- Mobile AppShell obrigatório: ClubProfileHeader completo só na Home, CompactClubHeader nas internas; BottomNavigation com quatro destinos permanentes Início/Agenda/Memorial/Elenco e Eventos condicional por campanha publicada/visível; ImmersiveLayout oculta nav/global header nos fluxos imersivos; uma única lupa contextual. Ler docs/design/mobile-shell.md. Memorial respeita classificação, fontes e relações; nenhuma estrela automática nem dado histórico inventado. Ler docs/product/memorial.md.
 - Design System primeiro. Não inventar cores, espaçamentos, ícones, componentes, menus, fontes, estados ou hierarquia. Usar tokens semânticos e componentes documentados; extensões exigem proposta/revisão.
 - Variar identidade do clube via configurações autorizadas, não via layouts arbitrários, CSS de terceiros ou forks do app.
 - Agenda manual primeiro, com origem externa preparada; web/app consultam apenas API ClubeFã. Manter item estável, separar status editorial/esportivo, não duplicar jogos nem sobrescrever override sem revisão. Reusar MatchCard na Home; não contratar API sem ADR. Ler docs/product/agenda.md e docs/architecture/sports-integrations.md ao tocar Agenda.
 - Multi-tenancy e autorização no servidor desde o primeiro recurso; nunca confiar no tenantId, role, membership ou preço informado pelo cliente.
 - UI e API devem compartilhar contratos, não regras de autorização no cliente. Validação em runtime nas fronteiras.
+- Campanhas via templates controlados pela plataforma; não executar telas/regras arbitrárias do clube. Eventos só com campanha participativa visível, nunca evento comum da Agenda. Ler docs/product/campaigns.md e docs/architecture/campaign-engine.md; validar publicação, fases, canais e elegibilidade no backend.
 - Um aplicativo móvel para todos os clubes; editor/submissão de camisas na web, votação popular dos finalistas exclusivamente no app.
 - Sem curtidas convencionais: Torcer com o punho aprovado; cartões amarelo e vermelho apenas no tipo de postagem de avaliação. Comentários enviados somente por sócios-torcedores autorizados; regra aplicada no backend e convite apresentado após toque, sem selo de bloqueio na home.
 - Sem inventar dados reais, fornecedores, versões de libs, credenciais, Clubes/partidas, ou liberar conteúdo privado. Usar fixtures explícitas em dev.

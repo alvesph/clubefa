@@ -35,3 +35,6 @@ Separar publicação (DRAFT, PUBLISHED, ARCHIVED; REVIEW_REQUIRED como sinal/est
 
 ## Pendências
 Escolher fornecedor/cobertura/licença e custo; regras de prioridade por campo, auto-publicação, frequência de sincronização, política de notificações, fuso de apresentação, fonte de adversários e competição, categorias finais e UX de detalhes. Não contratar API ou implementar integração ao vivo antes de aprovar.
+
+## Campanhas
+Datas públicas de campanhas participativas são projeção do domínio Campanhas (mesma fonte e links de fase/resultado). Um treino, jogo ou evento de calendário nunca ativa Eventos; aba condicional somente com campanha publicada e visível. Após arquivo, links históricos publicados podem continuar acessíveis. Ver [Campanhas](campaigns.md).

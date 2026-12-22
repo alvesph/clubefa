@@ -4,7 +4,7 @@ Data: 2026-12-22. Status: direção visual e produto aceitos por PH; detalhes de
 ## Decisões
 Memorial com Conquistas, Acervo, Ídolos e História; registros históricos interligados, distinção entre conquista e objeto, fontes/precisão de data, publicação autorizada. Memórias é experiência imersiva por imagem/vídeo, curada, com navegação vertical acessível, detalhe, sem likes nem cópia de redes sociais. Estrelas associáveis a conquistas por decisão explícita do clube.
 
-AppShell mobile padrão: perfil completo exclusivamente na Home, compacto nas principais telas internas, BottomNavigation de cinco destinos persistente, ImmersiveLayout sem nav/global header para Memórias e fluxos focados. Uma única busca contextual via lupa do header, com opção de escopo amplo. Adequar Home e Agenda ao padrão. Web responsiva não recebe automaticamente shell mobile.
+AppShell mobile padrão: perfil completo exclusivamente na Home, compacto nas principais telas internas, BottomNavigation persistente (originalmente cinco destinos fixos; regra substituída por quatro fixos + Eventos condicional, ADR 0006), ImmersiveLayout sem nav/global header para Memórias e fluxos focados. Uma única busca contextual via lupa do header, com opção de escopo amplo. Adequar Home e Agenda ao padrão. Web responsiva não recebe automaticamente shell mobile.
 
 ## Consequências
 Conteúdo de novos módulos varia, estrutura permanece uniforme; exige catálogo de componentes, rotas, safe areas, estados e acessibilidade. Registros, estrelas e relações exigem isolamento, curadoria, proveniência e mídia autorizada; evitar contagem duplicada. Mockups fictícios não são fatos históricos.

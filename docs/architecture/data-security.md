@@ -29,3 +29,6 @@ Proteger estado de publicação em consulta, busca, mídia, compartilhamento, co
 
 ## Pessoas e vínculos esportivos
 Identidade compartilhada não implica edição global por staff. Escopar vínculos, imagens, atributos e publicação ao tenant; governar Person centralmente, evitar merge por homônimos e manter identidade esportiva separada de conta. Dados públicos mínimos/autorizados, atenção especial a menores e dados de saúde/PII, nenhum login ou permissão automática. Testar vínculos de clubes diferentes da mesma pessoa. Ver docs/architecture/people-affiliations.md.
+
+## Campanhas
+Servidor valida tenant, template/config permitido, publicação, fase/tempo, ação, canal e elegibilidade. Capability de nav não é autorização; impedir acesso direto cross-tenant, execução/config arbitrária, votos fora de janela ou a finalista inválido. Idempotência e integridade de apuração, antifraude e app-only a definir, sem confiar em header; mídia autorizada, votos privados conforme política, auditoria sem PII. Ver docs/architecture/campaign-engine.md.
