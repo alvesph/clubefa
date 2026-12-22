@@ -20,3 +20,6 @@ Explorar global não é superadmin: validar visibilidade e tenant do objeto, pre
 ADR 0009: validar fonte/direitos, publicação, match/equipe/atleta, cache/autorização/entitlement, sem raw tracking/PII de atletas ou segredo no app. Nenhum provedor externo no MVP.
 
 ADR 0010: validar RBAC + entitlement e tenant mesmo em Premium, relatórios agregados, downgrade/revogação, slots patrocinados escopados, URLs/mídia autorizadas, privacidade, sem PII/trackers externos. Segurança/moderação não premium.
+
+## ADRs 0011/0012
+Ver docs/architecture/identity-and-club-verification.md e docs/architecture/modular-platform.md: MFA staff/operação, aprovação de club claim e titularidade atômica, evidência privada, anti-impersonação, catálogo único. Flags não substituem autorização; testes negativos e revogação de capability/caches.

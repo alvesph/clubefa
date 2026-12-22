@@ -20,3 +20,6 @@ ADR 0008: testar duas navegações sem sobreposição, retorno/foco/scroll, aus�
 ADR 0009: testar estado manual, cobertura/atraso/correção, identidade e dedup, orientação espacial e limites, seleção de atleta atualizando painel/camada, acessibilidade, sem PNG solto, sem dados ausentes como zero.
 
 ADR 0010: DS stories em temas, viewport, teclado, a11y, motion reduzido, estado/retry sem duplicação, contraste real, teste Free/Premium e cross-tenant, sponsor expiração e ausência sem espaço vazio. Compose somente branch de código; reportar checks executados.
+
+## ADRs 0011/0012
+Ver docs/architecture/modular-platform.md e docs/engineering/versioning-and-rollback.md. Testar habilitado/desabilitado, dependência ausente, cliente antigo, deep link, entitlement/role, isolamento, dados preservados, migrations/rollback; catálogo/claim concorrente e MFA/revogação quando aplicável.

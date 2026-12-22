@@ -20,3 +20,6 @@ Multi-tenant desde o início; web Next.js/React, app único React Native/Expo e 
 
 ## Processo
 Novo ADR para decisões irreversíveis/relevantes, com contexto, alternativas, decisão, consequências, status (proposed/accepted/superseded), data e responsável. Não guardar segredo ou dado pessoal neste documento.
+
+## Complementos posteriores
+ADRs 0011 e 0012 definem direção de cadastro/catalogação verificada, modularidade integral e política de versões/rollback. Mecanismos de auth, persistência, config e release ainda dependem dos gates específicos; sem antecipar implementação ou infraestrutura.

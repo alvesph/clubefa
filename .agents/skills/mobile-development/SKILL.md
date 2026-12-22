@@ -20,3 +20,6 @@ ADR 0008: leia docs/product/explore.md e docs/design/mobile-shell.md; dois conte
 Central da partida (futuro): ler docs/product/match-analysis.md e ADR 0009. Detalhe contextual sem nova aba, fonte única, atraso honesto e campo renderizado a partir de dados com seleção de atleta/lista acessível; sem PNG como mapa, sem API direta do app.
 
 ADR 0010: app nativo posterior à validação web; compartilhar tokens/contratos e comportamentos, não DOM. Respeitar safe areas/escala/toque/movimento reduzido, microinterações discretas; voto final continua app-only.
+
+## ADRs 0011/0012
+Usar módulos compilados, tokens/contratos e registro local; ignorar capability desconhecida, fallback para cliente antigo sem download de código. Ler docs/architecture/modular-platform.md e docs/engineering/versioning-and-rollback.md; compatibilidade API e IDs de build das lojas.

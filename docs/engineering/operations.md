@@ -23,3 +23,6 @@ Medir atraso origem→persistência→UI, cobertura por conjunto, p95 e custo po
 
 ## Ambiente local web-first
 ADR 0010: Docker Compose dev com web/API/DB e Storybook, saúde, volumes, isolamento/dev-test, secrets fora do repo; sem provisionamento cloud ou APIs externas. Validar comandos no scaffold feat/web-foundation; detalhes em docs/engineering/local-development.md. Monitorar custos de publicidade/relatórios apenas quando ativos; não introduzir adtech ou billing antes de aprovação.
+
+## Módulos e releases
+ADR 0012: registro de versão/capabilities, mudanças auditadas e kill switch por módulo/tenant/global; medir disponibilidade e custo/erros por domínio com cardinalidade controlada. Artefatos imutáveis, manifesto com SHA documental/código, compatibilidade API/mobile/schema, rollback para conjunto saudável após validação de migrations; restaurar DB somente com plano, restore testado e RPO/RTO. Ver [versionamento e rollback](versioning-and-rollback.md). Sem pipeline, hosting, registry ou loja configurados nesta fase.

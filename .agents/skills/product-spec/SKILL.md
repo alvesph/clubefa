@@ -22,3 +22,6 @@ Explorar é descoberta pública transversal, sem portal jornalístico; leia docs
 ADR 0009: MVP manual sem API; priorizar placar oportuno após base e análise interativa pós-jogo como etapa posterior. Validar cobertura, licenças, custo, regras e flags antes de implementar; nenhum preço premium ou fornecedor aprovado.
 
 ADR 0010: planos Free/Premium de clube, métricas básicas úteis, segurança inclusiva, publicidade/parcerias diretas identificadas. Limites e preços pendentes, sem adtech/cobrança/MVP real. Validar escopo e critérios em docs/product/monetization.md.
+
+## ADRs 0011/0012
+Especificar escopo/eligibilidade, dependências, inputs/outputs, ownership, toggles, entitlement/role e fallback; catálogo/inclusão/gestão oficial separados de identidade de usuário. Futuro amador/consulados apenas em notas. Ler docs/product/onboarding-and-club-registry.md e docs/architecture/modular-platform.md.

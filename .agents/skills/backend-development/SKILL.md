@@ -22,3 +22,6 @@ Leia docs/architecture/explore-and-predictions.md para Explorar/Jogos; projeçã
 ADR 0009: leia docs/architecture/match-data-and-analysis.md. MVP manual, sem API externa; futuro match canônico, provenance/freshness/capabilities, ingestão compartilhada, validação de identidade e versões; análise pós-jogo opcional por dataset, sem tracking/infra antecipados.
 
 ADR 0010: entitlements por tenant e RBAC independentes, default Free conforme política, validação servidor-side de capacidades/limites, cache/downgrade/revogação; anúncios autorizados sem HTML/JS ou trackers. Ver docs/architecture/entitlements-and-sponsorship.md. Sem cobrança real antes do gate.
+
+## ADRs 0011/0012
+Respeitar limites NestJS, portas/contratos e propriedade de dados/migrations; consultar docs/architecture/modular-platform.md e docs/engineering/versioning-and-rollback.md. Ativação global/tenant no servidor, fail closed, sem circularidade ou acesso direto ao internals de outro módulo.

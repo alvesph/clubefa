@@ -22,3 +22,6 @@ Explorar/Jogos: leia docs/product/explore.md, shell ADR 0008 e catálogo; títul
 Para análise esportiva futura, leia docs/product/match-analysis.md e catálogo de Central da partida. Componentes interativos orientados a dados, unidade/legenda/alternativa acessível, ausência distinta de zero, formação vs heatmap de eventos/tracking. Sem desenho estático substituindo interação.
 
 ADR 0010: leia docs/design/foundations-and-motion.md e tokens.proposed.json. Baseline Inter/Lucide, estados/breakpoints, motion discreto agitar punho só em ação, reduzido acessível, variações Light/Dracula em stories, anúncios rotulados compactos. Validar contraste/licença e não inventar ativos.
+
+## ADRs 0011/0012
+Compor módulos com shell/slots/tokens existentes, sem lacunas nos estados desativados e sem menu redundante; cadastro curto, busca e status acessíveis. Ler docs/product/onboarding-and-club-registry.md e docs/architecture/modular-platform.md.

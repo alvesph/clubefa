@@ -12,3 +12,6 @@ Para Eventos, ler docs/product/campaigns.md e docs/architecture/campaign-engine.
 Para Insights, Operação e Equipe/Acessos, ler docs/product/analytics.md e docs/product/roles.md. Separar shells/rotas privadas, UI responsiva de métricas e convite/revogação; autorização sempre no backend.
 
 Web-first ADR 0010: Storybook como catálogo antes das telas; Compose local apenas branch de código, validar breakpoints, temas, motion, estados e fixtures de dois clubes. Ler docs/engineering/local-development.md e fundamentos.
+
+## ADRs 0011/0012
+Organizar features por módulo e compor shell/slots a partir de registro tipado; lazy load por rota, sem fetch de recurso desativado, fallback deep-link seguro, teste responsivo. Ler docs/architecture/modular-platform.md, docs/engineering/versioning-and-rollback.md.

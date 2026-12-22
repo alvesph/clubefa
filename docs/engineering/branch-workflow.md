@@ -33,3 +33,6 @@ README de setup, configuração de CI, testes, migrations e scripts operacionais
 
 ## Web-first
 ADR 0010: compose/Dockerfiles, stories, tokens executáveis, testes/README técnico entram somente na branch feat/web-foundation (ou equivalente) baseada em main. A branch docs/ai contém apenas especificação; consultar via worktree, registrar SHA no PR. Não executar o app a partir de docs/ai nem mesclar documentação na main. Ver docs/engineering/local-development.md.
+
+## Releases
+SemVer e tags de aplicação somente sobre commits aprovados de main quando existir código; SHA docs/ai registrado nos PRs e manifesto de release. PRs de módulo são fatias independentes, respeitam contratos, dependências e gates. Não criar tags ou pipeline nesta atualização documental. Ver [versionamento e rollback](versioning-and-rollback.md).

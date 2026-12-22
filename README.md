@@ -44,3 +44,11 @@ As skills do projeto estão em `.agents/skills/`; cada uma referencia a document
 **Branch canônica:** docs/ai (não mesclar em main).
 
 **Estado:** fundação documental; nenhuma aplicação implementada. Não há comandos de build até a fase de scaffold. Repositório público: jamais versionar credenciais, dados reais de torcedores ou materiais de terceiros sem autorização.
+
+## Cadastro, arquitetura modular e releases
+- [Cadastro e catálogo de clubes](docs/product/onboarding-and-club-registry.md)
+- [Identidade e verificação institucional](docs/architecture/identity-and-club-verification.md)
+- [Plataforma modular: API, web e app](docs/architecture/modular-platform.md)
+- [Versionamento e rollback](docs/engineering/versioning-and-rollback.md)
+- [ADR 0011 — Cadastro e catálogo verificado](docs/adr/0011-onboarding-and-verified-club-registry.md)
+- [ADR 0012 — Modularidade e releases](docs/adr/0012-modular-platform-and-release-policy.md)

@@ -35,3 +35,6 @@ Central da partida abre em rota de detalhe com Voltar contextual, preserva orige
 
 ## Web-first e responsividade (ADR 0010)
 Manter semântica aprovada de contextos, app nativo posterior. Web compact reusa padrão contextual de navegação inferior nas superfícies públicas; desktop web usa sidebar/horizontal adequada sem duplicar barras. Admin web com drawer/sidebar responsivo e sem barra pública; breakpoints e motion em docs/design/foundations-and-motion.md. Sem título redundante, nem spawn de animação ao trocar contexto.
+
+## Composição por capability
+ADR 0012: registro local de módulos, capabilities backend e compatibilidade do cliente determinam contribuições de UI. Quatro destinos contextuais normais quando disponíveis e Eventos condicional como definido; shell/core sempre acessível. Se módulo desligado, ocultar destino/widget, reorganizar sem lacunas, fallback de seleção/deep link seguro e retorno ao contexto. Não baixar código remoto nem conceder acesso por navegação. Rever variações de menu no Design System; sem layout inventado. [Arquitetura modular](../architecture/modular-platform.md).

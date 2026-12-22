@@ -20,7 +20,7 @@ Sócio é estado/vínculo com o clube, não uma permissão de staff nem premium 
 Sócios contidos no total de torcedores do clube conforme direção anterior; contagem sem duplicatas e metodologia explícita (proposta: união de ClubSupport ativo e sócios ativos, validar caso de sócio sem declaração). Interesse, acompanhamento de partida e reação de post nunca contam como torcida. Preferências e palpites são privados por padrão. Exibição de @ e avatar de sócio em destaque somente mediante consentimento/preferência pública, com revogação; nunca publicar pagamentos, e-mail, telefone ou documentos. Selo de associação não significa identidade verificada globalmente.
 
 ## Pendências
-Mecanismo de validação da associação, detalhes de identidade e recuperação/transferência de propriedade, política de denúncias e moderação, limites e direitos de cada plano, possibilidade de leitura pública de comentários, política de consentimento e exclusão.
+Mecanismo de validação da associação, detalhes técnicos de identidade e recuperação/transferência de propriedade (direção definida pelo ADR 0011), política de denúncias e moderação, limites e direitos de cada plano, possibilidade de leitura pública de comentários, política de consentimento e exclusão.
 
 ## Equipe e acessos — delegação no MVP
 Direção aprovada por PH em 22/12/2026: dono pode delegar moderação e níveis de visualização a outras pessoas. Matriz de papéis predefinidos abaixo é proposta inicial (não hierarquia automática, sem editor arbitrário de políticas ou RBAC global).
@@ -44,7 +44,10 @@ Papéis são templates de capacidades explícitas por ClubStaffAssignment, não 
 3. Lista pendente/ativo/revogado; alterar papel ou revogar com confirmação, efeito servidor imediato (revalidar vínculo em chamadas seguintes, invalidar cache/sessões de staff apropriadas). Não permitir autoelevação, convidar como proprietário, transferir por fluxo de convite, remover último proprietário ou modificar titular sem fluxo específico.
 4. Registrar ator, clube, alvo, ação, estado anterior/novo, timestamp e motivo quando aplicável. Moderador acessa fila de denúncias e ações permitidas, não apaga irrevogavelmente evidência; ocultar/restaurar auditáveis. Estado de conteúdo e motivos conforme política; não usar cartões de avaliação como sanção. A UI oculta menus não autorizados, mas servidor nega acesso direto. Nenhum convite concede permissão de plataforma.
 
-Critérios: testar mesmo usuário moderador em A e analista em B, convite expirado/reutilizado/errado, revogação e cache, tentativa de escalada/último dono, acesso direto a Insights por moderador, isolamento de denúncias e auditoria; não conceder permissões extras ao aceitar convite. Fluxos de titularidade, política de verificação, MFA para ações críticas do titular e moderação detalhada pendentes antes da implementação.
+Critérios: testar mesmo usuário moderador em A e analista em B, convite expirado/reutilizado/errado, revogação e cache, tentativa de escalada/último dono, acesso direto a Insights por moderador, isolamento de denúncias e auditoria; não conceder permissões extras ao aceitar convite. Fluxos detalhados de titularidade, recuperação e moderação pendentes; ADR 0011 define catálogo, aprovação humana e MFA obrigatório de staff/operação, com reautenticação para ações críticas.
 
 ## Planos comerciais e papéis
 ADR 0010: Plano Free/Premium atribuído ao perfil/tenant do clube, distinto de ClubMembership e ClubStaffAssignment. Premium não concede role, moderador continua sem Insights por padrão, segurança/moderação não pagas. Capacidade de gerenciar patrocínio ou exportar relatório exige autorização explícita e escopo, não conceder papel ao anunciante. Ver docs/product/monetization.md.
+
+## Catálogo e titularidade (ADR 0011)
+Titular é concedido apenas após reivindicação aprovada pela plataforma sobre clube canônico; existência no catálogo, conta verificada, interesse ou associação não dão acesso de gestão. Clube já reivindicado usa convite do proprietário ou revisão de disputa. Revisores de evidência têm capacidade interna própria, distinta de operador analytics e staff. Ver [cadastro](onboarding-and-club-registry.md).

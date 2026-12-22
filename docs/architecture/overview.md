@@ -56,3 +56,6 @@ ADR 0009: MVP Agenda manual sem API, modelo de identidade/proveniência preparad
 
 ## Web-first e monetização (ADR 0010)
 Scaffold inicial web/API/DB/catálogo Storybook em Docker Compose local na branch de código. Componentes native depois; tokens/contratos compartilhados, sem DOM. Planos por tenant e catálogo de entitlements no backend, separados do RBAC, anúncios/patrocínios por escopo e publicação controlada. Sem cobrança/adtech, implantação externa ou serviço extra agora. Ver [dev local](../engineering/local-development.md) e [entitlements](entitlements-and-sponsorship.md).
+
+## Identidade, modularidade e releases (ADRs 0011/0012)
+Identity e Clubs separam catálogo canônico, solicitações de inclusão/gestão e tenant ativo; ver [verificação](identity-and-club-verification.md). Monólito modular e feature modules web/native com dependências conhecidas, registro estático, composição shell e capabilities globais/tenant; integração via contratos e propriedade de dados, nenhum plugin remoto. Ver [plataforma modular](modular-platform.md). Release train simples, SemVer e contratos/schema separados, artefatos imutáveis e compatibilidade de rollback web/API/mobile conforme [política](../engineering/versioning-and-rollback.md).

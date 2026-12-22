@@ -44,3 +44,7 @@ Validar relação canônica match/equipe/atleta/fonte, status, publicação, vis
 
 ## Entitlements, relatórios e anúncios
 Validar plano/entitlement além de ator, tenant e permissão de leitura/escrita, nunca confiar em plano informado pelo cliente ou conceder staff pelo Premium. Segurança/moderação não bloqueadas pelo plano; invalidar cache após downgrade/revogação. Relatórios apenas agregados autorizados, sem PII ou grupos identificáveis. Patrocínios com direitos, aprovação, escopo/tempo, mídia/URLs validadas, sem HTML/JS/trackers externos ou impersonação de conteúdo oficial; não conceder acesso ao anunciante. ADR 0010 e docs/architecture/entitlements-and-sponsorship.md.
+
+## Cadastro oficial e ativação modular
+ADR 0011: identidade global, catálogo canônico, inclusão e reivindicação com verificação institucional humana, MFA staff/operação, evidência privada e trilha de auditoria; negar privilégio pendente e impedir duplicatas concorrentes. Ver [identidade](identity-and-club-verification.md).
+ADR 0012: validar capability instalada/compatível/habilitada, papel, escopo, entitlement e publicação na API, inclusive deep links/jobs; desativação revoga capacidade sem excluir dados e invalidar cache. Core de segurança obrigatório. Testar dependências e versões de clientes e rollback compatível com schema; ver [módulos](modular-platform.md).

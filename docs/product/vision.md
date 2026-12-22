@@ -34,3 +34,7 @@ O diferencial frente a serviços de placar é a experiência integrada de clube,
 
 ## Web-first e receita (ADR 0010)
 Construir web responsiva primeiro, validar Design System/fluxos e dados fictícios em Compose local, depois app nativo único. Monetização Free/Premium do perfil de clube, Insights básicos Free e capacidades avançadas Premium; anúncios nativos e parcerias diretas discretas, sem preços, percentuais, pagamentos ou integração de adtech nesta fase. Ver [monetização](monetization.md).
+
+## Identidade e expansão futura (ADR 0011)
+Catálogo inicial curado e solicitação de inclusão/gestão verificada; perfil oficial único por clube e cadastro curto do torcedor. Consulados/afiliados, times amadores inclusive de consulados (peladas, partidas, elenco, agenda e comunidade) e outras modalidades são futuro, sem confundir com oficialidade de clube ou implementar no MVP. Ver [cadastro](onboarding-and-club-registry.md).
+Todos os módulos de produto seguem [arquitetura modular](../architecture/modular-platform.md), ativação controlada por disponibilidade, tenant, entitlement e autorização, com UX coerente.

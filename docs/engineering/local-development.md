@@ -19,3 +19,6 @@ Dockerfiles e compose.yaml, .dockerignore, .env.example sem secrets, README de s
  
 ## Gates
 Web Foundation pronto quando tokens e stories testados Light/Dracula, acessibilidade/contraste/teclado/motion, breakpoints, setup local reproduzível sem dados reais ou integrações externas, contrato API e dois tenants isolados; PR de código inclui evidências dos comandos realmente executados. Deployment, hosting, domínio, certificado/CI e custos externos dependem de decisão posterior.
+
+## Gate modular e versão
+No scaffold, estabelecer limites de features web/API, registry simples e contrato de versão/build ID, sem implementar os módulos de produto antecipadamente. Testar capability habilitada/desabilitada e fallback quando houver primeiro módulo; Compose local com lockfile e versões fixadas, build dev distinto de artefato de release. Ver [módulos](../architecture/modular-platform.md) e [releases](versioning-and-rollback.md).
