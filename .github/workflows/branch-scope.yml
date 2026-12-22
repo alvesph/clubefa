@@ -1,0 +1,43 @@
+name: Main branch scope
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  code-only:
+    name: Verify application PR scope
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR merge reference
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Reject AI documentation paths
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          list="$(mktemp)"
+          trap 'rm -f "$list"' EXIT
+          git diff --name-only --no-renames --diff-filter=ACMRT -z "$BASE_SHA...$HEAD_SHA" > "$list"
+          failed=0
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              docs|docs/*|.agents|.agents/*|assets/references|assets/references/*|*/AGENTS.md)
+                printf 'Forbidden documentation path in PR to main: %q\n' "$path"
+                failed=1
+                ;;
+            esac
+          done < "$list"
+          if (( failed )); then
+            echo "Submit AI documentation separately to docs/ai."
+            exit 1
+          fi
+          echo "Application PR scope OK."
