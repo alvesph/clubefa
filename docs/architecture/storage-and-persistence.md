@@ -6,3 +6,5 @@ Adapter local em diretório/volume privado com ID lógico imutável, tenant, tam
 
 ## Evolução
 Interface de storage e driver por configuração; implementação S3 compatível só na fase de adoção. Planejar cópia com checksum, reconciliar metadados e referências, congelamento/dual write somente caso necessário, testes de leitura/permissão, cutover/rollback antes de remover fonte; não trocar env e esquecer arquivos. DB gerenciado: backup/restore ou replicação conforme escala, compatibilidade, janela, validação de contagens/invariantes e reversão. Não pressupor storage compartilhado local entre hosts. Cache futuro é descartável e nunca fonte de verdade de autorização. Backup de banco, mídia e evidências consistente, criptografado/off-host e testado conforme [recuperação](../engineering/backup-and-recovery.md).
+
+Registro de proveniência/licença e estado de publicação deve controlar exibição, crédito, retirada/cache e redistribuição de mídia real quando houver catálogo. Ver [direitos de mídia](../product/media-rights-and-catalog.md).

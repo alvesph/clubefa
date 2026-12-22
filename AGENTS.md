@@ -64,3 +64,6 @@ Ler docs/architecture/infrastructure.md, configuration.md, storage-and-persisten
 
 ## Estádios e próximo scaffold (ADR 0016)
 Ler docs/product/venues-and-fan-journey.md e docs/architecture/venues-and-fan-journey.md. Agenda fase 5 prevê Venue opcional/texto; gestão do estádio e jornada pessoal pós-MVP; visitas privadas autodeclaradas, sem GPS ou aba extra. PH autorizou prosseguir para fase 2 exclusivamente: scaffold web/API/DB/Storybook em Docker Compose na branch feat/web-foundation a partir de main; referenciar commit documental aprovado. Não antecipar auth/Agenda/Venues ou demais domínios, nem merge/deploy sem autorização.
+
+## Direitos de mídia
+Ler docs/product/media-rights-and-catalog.md. Catálogo textual/placeholder neutro até licença/autoridade de uso verificada; não usar logo/foto real no scaffold, nem copiar imagem da internet. Validação jurídica antes do lançamento.

@@ -74,3 +74,5 @@ Especificação de produto e Design System consolidada: implementação/validaç
 - [ADR 0016](docs/adr/0016-venues-and-fan-journey.md)
 
 PH autorizou iniciar fase 2 (scaffold web-first em Docker Compose). Perfil de estádio e FanJourney são pós-MVP, local canônico previsto na Agenda.
+
+- [Política proposta de direitos de marcas, escudos e imagens](docs/product/media-rights-and-catalog.md): catálogo com placeholder até licença verificável; revisão jurídica antes do piloto.

@@ -139,3 +139,6 @@ Shell e slots de conteúdo/admin compostos por registro tipado de módulos compi
 
 ## Estádios e trajetória pessoal (futuro)
 Venues e FanJourney reutilizam Card, Button/Toggle (Já estive aqui, Estive neste jogo, Assisti ao jogo), dados de origem e contadores distintos, estados acessíveis e galeria, sem nova aba inferior. Agenda MVP exibe local textual ou referência canônica, não exige tela nova. [Spec](../product/venues-and-fan-journey.md).
+
+## Placeholder de identidade
+Usar ícone neutro e nome textual quando escudo/fotografia oficial não tiver licença aprovada. Jamais desenhar imitação ou indicar selo oficial. Ver [direitos de mídia](../product/media-rights-and-catalog.md).

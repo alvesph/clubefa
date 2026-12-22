@@ -18,3 +18,6 @@ Exibir estádios distintos visitados, clubes distintos vistos jogar presencialme
 Sem nova aba inferior. Explorar: descoberta/busca de estádio quando ativada; clube: vínculos em seção contextual; Agenda/Jogos: local de partida e link quando perfil disponível; Memorial: estádios históricos vinculados quando validados; Perfil pessoal: trajetória e contadores quando FanJourney ativo. Reusar shell, Card, Avatar, Button/Toggle, EmptyState e estados acessíveis, temas Light/Dracula; exibir nome do estádio como texto quando módulo de perfil desligado. Sem contadores fictícios, expor apenas fonte e estado publicado.
 
 Ver [arquitetura](../architecture/venues-and-fan-journey.md).
+
+## Imagens
+Catálogo textual e placeholder até autoria/licença aprovada; estádio público não torna fotografia de terceiro livre. Ver [direitos](media-rights-and-catalog.md).

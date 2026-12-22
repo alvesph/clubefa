@@ -22,3 +22,6 @@ Web responsiva primeiro, app nativo reutiliza contratos. Reusar Input, Button, s
 Consulados e organizações afiliadas, equipes amadoras/recreativas inclusive constituídas por consulados, torcidas de basquete/vôlei e outras modalidades são possibilidades futuras, não escopo MVP. Permitir experiência de time (identidade própria, elenco, calendário, peladas, partidas/resultados, comunidade) sem apresentar o grupo como clube profissional/oficial nem conceder poderes sobre o clube de origem. Prever tipos e relações de afiliação verificáveis e revogáveis, separação de identidade, catálogo e permissões; critérios de criação, moderação, elegibilidade e verificação próprios em ADR futuro. Não criar agora formulário público de organizações amadoras, tabelas genéricas desnecessárias, feeds ou novas modalidades.
 
 Ver [segurança e modelo conceitual](../architecture/identity-and-club-verification.md).
+
+## Mídia no catálogo
+Identificação textual e código canônico independentes de escudo; placeholder neutro enquanto licença não comprovada. Gestão aprovada não significa automaticamente titular de todas as imagens. Ver [governança de mídia](media-rights-and-catalog.md).
