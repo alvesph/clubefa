@@ -30,3 +30,6 @@ Posicionamento e frequência controlados pela plataforma, testar legibilidade e 
  
 ## Gate
 Validar modelo comercial, plano e capacidades, políticas de anúncio/moderação, classificação/direitos, privacidade/consentimento, retenção, cobrança, contratos e cancelamento antes de ativar. Trabalhar com fixtures e feature flag de desenvolvimento inicialmente, sem pagamentos reais ou fornecedores externos. Ver [arquitetura](../architecture/entitlements-and-sponsorship.md) e [Design System](../design/foundations-and-motion.md).
+
+## API comercial futura (ADR 0015)
+Receita adicional independente de assinaturas de clubes e publicidade: planos de API por cliente/dataset/volume, Sandbox, Starter, Pro e Enterprise como hipóteses; sem precificação ou venda no MVP. API própria da aplicação não é API comercial. Licença/proveniência e direitos de distribuição são requisitos de cada dataset; nenhum dado privado ou terceiro sem permissão. Quotas, credenciais, metering/faturamento separados de analytics e entitlements de clube; ver [arquitetura API comercial](../architecture/public-api.md).

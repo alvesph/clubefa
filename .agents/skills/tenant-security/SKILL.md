@@ -23,3 +23,6 @@ ADR 0010: validar RBAC + entitlement e tenant mesmo em Premium, relatórios agre
 
 ## ADRs 0011/0012
 Ver docs/architecture/identity-and-club-verification.md e docs/architecture/modular-platform.md: MFA staff/operação, aprovação de club claim e titularidade atômica, evidência privada, anti-impersonação, catálogo único. Flags não substituem autorização; testes negativos e revogação de capability/caches.
+
+## ADRs 0013–0015
+Ler docs/architecture/configuration.md, storage-and-persistence.md, observability.md e public-api.md (todos em docs/architecture). Segredos/redaction, storage privado, backup/restore e menor privilégio; API comercial futura escopos, autorização de objeto, limites, licença, sem PII.

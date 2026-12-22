@@ -38,3 +38,6 @@ Construir web responsiva primeiro, validar Design System/fluxos e dados fictíci
 ## Identidade e expansão futura (ADR 0011)
 Catálogo inicial curado e solicitação de inclusão/gestão verificada; perfil oficial único por clube e cadastro curto do torcedor. Consulados/afiliados, times amadores inclusive de consulados (peladas, partidas, elenco, agenda e comunidade) e outras modalidades são futuro, sem confundir com oficialidade de clube ou implementar no MVP. Ver [cadastro](onboarding-and-club-registry.md).
 Todos os módulos de produto seguem [arquitetura modular](../architecture/modular-platform.md), ativação controlada por disponibilidade, tenant, entitlement e autorização, com UX coerente.
+
+## API comercial futura
+Direção aceita, não escopo MVP: disponibilizar datasets próprios/autorizados por API comercial separada da API que serve web/app. Sandbox/Starter/Pro/Enterprise como hipóteses, sem preços, quotas ou direitos de terceiros presumidos. Ver [API-first](../architecture/public-api.md).

@@ -22,3 +22,6 @@ Web Foundation pronto quando tokens e stories testados Light/Dracula, acessibili
 
 ## Gate modular e versão
 No scaffold, estabelecer limites de features web/API, registry simples e contrato de versão/build ID, sem implementar os módulos de produto antecipadamente. Testar capability habilitada/desabilitada e fallback quando houver primeiro módulo; Compose local com lockfile e versões fixadas, build dev distinto de artefato de release. Ver [módulos](../architecture/modular-platform.md) e [releases](versioning-and-rollback.md).
+
+## Fechamento da fundação (ADRs 0013/0014/0015)
+Scaffold mínimo com config schema + .env.example sem segredo, volumes privados, storage local por adapter quando necessário, health/readiness, OTel SDK instrumentado e exportadores desligados; teste local opt-in de spans/métricas/correlação e funcionamento sem Collector. Logs stdout em JSON, sem PII. Só contrato API da aplicação; API comercial futura desligada/não implementada. Storybook deve cobrir [estados transversais](../design/transversal-states.md). Reverse proxy e TLS públicos/hosting são gate posterior, não publicar servidor dev. [Infraestrutura](../architecture/infrastructure.md), [config](../architecture/configuration.md) e [testes](testing-strategy.md).

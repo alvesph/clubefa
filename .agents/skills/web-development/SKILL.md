@@ -15,3 +15,6 @@ Web-first ADR 0010: Storybook como catálogo antes das telas; Compose local apen
 
 ## ADRs 0011/0012
 Organizar features por módulo e compor shell/slots a partir de registro tipado; lazy load por rota, sem fetch de recurso desativado, fallback deep-link seguro, teste responsivo. Ler docs/architecture/modular-platform.md, docs/engineering/versioning-and-rollback.md.
+
+## ADRs 0013–0015
+Estados transversais e stories, erros e Web Vitals seletivos, OTel server separado do browser; não expor segredo em build/runtime client. Ler docs/design/transversal-states.md, docs/architecture/configuration.md, docs/architecture/observability.md.

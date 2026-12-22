@@ -23,3 +23,6 @@ Novo ADR para decisões irreversíveis/relevantes, com contexto, alternativas, d
 
 ## Complementos posteriores
 ADRs 0011 e 0012 definem direção de cadastro/catalogação verificada, modularidade integral e política de versões/rollback. Mecanismos de auth, persistência, config e release ainda dependem dos gates específicos; sem antecipar implementação ou infraestrutura.
+
+## ADRs 0013–0015
+Infraestrutura em estágios (Compose self-hosted antes de serviços gerenciados), OpenTelemetry-first com exporters off, API-first com futura API comercial separada, backup/restore e testes. DS especificação consolidada; validação/asset/licenças/Storybook reais no scaffold. Ver ADRs e docs correspondentes.

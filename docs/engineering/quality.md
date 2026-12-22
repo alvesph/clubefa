@@ -12,3 +12,6 @@ TypeScript strict, contratos/schema runtime compartilhados quando úteis, separa
 
 ## PR e Definition of Done
 Escopo pequeno, requisito/documento associado, critérios verificáveis, sem print/debug/segredo, sem CSS/cores novos não autorizados, mudanças de contrato/migration explicadas, riscos e estratégia de reversão. Documentos e ADRs atualizados conforme decisão. Para UX, estados, navegação teclado/leitor, contraste e responsividade revisados. Para backend, autorização, validação, logs sem PII e casos negativos revisados. Para infra, impacto de custo e operação. PR aberto para revisão; merge/deploy somente autorizados.
+
+## Gates transversais complementares
+[Testing strategy](testing-strategy.md), [backup](backup-and-recovery.md), [estados](../design/transversal-states.md) e ADRs 0013–0015: validar config/secret isolation, Compose health/persistência/restart, OTel ativo em teste e off por default, falha do exporter, ausência de PII, a11y/estados, contratos e isolamento. Scanning/SBOM por release, backup/restore e rollback antes de piloto. Ferramentas e comandos reais a definir no scaffold; sem alegar testes executados.

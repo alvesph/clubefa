@@ -25,3 +25,6 @@ ADR 0010: leia docs/design/foundations-and-motion.md e tokens.proposed.json. Bas
 
 ## ADRs 0011/0012
 Compor módulos com shell/slots/tokens existentes, sem lacunas nos estados desativados e sem menu redundante; cadastro curto, busca e status acessíveis. Ler docs/product/onboarding-and-club-registry.md e docs/architecture/modular-platform.md.
+
+## ADRs 0013–0015
+Especificação consolidada; ler docs/design/transversal-states.md. Stories estados e a11y/contraste/assets/licenças reais obrigatórios no scaffold, sem inventar estilos.

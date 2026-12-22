@@ -23,3 +23,6 @@ ADR 0010: DS stories em temas, viewport, teclado, a11y, motion reduzido, estado/
 
 ## ADRs 0011/0012
 Ver docs/architecture/modular-platform.md e docs/engineering/versioning-and-rollback.md. Testar habilitado/desabilitado, dependência ausente, cliente antigo, deep link, entitlement/role, isolamento, dados preservados, migrations/rollback; catálogo/claim concorrente e MFA/revogação quando aplicável.
+
+## ADRs 0013–0015
+Ler docs/engineering/testing-strategy.md e backup-and-recovery.md (docs/engineering), docs/design/transversal-states.md. Config/health/Compose, OTel on test/off default, falha export, no PII, scan/SBOM por release, backup/restore antes piloto e estados UI testados.

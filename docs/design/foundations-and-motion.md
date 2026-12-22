@@ -55,3 +55,6 @@ Storybook para web é laboratório inicial; stories por primitive/composição, 
 Contraste calculado sobre cores sólidas base: primary/onAccent ~7,30:1 Light e ~5,90:1 Dracula; destructive/onDestructive ~5,47:1 e ~4,53:1. Borda decorativa tem contraste menor e não serve como única delimitação de input; controlBorder e focus separados. Foreground semântico de erro/sucesso ajustado por tema sem mudar paleta base. Isso não substitui validação dos componentes, sobreposições, estados e temas em Storybook.
 
 [Prancha conceitual Light/Dracula](../../assets/references/design-system-light-dracula.png): referência visual ilustrativa; não substituir a marca/punho aprovado, nem cores/estados normativos. Quadros da animação são demonstração estática; comportamento real será validado no Storybook.
+
+## Fechamento de estados
+Ver [estados transversais](transversal-states.md): erros locais, estado parcial/offline/stale, confirmação, sessão expirada, acesso/entitlement, verificação oficial, ausência distinta de zero e estados de notificação. Catálogo e teste real no scaffold, sem alterar paletas ou motion aprovados.

@@ -23,3 +23,6 @@ ADR 0010: app nativo posterior à validação web; compartilhar tokens/contratos
 
 ## ADRs 0011/0012
 Usar módulos compilados, tokens/contratos e registro local; ignorar capability desconhecida, fallback para cliente antigo sem download de código. Ler docs/architecture/modular-platform.md e docs/engineering/versioning-and-rollback.md; compatibilidade API e IDs de build das lojas.
+
+## ADRs 0013–0015
+Na fase nativa, respeitar estados transversais, offline sem duplicar ações irreversíveis, contrato versionado e telemetria opt-in sem PII, sem SDK/stack antecipado. Ler docs/design/transversal-states.md e docs/architecture/observability.md.

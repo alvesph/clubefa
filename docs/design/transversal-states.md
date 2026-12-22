@@ -1,0 +1,21 @@
+# Design System — estados transversais e fechamento da especificação
+Status: direção aceita por PH em 22/12/2026. Complementa [fundações](foundations-and-motion.md) e [shell](mobile-shell.md). Especificação consolidada, não componentes implementados. Paletas Light/Dracula, Inter, Lucide, tokens, hierarquia e motion previamente aprovados permanecem; validar contraste/licenças e interação real no scaffold.
+
+## Catálogo obrigatório de estados
+| Componente/estado | Comportamento e aceitação |
+|---|---|
+| Skeleton / Loading | Reservar dimensões do conteúdo, sem deslocar shell ou apresentar dado fictício. Loading de botão conserva rótulo/área, impede submissão repetida; aria-busy/status contextual, não anunciar cada skeleton; movimento reduzido estático. |
+| EmptyState | Distinguir primeiro uso (ex. clube ainda sem jogos), busca sem resultado, filtro sem correspondência e conteúdo indisponível. Texto breve, CTA só se útil e autorizado; zero real diferente de ausência, sem placeholders que pareçam dados. |
+| ErrorState / InlineNotice | Erro local se só um card falhar; preservar conteúdo válido. Mensagem pt-BR, ação tentar novamente quando segura, referência de suporte opaca se necessário (sem stack, segredo ou PII); diferenciar falha temporária, entrada inválida e estado parcial. |
+| OfflineNotice / StaleData | Aviso discreto quando sem conexão, última atualização de dado cacheado quando aplicável, não simular resultado ou frescor. Não prometer funcionamento offline ou enfileirar voto/ação irreversível automaticamente no MVP; revalidar após retorno. |
+| Toast / Feedback | Confirmação breve e não intrusiva após sucesso confirmado; uma mensagem por ação, live region apropriada. Erro que exige decisão persiste inline/dialog; não depender de toast temporário. Reação otimista apenas reversível e reconciliada, sem duplicar ao retry. |
+| ConfirmationDialog | Ação consequente explícita, alvo/efeito, confirmar/cancelar, foco contido e restaurado, alternativa segura; não exigir confirmação de ação rotineira reversível. |
+| AccessState | Visitante → entrar e retornar à ação; sessão expirada → reautenticar sem perder navegação/rascunho não sensível; sem role → acesso indisponível; módulo desligado → voltar a destino seguro; plano insuficiente → upgrade apenas quando elegível e autorizado. Nunca revelar recurso privado ou tratar paywall como segurança. |
+| VerificationStatus | Catálogo não reivindicado, solicitação pendente/complemento/aprovada/recusada/revogada (privado), verificação oficial vigente separada de selo de associação; mensagem e ação adequadas, não usar apenas cor. |
+| NotificationCenter / ReminderFeedback | Preparar composição de avisos e controle de preferências, não inserir nova barra/tab nem implementar push agora; estados lido/não lido, ausência, permissão recusada e opt-in explícito. |
+
+## Navegação e acessibilidade
+Uma superfície de navegação por contexto; não duplicar cabeçalhos/títulos/lupa. Preservar scroll, foco e retorno ao contexto ao abrir detalhe, dialog ou autenticação. Formulários com labels, erro associado, resumo se vários campos, teclado adequado, indicação explícita de required e validação servidor. Foco visível, ordem lógica, leitor de tela, zoom/reflow, escala de fonte e alvos de toque conforme fundações; contraste e semântica além de cor/ícone. Não forçar animação, som ou haptic. Para admin, tabela com cabeçalhos, filtros, ordenação e alternativa responsiva; gráficos com unidade/legenda/tabela acessível e ausência distinta de zero.
+
+## Encerramento e validação na próxima fase
+Catálogo Storybook (web, código em main/feat) deve cobrir primitives/composições, temas, breakpoints 320/390/768/1024/1440/1920, zoom 200%, teclado e movimento reduzido, dois clubes fictícios, dados longos, loading/vazio/offline/parcial/erro/sucesso/sem acesso, 4/5 destinos e módulos desativados, interação punho/cartões, formulários, mídia fallback e verificações de acessibilidade. Visual clean sem texto redundante, sem inventar cores ou assets. Validação automatizada complementada por exploração manual; evidências em PR. Design System documental fechado, aprovação de produção depende de contraste, licença/asset do punho e logo, vetores, responsividade e testes reais. Não criar Storybook, tokens executáveis ou assets nesta atualização.

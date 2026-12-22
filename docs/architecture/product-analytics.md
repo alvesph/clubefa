@@ -31,3 +31,6 @@ ADR 0009 diferencia dados esportivos (Agenda/MatchAnalysisReadModel), product an
 
 ## Monetização futura
 ADR 0010: distinguir sponsored_impression/click de engajamento orgânico, contagem deduplicada e agregada por placement/escopo, sem tracking de terceiros ou PII, URL/payload bruto. Entitlements e RBAC validados ao consultar relatórios; métricas básicas Free, avançadas Premium, mesma metodologia e medidas de privacidade. Sem campanhas reais antes do gate.
+
+## Ativação e separação de sinais (ADR 0014)
+Scaffold começa com PRODUCT_ANALYTICS_ENABLED=false (nome candidato; nenhum evento de produto inexistente), ingestão e agregação de produto ativadas conforme fases de Home/Insights e política de consentimento. OTel instrumentado e exportação desativada de forma independente; logs e auditoria continuam. Metering comercial de API futuro é registro próprio de consumo/faturamento, não inferir pela amostragem de traces ou métricas técnicas. Ver [observabilidade](observability.md) e [API comercial](public-api.md).

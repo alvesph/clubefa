@@ -25,3 +25,6 @@ ADR 0010: entitlements por tenant e RBAC independentes, default Free conforme po
 
 ## ADRs 0011/0012
 Respeitar limites NestJS, portas/contratos e propriedade de dados/migrations; consultar docs/architecture/modular-platform.md e docs/engineering/versioning-and-rollback.md. Ativação global/tenant no servidor, fail closed, sem circularidade ou acesso direto ao internals de outro módulo.
+
+## ADRs 0013–0015
+API-first com contrato runtime/OpenAPI, ports/adapters, config startup e OTel (off default), logs JSON sem PII; storage IDs/tenant e health. API comercial futura sem endpoints agora. Ler docs/architecture/configuration.md, observability.md, storage-and-persistence.md e public-api.md (todos em docs/architecture).

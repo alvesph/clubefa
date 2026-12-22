@@ -59,3 +59,7 @@ Scaffold inicial web/API/DB/catálogo Storybook em Docker Compose local na branc
 
 ## Identidade, modularidade e releases (ADRs 0011/0012)
 Identity e Clubs separam catálogo canônico, solicitações de inclusão/gestão e tenant ativo; ver [verificação](identity-and-club-verification.md). Monólito modular e feature modules web/native com dependências conhecidas, registro estático, composição shell e capabilities globais/tenant; integração via contratos e propriedade de dados, nenhum plugin remoto. Ver [plataforma modular](modular-platform.md). Release train simples, SemVer e contratos/schema separados, artefatos imutáveis e compatibilidade de rollback web/API/mobile conforme [política](../engineering/versioning-and-rollback.md).
+
+## Infraestrutura, OTel e API-first (ADRs 0013/0014/0015)
+MVP self-hosted em Compose e monólito modular, DB local recomendado e mídia em volume privado, portas/adaptadores e configuração validada; nenhum serviço gerenciado, stack central ou gateway no MVP. Evolução por necessidade medida. [Infraestrutura](infrastructure.md), [config](configuration.md), [storage](storage-and-persistence.md).
+OTel desde scaffold, backend/Next.js server e browser seletivo, exportação off por padrão, logs estruturados/health independentes. [Observabilidade](observability.md). API própria versionada, OpenAPI proposta; futura API comercial com fachada/contrato separado, datasets autorizados, quotas/metering e kill switch, sem endpoints comerciais no MVP. [API comercial](public-api.md).

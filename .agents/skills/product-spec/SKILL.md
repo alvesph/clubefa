@@ -25,3 +25,6 @@ ADR 0010: planos Free/Premium de clube, métricas básicas úteis, segurança in
 
 ## ADRs 0011/0012
 Especificar escopo/eligibilidade, dependências, inputs/outputs, ownership, toggles, entitlement/role e fallback; catálogo/inclusão/gestão oficial separados de identidade de usuário. Futuro amador/consulados apenas em notas. Ler docs/product/onboarding-and-club-registry.md e docs/architecture/modular-platform.md.
+
+## ADRs 0013–0015
+API comercial, expansão gerenciada e stack observabilidade são futuro; dados licenciados, planos sem preço, não antecipar módulo. Ler docs/architecture/public-api.md e docs/architecture/infrastructure.md.

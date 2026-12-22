@@ -52,3 +52,18 @@ As skills do projeto estão em `.agents/skills/`; cada uma referencia a document
 - [Versionamento e rollback](docs/engineering/versioning-and-rollback.md)
 - [ADR 0011 — Cadastro e catálogo verificado](docs/adr/0011-onboarding-and-verified-club-registry.md)
 - [ADR 0012 — Modularidade e releases](docs/adr/0012-modular-platform-and-release-policy.md)
+
+## Infraestrutura e encerramento da especificação visual
+- [Estados transversais do Design System](docs/design/transversal-states.md)
+- [Infraestrutura em dois estágios](docs/architecture/infrastructure.md)
+- [Configuração e variáveis](docs/architecture/configuration.md)
+- [Persistência e armazenamento](docs/architecture/storage-and-persistence.md)
+- [OpenTelemetry-first](docs/architecture/observability.md)
+- [API comercial futura](docs/architecture/public-api.md)
+- [Backup e recuperação](docs/engineering/backup-and-recovery.md)
+- [Estratégia de testes](docs/engineering/testing-strategy.md)
+- [ADR 0013 — Infraestrutura](docs/adr/0013-infrastructure-strategy.md)
+- [ADR 0014 — OpenTelemetry](docs/adr/0014-opentelemetry-first.md)
+- [ADR 0015 — API comercial](docs/adr/0015-public-api-strategy.md)
+
+Especificação de produto e Design System consolidada: implementação/validação dos componentes no scaffold. Nenhuma infraestrutura, aplicação ou API comercial criada.

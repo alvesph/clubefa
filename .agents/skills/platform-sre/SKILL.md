@@ -17,3 +17,6 @@ ADR 0010: Compose dev reproducível web/API/DB/Storybook, health, volume, secret
 
 ## ADRs 0011/0012
 Ver docs/engineering/versioning-and-rollback.md e docs/architecture/modular-platform.md: release manifest, SemVer, artefatos imutáveis, compatibilidade DB/API/mobile, kill switch auditado, restauração testada. Não antecipar pipeline, registry, hosting ou serviços independentes.
+
+## ADRs 0013–0015
+Ler docs/architecture/infrastructure.md, configuration.md, observability.md (docs/architecture), docs/engineering/backup-and-recovery.md e testing-strategy.md (docs/engineering). Compose self-hosted, portas privadas, config/secret/volumes, OTel off default, stdout/health, restore off-host; stack OSS futura e evolução medida. Não provisionar serviços gerenciados/gateway/K8s/pipeline agora.
