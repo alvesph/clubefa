@@ -20,3 +20,6 @@ Resolver tenant por identidade/routing confiável e autorização efetiva. Valid
 
 ## Testes obrigatórios quando houver código
 Cross-tenant em list/get/create/update/delete, associação errada/expirada, enum inválido, mídia de outro tenant, reação concorrente, autorização de moderador, vazamento em cache/export; positivos e negativos.
+
+## Agenda
+Permissões explícitas para criar, publicar, cancelar, revisar e sincronizar, com isolamento de tenant e IDs estáveis. Não permitir que importação/override de um clube altere dados privados de outro. Mapeamentos e referências compartilhadas só quando autorizados e modelados. Provedores são fronteira não confiável; validar payload, proteger credenciais e impedir SSRF. Ver docs/architecture/sports-integrations.md.

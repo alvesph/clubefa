@@ -21,7 +21,7 @@ docs/
 Monorepo pnpm workspaces é recomendação, não decisão aprovada; não criar segunda infraestrutura de build sem necessidade. Compartilhar tokens, contratos e lógica pura; não tentar reutilizar DOM no React Native. API como monólito modular inicial, com interfaces claras, não microserviços adiantados. REST versionada/OpenAPI é proposta. Postgres relacional compartilhado com tenant_id e defesa em profundidade é proposta; ORM, autenticação, armazenamento, provedores, hosting e pagamentos pendentes.
 
 ## Limites de domínio
-Identity (usuário global, autenticação), Clubs (tenant, identidade e membros de equipe), FanMembership (seguir, associação, preferências), Feed (postagens, reações, comentários, moderação), Matches (agenda e competições), Memorial, Campaigns (editor/submissão/finalistas/votos), Billing (entitlements), Media, Audit. Domínios são fronteiras lógicas, não serviços separados. Módulos dependem de contratos, não tabelas internas uns dos outros arbitrariamente.
+Identity (usuário global, autenticação), Clubs (tenant, identidade e membros de equipe), FanMembership (seguir, associação, preferências), Feed (postagens, reações, comentários, moderação), Agenda (partidas, resultados, competição, eventos do clube e projeção de calendário), Memorial, Campaigns (editor/submissão/finalistas/votos), Billing (entitlements), Media, Audit. Domínios são fronteiras lógicas, não serviços separados. Módulos dependem de contratos, não tabelas internas uns dos outros arbitrariamente.
 
 ## Contratos e dados
 - API é fonte de verdade; clientes nunca substituem autorização.
@@ -29,6 +29,9 @@ Identity (usuário global, autenticação), Clubs (tenant, identidade e membros 
 - Conteúdo de clubes público quando publicado; rascunhos e dados de associação privados. URLs canônicas por slug; slug não é mecanismo de autenticação.
 - Reações e vínculos únicos por usuário/escopo; transações ou estratégia concorrente documentada. Sem métricas duplicadas.
 - App-only final vote: controlar canal e direito de voto no servidor; uma API chamada de mobile não é prova de integridade. Definir proteção contra clientes modificados e abuso na fase da campanha. Se houver exigência forte de exclusividade, avaliar mecanismos de atestação e limitações antes de prometer.
+
+## Agenda e integração externa
+MVP manual e persistido, depois adaptadores de fornecedores com IDs estáveis, normalização, deduplicação, revisão e controle de overrides. Clientes consultam somente API ClubeFã. Ver [integrações esportivas](sports-integrations.md).
 
 ## Evolução
 Começar com ambientes dev/test e piloto; simplificar deploy e custo. Adicionar filas/cache somente com caso medido, não por hábito. Cada escolha relevante recebe ADR com alternativas, impacto, segurança e plano de reversão.

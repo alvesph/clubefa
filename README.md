@@ -6,9 +6,11 @@ Plataforma de engajamento para clubes de futebol, com foco inicial em clubes de 
 - [AGENTS.md](AGENTS.md): regras obrigatórias para agentes e colaboradores.
 - [Visão e escopo](docs/product/vision.md)
 - [Home e Mural](docs/product/home-feed.md)
+- [Agenda — torcedor e administração](docs/product/agenda.md)
 - [Papéis e permissões](docs/product/roles.md)
 - [Design System](docs/design/design-system.md)
 - [Arquitetura](docs/architecture/overview.md)
+- [Integrações esportivas](docs/architecture/sports-integrations.md)
 - [Dados e segurança](docs/architecture/data-security.md)
 - [Qualidade e entrega](docs/engineering/quality.md)
 - [Operação e observabilidade](docs/engineering/operations.md)

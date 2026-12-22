@@ -12,7 +12,7 @@
 |---|---|---|
 | Fundação | Identidade, tenant, autenticação, permissões, Design System | prioridade inicial |
 | Início | Perfil do clube, contadores, próximo jogo, mural | conceito visual aprovado |
-| Agenda | Calendário, partidas, placares e agenda unificada | próxima definição de UX |
+| Agenda | Calendário/lista, partidas, placares, eventos próprios e gestão manual; integração externa futura | conceito visual e direção aprovados; ver [Agenda](agenda.md) |
 | Memorial | História, títulos, troféus, medalhas e honrarias | nome/alvo definidos; UX pendente |
 | Elenco | Jogadores e informações esportivas | navegação do conceito; detalhar |
 | Eventos/Concursos | Campanhas e editor/submissão/votação | regras de canal definidas; fluxos pendentes |

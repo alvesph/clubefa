@@ -6,7 +6,7 @@ Status: conceito visual de referência aprovado em 22/12/2026. Dados e imagens d
 1. App bar global: marca ClubeFã, navegação global, busca, notificações e perfil conforme fluxos a definir.
 2. Identidade em superfície neutra, sem banner grande: ClubCrest (escudo + estrelas dinâmicas opcionais), nome, @slug, cidade/UF. Contadores de torcedores e sócios separados visualmente. CTAs Torcer pelo clube e Seja sócio.
 3. Navegação no conceito: Início, Agenda, Memorial, Elenco, Eventos. Torcida é módulo a detalhar; não alterar menu sem aprovação.
-4. Próximo jogo (compacto): competição, escudos, equipes, data/hora local, estádio, link à Agenda. Estado sem partida futura explícito.
+4. Próximo jogo (compacto): competição, escudos, equipes, data/hora local, estádio, link à Agenda. Estado sem partida futura explícito. Reutilizar MatchCard e consultar a mesma fonte publicada da [Agenda](agenda.md), não manter calendário paralelo.
 5. Mural: posts oficiais e avaliações; filtros ilustrados no mockup não implicam publicação aberta de torcedores. Seções de sócios em destaque serão refinadas separadamente.
 
 ## Interações

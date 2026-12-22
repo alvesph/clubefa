@@ -19,3 +19,20 @@ Espaço neutro, tipografia sem serifa, identidade centralizada quando adequada a
 
 ## Acessibilidade
 Meta WCAG 2.2 AA, contraste de texto normal >=4.5:1, texto grande >=3:1, contraste de controles/indicadores >=3:1 quando pertinente. Verificar foco visível e navegação teclado web, leitor de tela nativo, escala de fonte, redução de movimento e alvos de toque confortáveis (44–48 unidades como objetivo). Não usar apenas cor para transmitir significado. Localizar labels e formatos pt-BR. Revisar tamanhos compactos e telas grandes, temas e identidades contrastantes, conteúdo longo, vazio/erro/loading. Não afirmar conformidade antes de testar.
+
+## Agenda — composições aprovadas como direção visual
+Consultar [Agenda](../product/agenda.md). Usar os mesmos componentes nos temas e preservar header/nav. Não replicar layout admin na área pública.
+
+| Componente | Contrato conceitual e estados |
+|---|---|
+| CalendarStrip | período, data selecionada, indicadores de dias com itens, navegação, hoje, sem evento, foco; não depender só de pontos coloridos |
+| CalendarView | mês, dias, seleção, quantidade/tipo acessível, navegação e timezone; alternativa de lista |
+| MatchCard | competição, mandante/visitante, escudos, data/hora/local/status; sem hora definida, adiado/cancelado, loading/erro; compartilhado Home/Agenda |
+| MatchScoreCard | equipes, status, placar opcional, data e competição; parcial/final/desconhecido explícito, nunca 0–0 inventado |
+| EventCard | categoria, título, data/hora, local, status; compacta e expandível; link de detalhe |
+| EventForm (admin) | discriminante por tipo, campos comuns/específicos, validação, rascunho/publicação, erro/dirty, permissões; drawer desktop e layout responsivo |
+| EventStatus | texto e ícone quando útil; separar publicationStatus e sporting/eventStatus; não usar só cor |
+| ReminderButton | ícone de sino e nome acessível; on/off, loading, disabled e erro; estado persistido após confirmação; fluxo de consentimento futuro |
+| SyncStatus (admin) | fonte, última sincronização bem-sucedida, erro/revisão/andamento, ação quando habilitada; nunca na home pública |
+
+Reutilizar primitives existentes e tokens propostos após validação; adicionar novos tokens só com revisão. CalendarStrip e filtros acessíveis a teclado, leitor de tela e toque; MatchCard/ScoreCard com descrição dos times e placar. Mockup aprovado “Agenda do clube em dois painéis” é ilustrativo; imagens e calendário não são dados reais. Ainda não foi versionado.

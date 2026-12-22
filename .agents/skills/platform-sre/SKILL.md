@@ -6,3 +6,5 @@ description: "Planejar e revisar infraestrutura, CI/CD, segurança operacional, 
 # platform-sre
 
 Leia docs/engineering/operations.md, docs/architecture/overview.md e ADRs. Escolha solução mais simples que cumpra requisitos, sem SaaS pago/cloud/deploy automático. Proponha serviços e custos como ADR, separação de ambientes, limites, pipeline e rollback. Use sinais RED e telemetria vendor-neutral, sanitização de PII, cardinalidade controlada, timeouts/retry idempotente, restore testado. Defina SLO após baseline e runbook acionável. Não promover ambiente ou merge sem aprovação. Registre riscos, comandos/testes e pendências.
+
+Para integrações de Agenda, leia docs/architecture/sports-integrations.md. Avalie quotas/custo, freshness, indisponibilidade, reprocessamento e backoff sem bloquear leitura da Agenda.

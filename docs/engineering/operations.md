@@ -10,3 +10,6 @@ Instrumentar API e jobs com OpenTelemetry (proposta) e logs estruturados, IDs de
 - Liveness/readiness quando plataforma suportar, probes que não dependem de serviços irrelevantes, timeouts, retries limitados apenas para operações seguras, idempotência para escrituras suscetíveis a replay.
 - SLOs iniciais a propor após medir baseline (disponibilidade e latência da API, integridade de comentários/reação, fluxo mobile); não inventar meta de produção. Alertas acionáveis baseados em impacto ao usuário.
 - Backups criptografados e restore comprovado antes do piloto; RPO/RTO acordados. Runbooks: falha API/banco, vazamento cross-tenant, mídia, recuperação, transações duplicadas. Auditoria e trilha de incidentes sem PII. Monitorar custo total, logs, armazenamento e tráfego.
+
+## Agenda e dados externos
+Integração futura não pode bloquear leitura pública. Medir última atualização, atraso por fonte, duração, 429, falhas, conflitos e quotas/custo; alertar por impacto e stale data. Aplicar timeout/backoff/jitter, limites de concorrência, idempotência e reprocessamento. Registrar correções de status e override com trilha de auditoria. Sem chamada automática ou fornecedor pago no MVP. Ver docs/architecture/sports-integrations.md.

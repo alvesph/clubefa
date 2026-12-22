@@ -18,6 +18,7 @@ Construir uma plataforma de engajamento de clubes multi-tenant, com web responsi
 ## Regras inegociáveis
 - Design System primeiro. Não inventar cores, espaçamentos, ícones, componentes, menus, fontes, estados ou hierarquia. Usar tokens semânticos e componentes documentados; extensões exigem proposta/revisão.
 - Variar identidade do clube via configurações autorizadas, não via layouts arbitrários, CSS de terceiros ou forks do app.
+- Agenda manual primeiro, com origem externa preparada; web/app consultam apenas API ClubeFã. Manter item estável, separar status editorial/esportivo, não duplicar jogos nem sobrescrever override sem revisão. Reusar MatchCard na Home; não contratar API sem ADR. Ler docs/product/agenda.md e docs/architecture/sports-integrations.md ao tocar Agenda.
 - Multi-tenancy e autorização no servidor desde o primeiro recurso; nunca confiar no tenantId, role, membership ou preço informado pelo cliente.
 - UI e API devem compartilhar contratos, não regras de autorização no cliente. Validação em runtime nas fronteiras.
 - Um aplicativo móvel para todos os clubes; editor/submissão de camisas na web, votação popular dos finalistas exclusivamente no app.
