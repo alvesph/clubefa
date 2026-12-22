@@ -16,3 +16,5 @@ Ao trabalhar no Elenco, ler docs/product/squad.md e docs/architecture/people-aff
 Para Eventos, ler docs/product/campaigns.md e docs/architecture/campaign-engine.md. Quatro abas fixas + Eventos apenas por campanha visível (ADR 0006). Usar templates controlados, autorização e fases no servidor; submissão web, finalistas admin, voto final app. Não inventar tipos/regras, SDKs ou permissões; testar estado 4/5, expiração e isolamento.
 
 Para Analytics e Equipe/Acessos, leia docs/product/analytics.md, docs/product/roles.md e catálogo de analytics no Design System. Unidades, definição, períodos, estados e alternativa acessível de gráficos; separar operação global e clube sem inventar componentes ou tokens.
+
+Explorar/Jogos: leia docs/product/explore.md, shell ADR 0008 e catálogo; título de aba não repetido, duas variantes de navegação mutuamente exclusivas, interesses e Acompanhar distintos de Torcer, palpites gratuitos e acessíveis.

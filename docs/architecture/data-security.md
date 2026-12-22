@@ -1,7 +1,7 @@
 # Multi-tenancy, dados e segurança
 
 ## Modelo conceitual (não schema definitivo)
-- User global; Club tenant; ClubStaffAssignment(userId, clubId, role/permissions); ClubFollow(userId, clubId); ClubMembership(userId, clubId, status, validade, fonte).
+- User global; Club tenant; ClubStaffAssignment(userId, clubId, role/permissions); ClubSupport(userId, clubId, state); UserInterest; MatchFollow; ScorePrediction; ClubMembership(userId, clubId, status, validade, fonte).
 - ClubBranding, ChampionshipStar e Achievement vinculados a clubId; star pode referenciar conquista autorizada.
 - Post(clubId, type, status, authorId, content, mediaId, timestamps), Reaction(clubId, postId, userId, kind), Comment(clubId, postId, authorId, body, moderationStatus), Match/Competition, AuditEvent.
 - Media, Campaign, Submission, Vote e Billing com escopo e regras definidas na fase correspondente. IDs e relações devem impedir referências cruzadas não autorizadas. Dados compartilhados globais só quando explicitamente modelados.
@@ -10,7 +10,7 @@
 Resolver tenant por identidade/routing confiável e autorização efetiva. Validar usuário, tenant, ação e objeto antes de toda leitura privada/escrita. Aplicar políticas por tenant em consultas, joins, updates/deletes, cache keys, object storage, jobs, exportações, logs e índices. Proposta: constraints compostas e política de nível de linha quando apropriada ao banco escolhido; não considerar RLS substituto de autorização. Superadmin é exceção auditada, explícita, de menor privilégio. Não incluir PII em public DTOs.
 
 ## Invariantes e testes
-- Unique follow e membership por par usuário/clube conforme modelo de vigência; reação ativa única por post/usuário; idempotência com concorrência; contadores consistentes.
+- Unique support e membership por par usuário/clube conforme modelo de vigência; reação ativa única por post/usuário; idempotência com concorrência; contadores consistentes.
 - Um staff de A nunca lê/edita rascunhos, arquivos, comentários privados ou membros de B alterando path/body/query. Validar vínculos e status atual no servidor.
 - Comentários: membro ativo no clube específico, não apenas usuário autenticado; remover acesso após expiração/revogação. Moderadores usam permissões próprias, não associação implícita.
 - Rate limits por identidade/ação/tenant, controles de abuso, validação/sanitização e limites de tamanho. Upload: tipos e tamanho allowlist, validar bytes, armazenamento privado/quarentena, servir com headers adequados; negar execução de conteúdo arbitrário. URLs assinadas quando necessário, nunca confiar em nome do objeto.
@@ -35,3 +35,6 @@ Servidor valida tenant, template/config permitido, publicação, fase/tempo, aç
 
 ## Equipe delegada e Analytics
 ClubStaffAssignment representa capacidade local, não associação; ClubStaffInvitation é vínculo pendente com destinatário, papel, tenant, expiração e consumo único (token apenas hash armazenado); proprietário gerencia equipe, convites nunca transferem propriedade. Revogação efetiva, revalidar vínculo em toda operação privilegiada, audit trail e proteção contra escalada/último titular. Moderador não tem Insights por padrão, analista não escreve. Rotas globais separadas com MFA e privilégios internos explícitos; nenhuma herança do clube. Analytics minimizado, ingestão validada, agregados isolados, sem raw export do clube, testes de ID/filtros/cache/rollup e de adulteração/replay. Ver [papéis](../product/roles.md) e [product analytics](product-analytics.md).
+
+## Explorar global e palpites
+Leitura transversal limitada a DTOs públicos elegíveis; não desativar tenant filters de dados privados, autoria de cada objeto validada. Toda ação de clube usa tenant de origem (ex. sócio A não comenta B). Preferências, acompanhamento e palpites escopados ao usuário autenticado; cache segregado e sem lista individual para clubes. Palpite único por partida canônica e usuário, cutoff/status no servidor, resultados de fonte autorizada, transações e idempotência. Sem entidade financeira/aposta. Testar despublicação/URL direta, ID falsificado, cruzamento de tenant, alteração concorrente após início e revogação de alertas. Ver docs/architecture/explore-and-predictions.md.

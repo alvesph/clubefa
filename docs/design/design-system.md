@@ -99,3 +99,16 @@ Ler [Analytics](../product/analytics.md) e [Papéis](../product/roles.md). Mesmo
 | ModerationQueue | itens denunciados/estados/motivos, ação contextual autorizada, confirmação e trilha de auditoria |
 
 Usar tokens aprovados, não definir nova paleta de gráficos ad hoc; cartões de avaliação preservam semântica distinta de indicadores funcionais. Layouts de analytics são candidatos até validar responsividade, contraste e acessibilidade dos gráficos; sem gráficos nativos obrigatórios no app público.
+
+## Explorar, Jogos e Meu clube — composição mobile
+Ler [Explorar](../product/explore.md), [shell](mobile-shell.md) e ADR 0008. Não repetir visualmente título de aba já comunicado pela seleção (ex. Explorar), manter nome semântico e títulos funcionais. Barra global de 4 destinos ou barra de clube de 4/5, nunca as duas; reusar BottomNavigation e AppBar. Meu clube pode usar escudo oficial com fallback shield, alternativa acessível e seleção via cor + estado. Reusar PostCard, ReactionBar, MatchCard, MatchScoreCard, EventCard e ReminderButton; identidade de origem explícita no feed global.
+| Componente | Contrato conceitual |
+|---|---|
+| ExploreFilter | filtro compacto e estados selecionados, reset/vazio, sem duplicar busca ou título |
+| ContentInterestMenu | ações contextuais mostrar mais/menos, acompanhar jogos do clube, alertas opt-in; persistência/erro, validação da ação |
+| MatchFollowButton | acompanhar/desacompanhar partida, estado selecionado/loading/error; distinto de ReminderButton/alerta e Torcer |
+| MyClubShortcut | escudo/fallback, nome acessível, principal opcional e troca; sem forçar associação |
+| ScorePredictionForm | dois números por equipe, labels/limites/validação servidor, confirmar, editável/fechado/apurado/cancelado, sem odds ou dinheiro |
+| PredictionHistoryItem | partida, palpite próprio, resultado confirmado opcional e status, sem dados de terceiros |
+
+Novos componentes/variantes são contratos propostos a validar. Tema light/Dracula, sem gradient/background decorativo, menus/labels mínimos, controles acessíveis. Títulos de detalhe realmente informativos continuam permitidos.

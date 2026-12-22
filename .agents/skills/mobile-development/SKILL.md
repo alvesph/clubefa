@@ -14,3 +14,5 @@ Ao trabalhar no Elenco, ler docs/product/squad.md e docs/architecture/people-aff
 Para Eventos, ler docs/product/campaigns.md e docs/architecture/campaign-engine.md. Quatro abas fixas + Eventos apenas por campanha visível (ADR 0006). Usar templates controlados, autorização e fases no servidor; submissão web, finalistas admin, voto final app. Não inventar tipos/regras, SDKs ou permissões; testar estado 4/5, expiração e isolamento.
 
 Instrumentar apenas eventos de navegação/exposição permitidos em docs/architecture/product-analytics.md; ações de domínio são autoridade backend. Analytics privado é web, não acrescentar aba ao app do torcedor.
+
+ADR 0008: leia docs/product/explore.md e docs/design/mobile-shell.md; dois contextos, uma BottomNavigation por vez, atalho Meu clube opcional e retorno com estado. Não repetir título de aba óbvio e não adicionar Seguir ao clube. Reusar cards.

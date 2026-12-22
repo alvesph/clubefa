@@ -10,7 +10,7 @@ eventId único, eventType/schemaVersion, occurredAt/receivedAt UTC, actorKey pse
 |---|---|
 | session_started, screen_viewed | cliente validado |
 | content_impression, content_opened | cliente validado (exposição real, não request/prefetch) |
-| reaction_added, comment_created, club_followed, membership_activated, campaign_vote_cast | backend após sucesso; idempotência pela ação de domínio |
+| reaction_added, comment_created, club_support_changed, membership_activated, campaign_vote_cast | backend após sucesso; idempotência pela ação de domínio |
 | share_initiated | cliente validado; não confirmar compartilhamento concluído sem sinal confiável |
 
 Impressão registra quando conteúdo efetivamente aparece; definir limiar de visibilidade/duração, dedupe por exposição, posição, origem e rankingVersion quando aplicável; não confundir scroll/prefetch com exposição. Para ordenação futura usar baselines versionadas e avaliação por exposição; não usar PII ou inferir atributos sensíveis. Sem motor de recomendação/experimentação avançado nesta fase.
@@ -23,3 +23,6 @@ Separar rotas/lógicas de leitura de clube e de plataforma, permissões club.ana
 
 ## Evolução
 Inicial: monólito modular, PostgreSQL e worker/cron, sem Kafka, ClickHouse, serviço pago, data lake, BI arbitrário ou ML. Revisar quando dados reais demonstrarem latência, volume, custo ou necessidade de reprocessamento. ADR para nova fila/warehouse/provedor. Testes: isolamento na ingestão/leitura, falsificação de eventos, replay/dedup, atrasos, restrição de voto, períodos, revogação e vazamento via cache/rollup/export. Sem execução/deploy nesta etapa.
+
+## Descoberta global
+ADR 0008 distingue suporte, interesses, acompanhamento e palpite. Candidatos: content_interest_changed, match_follow_changed, score_prediction_saved/settled e notification_preference_changed após sucesso do backend. Não registrar valor do palpite, preferências detalhadas ou listas individuais. Usar origem global/clube, conteúdo e tenant de origem validados, rankingVersion e posição; nunca tratar tela global como autorização global. Eventos analíticos não substituem voto, preferência ou palpite. Definição de torcida conforme ClubSupport/ClubMembership; excluir outras ações.

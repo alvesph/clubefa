@@ -15,7 +15,7 @@ Status: conceito visual de referência aprovado em 22/12/2026. Dados e imagens d
 | OFFICIAL | Autor oficial, data, texto e/ou imagem | punho Torcer + contador; comentários + contador; compartilhar |
 | EVALUATION | Pergunta sobre atuação de jogador/treinador/arbitragem etc.; imagem opcional | cartão amarelo + contador; cartão vermelho + contador; comentários; compartilhar |
 
-Cartões são reações alternativas de avaliação (substituem like/dislike), não ferramenta de denúncia, punição ou moderação. Não aparecem no post comum, não usar polegares, enquetes em barras nem adicionar punho na avaliação. Significado exato de cada cartão deve ser validado antes de publicar o fluxo; amarelo e vermelho tradicionalmente comunicam graus de reprovação. Não forçar uma leitura positiva sem aceite. Sugestão de regra técnica: uma reação ativa por usuário/post, trocar ou retirar sem duplicar; idempotência, transação e contadores derivados. Torcer pelo clube (acompanhar) é uma ação distinta de Torcer na postagem.
+Cartões são reações alternativas de avaliação (substituem like/dislike), não ferramenta de denúncia, punição ou moderação. Não aparecem no post comum, não usar polegares, enquetes em barras nem adicionar punho na avaliação. Significado exato de cada cartão deve ser validado antes de publicar o fluxo; amarelo e vermelho tradicionalmente comunicam graus de reprovação. Não forçar uma leitura positiva sem aceite. Sugestão de regra técnica: uma reação ativa por usuário/post, trocar ou retirar sem duplicar; idempotência, transação e contadores derivados. Torcer pelo clube declara vínculo de apoio, distinto de Torcer na postagem e de Acompanhar jogos/interesses no ambiente global. Não adicionar botão Seguir ao perfil. Ver [Explorar](explore.md).
 
 ## Comentários
 - Usuários sem associação ativa não enviam comentários; a API deve aplicar esta regra ao clube do post no momento de cada escrita.
@@ -31,3 +31,5 @@ Cartões são reações alternativas de avaliação (substituem like/dislike), n
 - Sócio de outro clube, associação expirada e usuário comum não conseguem escrever comentário via API.
 - Estados de conteúdo apenas texto, apenas imagem, ambos, vazio, loading, erro, imagem indisponível; mídias com descrição acessível.
 - Compartilhamento usa link canônico do post; prévia sem informação privada.
+
+A Home é contexto do clube (ADR 0008); fica acessível por Meu clube ou por cartão/resultado/link no Explorar. Retorno ao contexto global preserva estado, sem barras simultâneas. PostCard reutilizado no Explorar com identidade de origem e autorização de comentário no clube do post.

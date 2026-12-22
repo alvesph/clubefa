@@ -21,7 +21,7 @@ docs/
 Monorepo pnpm workspaces é recomendação, não decisão aprovada; não criar segunda infraestrutura de build sem necessidade. Compartilhar tokens, contratos e lógica pura; não tentar reutilizar DOM no React Native. API como monólito modular inicial, com interfaces claras, não microserviços adiantados. REST versionada/OpenAPI é proposta. Postgres relacional compartilhado com tenant_id e defesa em profundidade é proposta; ORM, autenticação, armazenamento, provedores, hosting e pagamentos pendentes.
 
 ## Limites de domínio
-Identity (usuário global, autenticação), Clubs (tenant, identidade e membros de equipe), FanMembership (seguir, associação, preferências), Feed (postagens, reações, comentários, moderação), Agenda (partidas, resultados, competição, eventos do clube e projeção de calendário), Memorial, Campaigns (editor/submissão/finalistas/votos), Billing (entitlements), Media, Audit. Domínios são fronteiras lógicas, não serviços separados. Módulos dependem de contratos, não tabelas internas uns dos outros arbitrariamente.
+Identity (usuário global, autenticação), Clubs (tenant, identidade e membros de equipe), FanMembership (apoio declarado, associação), UserPreferences (interesses/acompanhamento privado), Feed (postagens, reações, comentários, moderação), Agenda (partidas, resultados, competição, eventos do clube e projeção de calendário), Memorial, Campaigns (editor/submissão/finalistas/votos), Billing (entitlements), Media, Audit. Domínios são fronteiras lógicas, não serviços separados. Módulos dependem de contratos, não tabelas internas uns dos outros arbitrariamente.
 
 ## Contratos e dados
 - API é fonte de verdade; clientes nunca substituem autorização.
@@ -47,3 +47,6 @@ Domínio Campanhas com catálogo de templates versionado e controlado pela plata
 
 ## Analytics e administração delegada
 Analytics como domínio lógico modular de ingestão, catálogo de métricas e leitura agregada; operação global separada dos Insights por tenant. Worker periódico e banco relacional candidato, sem infraestrutura adicional antecipada. Identity/Clubs gerencia convites e atribuições locais de staff; autorização no backend, moderação distinta de edição e acesso de leitura. Ver [Product Analytics](product-analytics.md) e [papéis](../product/roles.md).
+
+## Explorar e Jogos globais
+Projeções de Feed/Agenda/Campaigns/Clubs de conteúdo público, não domínios de autoria ou permissão global. ClubSupport distinto de UserInterest/MatchFollow/ClubMembership; ScorePrediction gratuito por partida canônica. Monólito modular, reutilizar dados/contratos, sem portal de notícias, ML ou nova infraestrutura agora. Ver [arquitetura](explore-and-predictions.md).

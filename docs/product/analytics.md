@@ -10,9 +10,9 @@ Status: direção de produto aprovada por PH em 22/12/2026; definições métric
 ## Indicadores iniciais
 | Escopo | Indicador | Definição candidata |
 |---|---|---|
-| Clube | Torcedores | União deduplicada de seguidores e sócios ativos no fim do período, conforme roles.md |
+| Clube | Torcedores | União deduplicada de apoio declarado (ClubSupport) e sócios ativos no fim do período, conforme roles.md; caso sócio sem apoio a validar; excluir interesses/acompanhamento |
 | Clube | Sócios ativos | Pessoas com associação verificada vigente no fim do período |
-| Clube | Torcedores engajados | Usuários únicos autenticados com interação válida no período |
+| Clube | Torcedores engajados | Torcedores declarados/sócios conforme definição de torcida, únicos autenticados com interação válida no período; usuários engajados gerais são métrica distinta |
 | Clube | Interações | Ações válidas distintas de torcer, cartão, comentário criado, compartilhamento iniciado (identificado como tal) e voto de campanha válido; separar tipos e não contar retries, remoção ou troca como novo engajamento |
 | Clube | Impressões e alcance | Exposições qualificadas de conteúdo; alcance = atores distintos com exposição; sem misturar anônimo/logado sem definição |
 | Clube | Taxa de interação | Interações válidas / impressões elegíveis, mesmo escopo e período; não representa percentual de pessoas; N/D se denominador zero |
@@ -33,3 +33,6 @@ Coletar dados de exposição/posição/versão da ordenação desde o início do
 
 ## Referência visual
 [Insights e Operação](../../assets/references/analytics-club-platform.png), mockup ilustrativo; não usar números como fixtures coerentes sem cálculo.
+
+## Explorar e Jogos
+Distinguir torcida, interesse editorial, acompanhamentos, palpites gratuitos e associação; não misturar com engajamento positivo de publicação. Monitorar exposição/origem (global ou perfil), CTR/engajamento por exposição, descoberta de clubes e cobertura de conteúdos, acompanhamentos e conversão a torcida apenas como métricas candidatas agregadas. Não expor preferências/palpites individuais, separar contagem de partidas por identidade canônica, registrar evento mínimo e rankingVersion. Ver [Explorar](explore.md) e ADR 0008.

@@ -38,3 +38,6 @@ Escolher fornecedor/cobertura/licença e custo; regras de prioridade por campo, 
 
 ## Campanhas
 Datas públicas de campanhas participativas são projeção do domínio Campanhas (mesma fonte e links de fase/resultado). Um treino, jogo ou evento de calendário nunca ativa Eventos; aba condicional somente com campanha publicada e visível. Após arquivo, links históricos publicados podem continuar acessíveis. Ver [Campanhas](campaigns.md).
+
+## Jogos globais (ADR 0008)
+Aba Jogos consolida partidas/resultados publicados de todos os clubes, usa mesma fonte da Agenda, permite destacar partidas acompanhadas e interesses de jogos por clube sem declarar torcida. Acompanhar não é notificação automática nem Torcer. Reusar MatchCard/ScoreCard; garantir identidade canônica confirmada de jogo entre clubes, nunca deduplicar por nome/data apenas. Palpites gratuitos separados do resultado oficial, conforme [Explorar](explore.md), sem apostar. Sem fornecedor ou placar ao vivo antecipado.

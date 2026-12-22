@@ -5,7 +5,7 @@ Separar identidade global, autorização administrativa por clube e associação
 | Ator | Acesso inicial |
 |---|---|
 | Visitante | Consultar conteúdo público permitido |
-| Torcedor autenticado | Acompanhar clubes, interagir com posts permitidos |
+| Usuário autenticado (com ou sem torcida declarada) | Explorar conteúdo público, registrar interesses, acompanhar jogos, palpitar gratuitamente e interagir conforme permissão |
 | Sócio-torcedor ativo | Benefícios validados para aquele clube; comentar |
 | Proprietário do clube | Titular do espaço, gerencia equipe, configurações e acessos, conteúdo e Insights do clube |
 | Administrador do clube | Gestão delegada de conteúdo/configurações operacionais e Insights; sem transferir propriedade, administrar acessos ou cobrança por padrão |
@@ -14,10 +14,10 @@ Separar identidade global, autorização administrativa por clube e associação
 | Analista (somente leitura) | Consultar Insights agregados do clube; sem modificar conteúdo ou acessos |
 | Operador da plataforma | Operação multi-tenant de menor privilégio, auditada, sem acesso arbitrário a informações privadas |
 
-Sócio é estado/vínculo com o clube, não uma permissão de staff nem premium da plataforma. VIP é possível plano de associação futuramente, ainda não aprovado. Não criar automaticamente VIP ou selo. Associação precisa fonte de verificação e estados definidos (proposta: pending, active, expired, revoked); usuário não autodeclara status. Torcedor deve poder acompanhar múltiplos clubes, sujeito à confirmação de UX.
+Sócio é estado/vínculo com o clube, não uma permissão de staff nem premium da plataforma. VIP é possível plano de associação futuramente, ainda não aprovado. Não criar automaticamente VIP ou selo. Associação precisa fonte de verificação e estados definidos (proposta: pending, active, expired, revoked); usuário não autodeclara status. Usuário pode declarar torcida por múltiplos clubes, escolher principal para atalho Meu clube e acompanhar jogos/interesses de outros sem declarar apoio. Torcer (ClubSupport), interesses (UserInterest), MatchFollow e associação são vínculos distintos (ADR 0008).
 
 ## Contadores e visibilidade
-Sócios contidos no total de torcedores do clube; contagem sem duplicatas e metodologia explícita (proposta: seguidores ativos + sócios ativos que ainda não seguem, conjunto deduplicado). Exibição de @ e avatar de sócio em destaque somente mediante consentimento/preferência pública, com revogação; nunca publicar pagamentos, e-mail, telefone ou documentos. Selo de associação não significa identidade verificada globalmente.
+Sócios contidos no total de torcedores do clube conforme direção anterior; contagem sem duplicatas e metodologia explícita (proposta: união de ClubSupport ativo e sócios ativos, validar caso de sócio sem declaração). Interesse, acompanhamento de partida e reação de post nunca contam como torcida. Preferências e palpites são privados por padrão. Exibição de @ e avatar de sócio em destaque somente mediante consentimento/preferência pública, com revogação; nunca publicar pagamentos, e-mail, telefone ou documentos. Selo de associação não significa identidade verificada globalmente.
 
 ## Pendências
 Mecanismo de validação da associação, detalhes de identidade e recuperação/transferência de propriedade, política de denúncias e moderação, limites e direitos de cada plano, possibilidade de leitura pública de comentários, política de consentimento e exclusão.

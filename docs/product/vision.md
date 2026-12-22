@@ -11,6 +11,7 @@
 | Módulo | Objetivo | Status |
 |---|---|---|
 | Fundação | Identidade, tenant, autenticação, permissões, Design System | prioridade inicial |
+| Explorar / Jogos | Descoberta global de conteúdo público, jogos, interesses e palpites gratuitos; atalho Meu clube | direção aprovada; [Explorar](explore.md) |
 | Início | Perfil do clube, contadores, próximo jogo, mural | conceito visual aprovado |
 | Agenda | Calendário/lista, partidas, placares, eventos próprios e gestão manual; integração externa futura | conceito visual e direção aprovados; ver [Agenda](agenda.md) |
 | Memorial | Conquistas, Acervo, Ídolos, História e Memórias imersivas | conceito aprovado; ver [Memorial](memorial.md) |
@@ -23,7 +24,7 @@
 | Cobrança | Planos/entitlements do clube/plataforma | proposta; decisão antes de implementação |
 
 ## Métricas de produto propostas
-Acompanhamentos, conversão a sócio (sócios ativos entre torcedores), engajamento por tipo de post, retorno de usuários, ativação de clubes, campanhas concluídas. Não confundir público total do clube fora da plataforma com usuários cadastrados.
+Acompanhamentos distintos de torcida declarada, conversão a sócio (sócios ativos entre torcedores), engajamento por tipo de post, retorno de usuários, ativação de clubes, campanhas concluídas. Não confundir público total do clube fora da plataforma com usuários cadastrados.
 
 ## Fora do escopo imediato
-Rede social irrestrita, chat direto, marketplace, apostas, geração interna de arte por IA, apps personalizados por clube, scraping de resultados ou contratação de serviços sem aprovação. Não implementar módulos pendentes por antecipação.
+Portal jornalístico independente, rede social irrestrita, chat direto, marketplace, apostas (palpites gratuitos sem dinheiro são distintos), geração interna de arte por IA, apps personalizados por clube, scraping de resultados ou contratação de serviços sem aprovação. Não implementar módulos pendentes por antecipação.

@@ -16,3 +16,5 @@ Ao trabalhar no Elenco, ler docs/product/squad.md e docs/architecture/people-aff
 Para Eventos, ler docs/product/campaigns.md e docs/architecture/campaign-engine.md. Quatro abas fixas + Eventos apenas por campanha visível (ADR 0006). Usar templates controlados, autorização e fases no servidor; submissão web, finalistas admin, voto final app. Não inventar tipos/regras, SDKs ou permissões; testar estado 4/5, expiração e isolamento.
 
 Para analytics e staff, leia docs/architecture/product-analytics.md e docs/product/roles.md. Contratos/eventos allowlist versionados, autoridade backend para domínio, dedupe, rollups e distincts corretos, permissão local e global separadas, revogação; sem infraestrutura extra.
+
+Leia docs/architecture/explore-and-predictions.md para Explorar/Jogos; projeção pública sem bypass de tenant, match canônico, ClubSupport/UserInterest/MatchFollow separados, ScorePrediction privado/idempotente com cutoff e apuração no backend.
