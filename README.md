@@ -13,10 +13,13 @@ Plataforma de engajamento para clubes de futebol, com foco inicial em clubes de 
 - [Integrações esportivas](docs/architecture/sports-integrations.md)
 - [Dados e segurança](docs/architecture/data-security.md)
 - [Qualidade e entrega](docs/engineering/quality.md)
+- [Estratégia de branches](docs/engineering/branch-workflow.md)
 - [Operação e observabilidade](docs/engineering/operations.md)
 - [Decisões e pendências](docs/adr/0001-foundation.md)
 - [Roadmap de implementação](docs/roadmap/implementation.md)
 
 As skills do projeto estão em `.agents/skills/`; cada uma referencia a documentação relevante. Não são skills pessoais instaladas na conta.
+
+**Branch canônica:** docs/ai (não mesclar em main).
 
 **Estado:** fundação documental; nenhuma aplicação implementada. Não há comandos de build até a fase de scaffold. Repositório público: jamais versionar credenciais, dados reais de torcedores ou materiais de terceiros sem autorização.

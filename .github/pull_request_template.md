@@ -1,13 +1,10 @@
-# Checklist de PR
-- [ ] Escopo e critérios de aceite claros
-- [ ] ADR/documentos atualizados se decisão aprovada
-- [ ] Design System e temas revisados (quando há UI)
-- [ ] Validação API e isolamento testados (quando há dados)
-- [ ] Checks executados ou limitação registrada
-- [ ] Privacidade, segredos e dependências revisados
-- [ ] Risco, migration/rollback e impacto de custo descritos
+## Escopo documental
+- [ ] PR aponta para docs/ai (não main)
+- [ ] Sem código de aplicação ou segredos
+- [ ] Decisões aprovadas e propostas estão diferenciadas
+- [ ] ADRs, skills e referências relacionadas reconciliados
+- [ ] PR de código relacionado, se aplicável
 
 ## Resumo
-## Como testar (comandos reais)
-## Evidências/screenshots
-## Limitações e pendências
+## Evidências / validação
+## Pendências

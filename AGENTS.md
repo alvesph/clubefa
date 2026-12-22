@@ -3,6 +3,9 @@
 ## Missão e precedência
 Construir uma plataforma de engajamento de clubes multi-tenant, com web responsiva, aplicativo único para todos os clubes e API. Preservar decisões aprovadas; propostas e pendências não são autorização para implementar. Ler primeiro este arquivo, depois os documentos e skills relevantes. Se houver conflito ou decisão relevante não resolvida, pedir definição antes de modificar arquitetura, identidade, permissões ou produto. Alterações locais podem usar AGENTS.md mais específicos, sem contrariar estas regras.
 
+## Branches
+Esta é a base documental canônica em docs/ai. Leia docs/engineering/branch-workflow.md. Não mesclar docs/ai em main. Para trabalho de código, consulte esta árvore em paralelo ao checkout de main; registre o SHA documental no PR.
+
 ## Roteamento
 | Tarefa | Skill a consultar |
 |---|---|
