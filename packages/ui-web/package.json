@@ -1,0 +1,1 @@
+{"name":"@clubefa/ui-web","version":"0.1.0","private":true,"exports":{".":"./index.tsx","./styles.css":"./styles.css"},"dependencies":{"lucide-react":"1.95.0","@clubefa/tokens":"0.1.0"},"peerDependencies":{"react":"19.3.1"}}
