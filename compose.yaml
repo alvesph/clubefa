@@ -53,7 +53,7 @@ services:
       OTEL_LOGS_EXPORTER: none
       OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:${WEB_PORT:-3000}:3000"
     depends_on:
       api:
         condition: service_started
@@ -69,6 +69,6 @@ services:
       context: .
       target: storybook
     ports:
-      - "127.0.0.1:6006:6006"
+      - "127.0.0.1:${STORYBOOK_PORT:-6006}:6006"
 volumes:
   db-data:
