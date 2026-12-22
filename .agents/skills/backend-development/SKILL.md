@@ -20,3 +20,5 @@ Para analytics e staff, leia docs/architecture/product-analytics.md e docs/produ
 Leia docs/architecture/explore-and-predictions.md para Explorar/Jogos; projeção pública sem bypass de tenant, match canônico, ClubSupport/UserInterest/MatchFollow separados, ScorePrediction privado/idempotente com cutoff e apuração no backend.
 
 ADR 0009: leia docs/architecture/match-data-and-analysis.md. MVP manual, sem API externa; futuro match canônico, provenance/freshness/capabilities, ingestão compartilhada, validação de identidade e versões; análise pós-jogo opcional por dataset, sem tracking/infra antecipados.
+
+ADR 0010: entitlements por tenant e RBAC independentes, default Free conforme política, validação servidor-side de capacidades/limites, cache/downgrade/revogação; anúncios autorizados sem HTML/JS ou trackers. Ver docs/architecture/entitlements-and-sponsorship.md. Sem cobrança real antes do gate.

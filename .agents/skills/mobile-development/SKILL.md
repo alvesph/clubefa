@@ -18,3 +18,5 @@ Instrumentar apenas eventos de navegação/exposição permitidos em docs/archit
 ADR 0008: leia docs/product/explore.md e docs/design/mobile-shell.md; dois contextos, uma BottomNavigation por vez, atalho Meu clube opcional e retorno com estado. Não repetir título de aba óbvio e não adicionar Seguir ao clube. Reusar cards.
 
 Central da partida (futuro): ler docs/product/match-analysis.md e ADR 0009. Detalhe contextual sem nova aba, fonte única, atraso honesto e campo renderizado a partir de dados com seleção de atleta/lista acessível; sem PNG como mapa, sem API direta do app.
+
+ADR 0010: app nativo posterior à validação web; compartilhar tokens/contratos e comportamentos, não DOM. Respeitar safe areas/escala/toque/movimento reduzido, microinterações discretas; voto final continua app-only.

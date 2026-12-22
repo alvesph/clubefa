@@ -32,3 +32,6 @@ Explorar (compass), Jogos (calendar-days), Meu clube (shield ou escudo oficial p
 
 ## Detalhe da partida (evolução futura)
 Central da partida abre em rota de detalhe com Voltar contextual, preserva origem Agenda/Jogos/Explorar/Home e não introduz aba inferior nova. Segmentos internos de Resumo/Escalação/Estatísticas/Análise candidatos quando dados disponíveis; campo interativo e painel de jogador pós-jogo, não PNG. Ver docs/product/match-analysis.md; ADR 0009 não altera as barras aprovadas.
+
+## Web-first e responsividade (ADR 0010)
+Manter semântica aprovada de contextos, app nativo posterior. Web compact reusa padrão contextual de navegação inferior nas superfícies públicas; desktop web usa sidebar/horizontal adequada sem duplicar barras. Admin web com drawer/sidebar responsivo e sem barra pública; breakpoints e motion em docs/design/foundations-and-motion.md. Sem título redundante, nem spawn de animação ao trocar contexto.

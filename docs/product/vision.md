@@ -31,3 +31,6 @@ Acompanhamentos distintos de torcida declarada, conversão a sócio (sócios ati
 Portal jornalístico independente, rede social irrestrita, chat direto, marketplace, apostas (palpites gratuitos sem dinheiro são distintos), geração interna de arte por IA, apps personalizados por clube, scraping de resultados ou contratação de serviços sem aprovação. Não implementar módulos pendentes por antecipação.
 
 O diferencial frente a serviços de placar é a experiência integrada de clube, torcida, acompanhamento, palpites gratuitos e análise esportiva pós-jogo quando disponível. Freshness de placar é prioridade de evolução após a base, não promessa de tempo real no MVP; sem aquisição de dados ou tracking agora (ADR 0009).
+
+## Web-first e receita (ADR 0010)
+Construir web responsiva primeiro, validar Design System/fluxos e dados fictícios em Compose local, depois app nativo único. Monetização Free/Premium do perfil de clube, Insights básicos Free e capacidades avançadas Premium; anúncios nativos e parcerias diretas discretas, sem preços, percentuais, pagamentos ou integração de adtech nesta fase. Ver [monetização](monetization.md).

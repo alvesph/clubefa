@@ -41,3 +41,6 @@ Leitura transversal limitada a DTOs públicos elegíveis; não desativar tenant 
 
 ## Central da partida e dados táticos
 Validar relação canônica match/equipe/atleta/fonte, status, publicação, visibilidade, licença e entitlement futuro em backend; não expor tracking bruto, credenciais ou dados pessoais/saúde/treino privado de atletas. Cache/versionamento e invalidação de dados corrigidos, quotas e budget no worker de provedor, nunca acesso direto pelo app. MVP sem API. Ver docs/architecture/match-data-and-analysis.md e ADR 0009.
+
+## Entitlements, relatórios e anúncios
+Validar plano/entitlement além de ator, tenant e permissão de leitura/escrita, nunca confiar em plano informado pelo cliente ou conceder staff pelo Premium. Segurança/moderação não bloqueadas pelo plano; invalidar cache após downgrade/revogação. Relatórios apenas agregados autorizados, sem PII ou grupos identificáveis. Patrocínios com direitos, aprovação, escopo/tempo, mídia/URLs validadas, sem HTML/JS/trackers externos ou impersonação de conteúdo oficial; não conceder acesso ao anunciante. ADR 0010 e docs/architecture/entitlements-and-sponsorship.md.

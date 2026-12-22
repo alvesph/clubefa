@@ -10,3 +10,5 @@ Leia AGENTS.md, docs/architecture/overview.md, docs/design/design-system.md e sp
 Para Eventos, ler docs/product/campaigns.md e docs/architecture/campaign-engine.md. Quatro abas fixas + Eventos apenas por campanha visível (ADR 0006). Usar templates controlados, autorização e fases no servidor; submissão web, finalistas admin, voto final app. Não inventar tipos/regras, SDKs ou permissões; testar estado 4/5, expiração e isolamento.
 
 Para Insights, Operação e Equipe/Acessos, ler docs/product/analytics.md e docs/product/roles.md. Separar shells/rotas privadas, UI responsiva de métricas e convite/revogação; autorização sempre no backend.
+
+Web-first ADR 0010: Storybook como catálogo antes das telas; Compose local apenas branch de código, validar breakpoints, temas, motion, estados e fixtures de dois clubes. Ler docs/engineering/local-development.md e fundamentos.

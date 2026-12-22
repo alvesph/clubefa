@@ -45,3 +45,6 @@ Papéis são templates de capacidades explícitas por ClubStaffAssignment, não 
 4. Registrar ator, clube, alvo, ação, estado anterior/novo, timestamp e motivo quando aplicável. Moderador acessa fila de denúncias e ações permitidas, não apaga irrevogavelmente evidência; ocultar/restaurar auditáveis. Estado de conteúdo e motivos conforme política; não usar cartões de avaliação como sanção. A UI oculta menus não autorizados, mas servidor nega acesso direto. Nenhum convite concede permissão de plataforma.
 
 Critérios: testar mesmo usuário moderador em A e analista em B, convite expirado/reutilizado/errado, revogação e cache, tentativa de escalada/último dono, acesso direto a Insights por moderador, isolamento de denúncias e auditoria; não conceder permissões extras ao aceitar convite. Fluxos de titularidade, política de verificação, MFA para ações críticas do titular e moderação detalhada pendentes antes da implementação.
+
+## Planos comerciais e papéis
+ADR 0010: Plano Free/Premium atribuído ao perfil/tenant do clube, distinto de ClubMembership e ClubStaffAssignment. Premium não concede role, moderador continua sem Insights por padrão, segurança/moderação não pagas. Capacidade de gerenciar patrocínio ou exportar relatório exige autorização explícita e escopo, não conceder papel ao anunciante. Ver docs/product/monetization.md.

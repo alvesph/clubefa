@@ -12,3 +12,5 @@ Para integrações de Agenda, leia docs/architecture/sports-integrations.md. Ava
 Para analytics, leia docs/architecture/product-analytics.md: separar produto de OpenTelemetry técnico, cardinalidade, lag/erro/volume/custo, retenção, reprocessamento e agregação; worker simples antes de adotar mensageria/warehouse.
 
 ADR 0009: leia docs/architecture/match-data-and-analysis.md; avaliar custo total, quotas, freshness e budget; ingestão por match/lote, reconciliação e backoff, post-match agregação proporcional. Sem API paga, GPU ou stack nova no MVP.
+
+ADR 0010: Compose dev reproducível web/API/DB/Storybook, health, volume, secrets fora, dev/test e fixture; sem cloud, Kubernetes, API externa, billing/adtech. Ler docs/engineering/local-development.md; validar comandos reais na branch de código.

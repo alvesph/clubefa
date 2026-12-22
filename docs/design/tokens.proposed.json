@@ -1,5 +1,5 @@
 {
-  "status": "proposal; validate before production",
+  "status": "Paleta, direção e catálogo base aprovados por PH em 2026-12-22; valores de uso e acessibilidade devem ser validados em implementação.",
   "color": {
     "light": {
       "background": "#F8F9FC",
@@ -9,7 +9,14 @@
       "text": "#202331",
       "textSecondary": "#596171",
       "accent": "#6940A5",
-      "onAccent": "#FFFFFF"
+      "onAccent": "#FFFFFF",
+      "success": "#26734D",
+      "error": "#C53030",
+      "warning": "#8A5B00",
+      "onDestructive": "#FFFFFF",
+      "destructive": "#C53030",
+      "controlBorder": "#717A8C",
+      "focus": "#6940A5"
     },
     "dark": {
       "background": "#282A36",
@@ -19,13 +26,21 @@
       "text": "#F8F8F2",
       "textSecondary": "#C5C9DA",
       "accent": "#BD93F9",
-      "onAccent": "#282A36"
+      "onAccent": "#282A36",
+      "success": "#50FA7B",
+      "error": "#FF9999",
+      "warning": "#F1FA8C",
+      "onDestructive": "#282A36",
+      "destructive": "#FF5555",
+      "controlBorder": "#A0A4BC",
+      "focus": "#BD93F9"
     },
     "semantic": {
       "cardYellow": "#F1FA8C",
       "cardRed": "#FF5555",
       "success": "#2F855A",
-      "error": "#C53030"
+      "error": "#C53030",
+      "note": "cartões de futebol não são estados de interface; success/error semânticos usam variante de tema e contraste medido"
     },
     "club": {
       "source": "validated tenant configuration",
@@ -49,7 +64,7 @@
     "pill": 999
   },
   "typography": {
-    "family": "sans-serif; select and license before implementation",
+    "family": "Inter",
     "sizes": {
       "caption": 12,
       "body": 16,
@@ -62,14 +77,53 @@
       "medium": 500,
       "semibold": 600,
       "bold": 700
+    },
+    "fallback": "system sans",
+    "license": "verificar e preservar licenças antes de incluir ativos",
+    "lineHeight": {
+      "caption": 1.4,
+      "body": 1.5,
+      "heading": 1.25,
+      "title": 1.2,
+      "display": 1.15
     }
   },
   "icons": {
     "sm": 16,
     "md": 20,
-    "lg": 24
+    "lg": 24,
+    "library": "Lucide; ativos próprios licenciados para punho, cartões e estrelas"
   },
   "touchTarget": {
     "recommended": 44
+  },
+  "button": {
+    "height": {
+      "compact": 32,
+      "regular": 40,
+      "large": 48
+    },
+    "touchMinimum": 44
+  },
+  "breakpoint": {
+    "compact": 0,
+    "medium": 640,
+    "wide": 1024,
+    "extraWide": 1440
+  },
+  "motion": {
+    "durationMs": {
+      "instant": 0,
+      "feedback": 120,
+      "transition": 180,
+      "cheer": 240
+    },
+    "cheerRotationDegrees": [
+      0,
+      -6,
+      6,
+      0
+    ],
+    "reducedMotion": "sem agitar, escala ou deslocamento; manter feedback estático"
   }
 }

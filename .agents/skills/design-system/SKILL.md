@@ -20,3 +20,5 @@ Para Analytics e Equipe/Acessos, leia docs/product/analytics.md, docs/product/ro
 Explorar/Jogos: leia docs/product/explore.md, shell ADR 0008 e catálogo; título de aba não repetido, duas variantes de navegação mutuamente exclusivas, interesses e Acompanhar distintos de Torcer, palpites gratuitos e acessíveis.
 
 Para análise esportiva futura, leia docs/product/match-analysis.md e catálogo de Central da partida. Componentes interativos orientados a dados, unidade/legenda/alternativa acessível, ausência distinta de zero, formação vs heatmap de eventos/tracking. Sem desenho estático substituindo interação.
+
+ADR 0010: leia docs/design/foundations-and-motion.md e tokens.proposed.json. Baseline Inter/Lucide, estados/breakpoints, motion discreto agitar punho só em ação, reduzido acessível, variações Light/Dracula em stories, anúncios rotulados compactos. Validar contraste/licença e não inventar ativos.

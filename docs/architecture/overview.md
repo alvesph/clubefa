@@ -53,3 +53,6 @@ Projeções de Feed/Agenda/Campaigns/Clubs de conteúdo público, não domínios
 
 ## Evolução de dados esportivos
 ADR 0009: MVP Agenda manual sem API, modelo de identidade/proveniência preparado; após base, ingestão central por partida/lote para placar quase em tempo real se cobertura/custo/licença aprovados. Análise interativa pós-jogo como read model opcional posterior de dados de escalação, eventos, estatísticas e resumos espaciais, distinta de Product Analytics. Sem provider, GPU, streaming ou código adiantado. Ver [dados de partidas](match-data-and-analysis.md).
+
+## Web-first e monetização (ADR 0010)
+Scaffold inicial web/API/DB/catálogo Storybook em Docker Compose local na branch de código. Componentes native depois; tokens/contratos compartilhados, sem DOM. Planos por tenant e catálogo de entitlements no backend, separados do RBAC, anúncios/patrocínios por escopo e publicação controlada. Sem cobrança/adtech, implantação externa ou serviço extra agora. Ver [dev local](../engineering/local-development.md) e [entitlements](entitlements-and-sponsorship.md).

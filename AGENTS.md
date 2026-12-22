@@ -51,3 +51,6 @@ Ler docs/product/explore.md, docs/architecture/explore-and-predictions.md e ADR 
 
 ## Central da partida e análise futura
 Ler docs/product/match-analysis.md, docs/architecture/match-data-and-analysis.md e ADR 0009. MVP Agenda manual sem consumo de API externa nem contratação; priorizar placares oportunos somente após base e gate de fornecedor/cobertura/licença/custo. Análise interativa pós-jogo posterior, dados estruturados, seleção de atleta, distinguir escalação/eventos/tracking; sem PNG solto ou métricas inventadas, sem nova aba inferior, sem GPU/pipeline antecipado. Não misturar análise esportiva com product analytics. Preparar contratos/identidade sem implementar feature fora da fase.
+
+## Fundações, web-first e monetização
+Ler docs/design/foundations-and-motion.md, docs/design/tokens.proposed.json, docs/engineering/local-development.md, docs/product/monetization.md e ADR 0010. Paleta aceita Light/Dracula, Inter/Lucide, componentes/estados e motion curto (agitar punho uma vez ao Torcer, reduzir movimento), sem inventar estilos. Web responsiva e Storybook antes de app nativo, Docker Compose local apenas branch de código; docs/ai nunca executável. Free/Premium por tenant e publicidade/parcerias discretas, autorização e entitlements separados, sem preço/fornecedor/cobrança/adtech ou hosting agora. Não implementar antes de gate da fase.

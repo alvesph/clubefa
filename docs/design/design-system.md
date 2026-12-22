@@ -126,3 +126,6 @@ Consultar [Central da partida](../product/match-analysis.md), ADR 0009. Sem nova
 | MatchAnalysisAvailability | ausência/atraso/parcial/processamento real/erro/versão atualizada; não mostrar dado ausente como zero |
 
 Reusar MatchCard/MatchScoreCard, primitives, AppShell e tokens. Sem escalação inventada ou gráfico animado sem dados, sem biblioteca gráfica nova antes de validar desempenho e acessibilidade.
+
+## Fundações, motion e responsividade (ADR 0010)
+Baseline aceito: [fundações e microinterações](foundations-and-motion.md) e tokens.proposed.json. Inter/Lucide, variantes/estados, animação curta de agitar punho ao Torcer (uma vez, sem movimento quando preferido), feedback honesto, sem efeitos exagerados. Catálogo Storybook web antes das telas, breakpoints e regras específicas por superfície; ambos os temas e acessibilidade real obrigatórios. Publicidade nativa compacta rotulada, sem banners gigantes ou layout arbitrário; ver [monetização](../product/monetization.md). A spec não representa código ou contraste visual já testado.

@@ -30,3 +30,6 @@ PR para main: diff deve excluir docs/, .agents/ e assets/references/; AGENTS.md 
  
 ## Exceções
 README de setup, configuração de CI, testes, migrations e scripts operacionais acompanham código porque são necessários para desenvolvimento/execução reproduzível; documentação de produto e regras extensivas de IA ficam em docs/ai. Tokens executáveis e ativos efetivamente usados pela UI ficam na main, alinhados com especificação versionada em docs/ai. Não fazer deploy nem merge sem aprovação.
+
+## Web-first
+ADR 0010: compose/Dockerfiles, stories, tokens executáveis, testes/README técnico entram somente na branch feat/web-foundation (ou equivalente) baseada em main. A branch docs/ai contém apenas especificação; consultar via worktree, registrar SHA no PR. Não executar o app a partir de docs/ai nem mesclar documentação na main. Ver docs/engineering/local-development.md.

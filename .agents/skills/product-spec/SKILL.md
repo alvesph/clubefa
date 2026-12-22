@@ -20,3 +20,5 @@ Para Analytics e níveis de acesso, ler docs/product/analytics.md e docs/product
 Explorar é descoberta pública transversal, sem portal jornalístico; leia docs/product/explore.md e ADR 0008. Manter torcida/interesse/acompanhamento/associação distintos, regra de palpites sem dinheiro e pendências explícitas.
 
 ADR 0009: MVP manual sem API; priorizar placar oportuno após base e análise interativa pós-jogo como etapa posterior. Validar cobertura, licenças, custo, regras e flags antes de implementar; nenhum preço premium ou fornecedor aprovado.
+
+ADR 0010: planos Free/Premium de clube, métricas básicas úteis, segurança inclusiva, publicidade/parcerias diretas identificadas. Limites e preços pendentes, sem adtech/cobrança/MVP real. Validar escopo e critérios em docs/product/monetization.md.

@@ -18,3 +18,5 @@ Para Analytics e delegação, testar mesmo ator em dois clubes, revogação, con
 ADR 0008: testar duas navegações sem sobreposição, retorno/foco/scroll, ausência de principal, interesses não contam torcida, filtrar público/privado em dois clubes, match dedup, palpite após início/correção e alertas opt-in.
 
 ADR 0009: testar estado manual, cobertura/atraso/correção, identidade e dedup, orientação espacial e limites, seleção de atleta atualizando painel/camada, acessibilidade, sem PNG solto, sem dados ausentes como zero.
+
+ADR 0010: DS stories em temas, viewport, teclado, a11y, motion reduzido, estado/retry sem duplicação, contraste real, teste Free/Premium e cross-tenant, sponsor expiração e ausência sem espaço vazio. Compose somente branch de código; reportar checks executados.

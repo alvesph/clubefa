@@ -18,3 +18,5 @@ Validar delegação por tenant, convites/expiração, revogação, menor privil�
 Explorar global não é superadmin: validar visibilidade e tenant do objeto, preferências/palpites privados, cache por usuário, notificação opt-in, cutoff e eventos minimizados conforme docs/architecture/explore-and-predictions.md.
 
 ADR 0009: validar fonte/direitos, publicação, match/equipe/atleta, cache/autorização/entitlement, sem raw tracking/PII de atletas ou segredo no app. Nenhum provedor externo no MVP.
+
+ADR 0010: validar RBAC + entitlement e tenant mesmo em Premium, relatórios agregados, downgrade/revogação, slots patrocinados escopados, URLs/mídia autorizadas, privacidade, sem PII/trackers externos. Segurança/moderação não premium.

@@ -39,3 +39,6 @@ Distinguir torcida, interesse editorial, acompanhamentos, palpites gratuitos e a
 
 ## Central da partida (futuro)
 Medir abertura de detalhe, utilização de acompanhamento, retorno durante/após partida e, quando existir análise pós-jogo, seleção de atleta/camada e adoção agregada. Análise esportiva não é analytics de torcida nem telemetria técnica. Sem coletar coordenadas brutas ou saúde/treino de atleta no pipeline de product analytics; não confundir acerto de palpite com métrica de jogador. Definições e instrumentação somente na fase correspondente (ADR 0009).
+
+## Free e Premium (ADR 0010)
+Insights básicos úteis em Free; histórico/comparação ampliada, detalhamento de conteúdo/campanha e relatórios agregados são capacidades premium candidatas. Separar RBAC/tenant de entitlement por plano, mesma metodologia de contagem, operação global sem vínculo ao plano; sem PII ou listas de usuários em exportação. Não definir janelas/limites agora. Relatórios de patrocinador agregados quando autorizados. Ver docs/product/monetization.md e docs/architecture/entitlements-and-sponsorship.md.

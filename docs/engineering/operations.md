@@ -20,3 +20,6 @@ Separar dados de produto de sinais técnicos OpenTelemetry; monitorar ingestão,
 
 ## Freshness de placares e análise pós-jogo (futuro)
 Medir atraso origem→persistência→UI, cobertura por conjunto, p95 e custo por partida/janela, quota, 429/retry, correções e duplicação de alertas. SLO apenas após baseline do fornecedor, budget e kill switch antes de ativar. Modelo de consumo central por match/lote; cache e agregado pós-jogo sem payload cru de tracking para cada usuário. Separar sinais técnicos e adoção de feature dos dados esportivos. ADR 0009: sem chamadas externas/infra nova no MVP. Ver docs/architecture/match-data-and-analysis.md.
+
+## Ambiente local web-first
+ADR 0010: Docker Compose dev com web/API/DB e Storybook, saúde, volumes, isolamento/dev-test, secrets fora do repo; sem provisionamento cloud ou APIs externas. Validar comandos no scaffold feat/web-foundation; detalhes em docs/engineering/local-development.md. Monitorar custos de publicidade/relatórios apenas quando ativos; não introduzir adtech ou billing antes de aprovação.
