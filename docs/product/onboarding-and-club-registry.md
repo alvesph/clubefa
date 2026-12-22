@@ -25,3 +25,5 @@ Ver [segurança e modelo conceitual](../architecture/identity-and-club-verificat
 
 ## Mídia no catálogo
 Identificação textual e código canônico independentes de escudo; placeholder neutro enquanto licença não comprovada. Gestão aprovada não significa automaticamente titular de todas as imagens. Ver [governança de mídia](media-rights-and-catalog.md).
+
+Sequência de execução na [fase 3](../tasks/README.md); [privacidade](../security/privacy-and-retention.md) e [modelo conceitual](../data-model/foundation.md).

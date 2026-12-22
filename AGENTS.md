@@ -4,7 +4,7 @@
 Construir uma plataforma de engajamento de clubes multi-tenant, com web responsiva, aplicativo único para todos os clubes e API. Preservar decisões aprovadas; propostas e pendências não são autorização para implementar. Ler primeiro este arquivo, depois os documentos e skills relevantes. Se houver conflito ou decisão relevante não resolvida, pedir definição antes de modificar arquitetura, identidade, permissões ou produto. Alterações locais podem usar AGENTS.md mais específicos, sem contrariar estas regras.
 
 ## Branches
-Esta é a base documental canônica em docs/ai. Leia docs/engineering/branch-workflow.md. Não mesclar docs/ai em main. Para trabalho de código, consulte esta árvore em paralelo ao checkout de main; registre o SHA documental no PR.
+Esta é a árvore documental; docs/ai é canônica após merge autorizado. Enquanto PR #3 estiver aberto, consultar seu SHA autorizado. Leia docs/engineering/branch-workflow.md. Não mesclar docs/ai em main. Para trabalho de código, consulte esta árvore em paralelo ao checkout de main; registre o SHA documental no PR.
 
 ## Roteamento
 | Tarefa | Skill a consultar |
@@ -15,6 +15,7 @@ Esta é a base documental canônica em docs/ai. Leia docs/engineering/branch-wor
 | App/Expo | .agents/skills/mobile-development/SKILL.md |
 | NestJS, API, regras de negócio e dados | .agents/skills/backend-development/SKILL.md |
 | Identidade, isolamento, autorização, privacidade | .agents/skills/tenant-security/SKILL.md |
+| Revisão de ameaças, permissões, privacidade | .agents/skills/security-review/SKILL.md |
 | Testes, review e acessibilidade | .agents/skills/quality-review/SKILL.md |
 | CI/CD, custos, métricas, resiliência | .agents/skills/platform-sre/SKILL.md |
 
@@ -67,3 +68,6 @@ Ler docs/product/venues-and-fan-journey.md e docs/architecture/venues-and-fan-jo
 
 ## Direitos de mídia
 Ler docs/product/media-rights-and-catalog.md. Catálogo textual/placeholder neutro até licença/autoridade de uso verificada; não usar logo/foto real no scaffold, nem copiar imagem da internet. Validação jurídica antes do lançamento.
+
+## Handoff e gates (ADR 0017)
+ChatGPT neste ambiente planeja/documenta; Codex no VS Code implementa/testa uma tarefa autorizada. Antes de trabalhar, ler PROJECT_STATUS.md, GLOSSARY.md, docs/engineering/codex-handoff.md e docs/tasks/README.md. Scaffold existente em PR #4, npm workspaces/lockfile; não recriar. Gate 2 exige Docker real e revisão de DS/CI; fase 3 bloqueada até aceite e ADRs de mecanismos. Não mesclar docs/ai em main, usar worktree com SHA explícito. Para identidade consultar docs/data-model/foundation.md, docs/contracts/api-conventions.md e docs/security/ (matriz, ameaças, privacidade). Contratos candidatos não são autorização.

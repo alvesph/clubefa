@@ -43,7 +43,7 @@ As skills do projeto estão em `.agents/skills/`; cada uma referencia a document
 
 **Branch canônica:** docs/ai (não mesclar em main).
 
-**Estado:** fundação documental; nenhuma aplicação implementada. Não há comandos de build até a fase de scaffold. Repositório público: jamais versionar credenciais, dados reais de torcedores ou materiais de terceiros sem autorização.
+**Estado:** fundação documental e scaffold existente em PR #4; gate 2 pendente. Consultar README do código para comandos locais, sem executáveis nesta branch. Repositório público: jamais versionar credenciais, dados reais de torcedores ou materiais de terceiros sem autorização.
 
 ## Cadastro, arquitetura modular e releases
 - [Cadastro e catálogo de clubes](docs/product/onboarding-and-club-registry.md)
@@ -66,7 +66,7 @@ As skills do projeto estão em `.agents/skills/`; cada uma referencia a document
 - [ADR 0014 — OpenTelemetry](docs/adr/0014-opentelemetry-first.md)
 - [ADR 0015 — API comercial](docs/adr/0015-public-api-strategy.md)
 
-Especificação de produto e Design System consolidada: implementação/validação dos componentes no scaffold. Nenhuma infraestrutura, aplicação ou API comercial criada.
+Especificação de produto e Design System consolidada: implementação/validação dos componentes no scaffold. Nenhuma infraestrutura ou aplicação executável nesta branch; nenhuma API comercial criada.
 
 ## Estádios e jornada do torcedor
 - [Produto](docs/product/venues-and-fan-journey.md)
@@ -76,3 +76,10 @@ Especificação de produto e Design System consolidada: implementação/validaç
 PH autorizou iniciar fase 2 (scaffold web-first em Docker Compose). Perfil de estádio e FanJourney são pós-MVP, local canônico previsto na Agenda.
 
 - [Política proposta de direitos de marcas, escudos e imagens](docs/product/media-rights-and-catalog.md): catálogo com placeholder até licença verificável; revisão jurídica antes do piloto.
+
+## Retomar no Codex
+- [Estado atual](PROJECT_STATUS.md) · [Glossário](GLOSSARY.md) · [Handoff](docs/engineering/codex-handoff.md)
+- [Backlog de tarefas](docs/tasks/README.md) · [ADR 0017](docs/adr/0017-scaffold-baseline-and-codex-handoff.md)
+- [Modelo conceitual](docs/data-model/foundation.md) · [Contratos](docs/contracts/api-conventions.md)
+- [Matriz de permissões](docs/security/permission-matrix.md) · [Modelo de ameaças](docs/security/threat-model.md) · [Privacidade/retenção](docs/security/privacy-and-retention.md)
+Primeira tarefa: P02-001, na branch de código existente. A fase 3 não foi liberada.

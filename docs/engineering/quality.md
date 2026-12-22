@@ -15,3 +15,5 @@ Escopo pequeno, requisito/documento associado, critérios verificáveis, sem pri
 
 ## Gates transversais complementares
 [Testing strategy](testing-strategy.md), [backup](backup-and-recovery.md), [estados](../design/transversal-states.md) e ADRs 0013–0015: validar config/secret isolation, Compose health/persistência/restart, OTel ativo em teste e off por default, falha do exporter, ausência de PII, a11y/estados, contratos e isolamento. Scanning/SBOM por release, backup/restore e rollback antes de piloto. Ferramentas e comandos reais a definir no scaffold; sem alegar testes executados.
+
+Gate 2 com evidência específica em [P02-001](../tasks/P02-001.md) e [P02-002](../tasks/P02-002.md). Fase 3 segue tarefas e matriz negativa de autorização. Não declarar teste/aceite não realizado.

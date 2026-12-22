@@ -36,3 +36,5 @@ ADR 0010: compose/Dockerfiles, stories, tokens executáveis, testes/README técn
 
 ## Releases
 SemVer e tags de aplicação somente sobre commits aprovados de main quando existir código; SHA docs/ai registrado nos PRs e manifesto de release. PRs de módulo são fatias independentes, respeitam contratos, dependências e gates. Não criar tags ou pipeline nesta atualização documental. Ver [versionamento e rollback](versioning-and-rollback.md).
+
+ADR 0017: ChatGPT apenas docs; Codex no VS Code código. Ler [handoff](codex-handoff.md) para worktree documental por SHA, inclusive PR #3 antes de merge autorizado. PR #4 existente precede qualquer novo scaffold.

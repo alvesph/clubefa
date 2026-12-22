@@ -28,3 +28,5 @@ Respeitar limites NestJS, portas/contratos e propriedade de dados/migrations; co
 
 ## ADRs 0013–0015
 API-first com contrato runtime/OpenAPI, ports/adapters, config startup e OTel (off default), logs JSON sem PII; storage IDs/tenant e health. API comercial futura sem endpoints agora. Ler docs/architecture/configuration.md, observability.md, storage-and-persistence.md e public-api.md (todos em docs/architecture).
+
+Para fase 3, ler docs/data-model/foundation.md, docs/contracts/api-conventions.md e docs/security/permission-matrix.md. Rotas são candidatas; seguir ADRs autorizados, ownership, migrations e testes negativos.

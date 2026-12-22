@@ -54,3 +54,5 @@ Rede privada, TLS, menores privilégios, configuração/segredos por ambiente va
 
 ## Venues/FanJourney
 Identidade global de estádio e staff local independentes de clube; claim humano/MFA/privacidade, relação clube–estádio não autoriza editar identidade. Visita/presença autodeclaradas e privadas, contadores dedup, opt-in revogável, sem GPS obrigatório ou exposição individual em analytics. [ADR 0016](../adr/0016-venues-and-fan-journey.md).
+
+Complemento: [ameaças](../security/threat-model.md), [matriz](../security/permission-matrix.md) e [privacidade/retenção](../security/privacy-and-retention.md). RLS/ORM/mecanismo de identidade dependem de ADR aprovado.

@@ -26,3 +26,5 @@ Ver docs/architecture/identity-and-club-verification.md e docs/architecture/modu
 
 ## ADRs 0013–0015
 Ler docs/architecture/configuration.md, storage-and-persistence.md, observability.md e public-api.md (todos em docs/architecture). Segredos/redaction, storage privado, backup/restore e menor privilégio; API comercial futura escopos, autorização de objeto, limites, licença, sem PII.
+
+Para fase 3, ler docs/security/permission-matrix.md, docs/security/threat-model.md, docs/security/privacy-and-retention.md, docs/data-model/foundation.md e P03-000. Nenhuma escolha de RLS/ORM/auth por conta própria.

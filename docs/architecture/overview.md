@@ -18,7 +18,7 @@ packages/
 docs/
 .agents/skills/
 ```
-Monorepo pnpm workspaces é recomendação, não decisão aprovada; não criar segunda infraestrutura de build sem necessidade. Compartilhar tokens, contratos e lógica pura; não tentar reutilizar DOM no React Native. API como monólito modular inicial, com interfaces claras, não microserviços adiantados. REST versionada/OpenAPI é proposta. Postgres relacional compartilhado com tenant_id e defesa em profundidade é proposta; ORM, autenticação, armazenamento, provedores, hosting e pagamentos pendentes.
+Scaffold existente usa npm workspaces e lockfile (ADR 0017); pnpm era candidato histórico; não criar segunda infraestrutura de build sem necessidade. Compartilhar tokens, contratos e lógica pura; não tentar reutilizar DOM no React Native. API como monólito modular inicial, com interfaces claras, não microserviços adiantados. REST versionada/OpenAPI é proposta. Postgres relacional compartilhado com tenant_id e defesa em profundidade é proposta; ORM, autenticação, armazenamento, provedores, hosting e pagamentos pendentes.
 
 ## Limites de domínio
 Identity (usuário global, autenticação), Clubs (tenant, identidade e membros de equipe), FanMembership (apoio declarado, associação), UserPreferences (interesses/acompanhamento privado), Feed (postagens, reações, comentários, moderação), Agenda (partidas, resultados, competição, eventos do clube e projeção de calendário), Memorial, Campaigns (editor/submissão/finalistas/votos), Billing (entitlements), Media, Audit. Domínios são fronteiras lógicas, não serviços separados. Módulos dependem de contratos, não tabelas internas uns dos outros arbitrariamente.
@@ -63,3 +63,5 @@ Identity e Clubs separam catálogo canônico, solicitações de inclusão/gestã
 ## Infraestrutura, OTel e API-first (ADRs 0013/0014/0015)
 MVP self-hosted em Compose e monólito modular, DB local recomendado e mídia em volume privado, portas/adaptadores e configuração validada; nenhum serviço gerenciado, stack central ou gateway no MVP. Evolução por necessidade medida. [Infraestrutura](infrastructure.md), [config](configuration.md), [storage](storage-and-persistence.md).
 OTel desde scaffold, backend/Next.js server e browser seletivo, exportação off por padrão, logs estruturados/health independentes. [Observabilidade](observability.md). API própria versionada, OpenAPI proposta; futura API comercial com fachada/contrato separado, datasets autorizados, quotas/metering e kill switch, sem endpoints comerciais no MVP. [API comercial](public-api.md).
+
+Modelo conceitual da fase 3: [dados](../data-model/foundation.md), [contratos](../contracts/api-conventions.md), [permissões](../security/permission-matrix.md). Decisões de mecanismos ainda pendentes.

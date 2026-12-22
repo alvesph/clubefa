@@ -28,3 +28,5 @@ Especificar escopo/eligibilidade, dependências, inputs/outputs, ownership, togg
 
 ## ADRs 0013–0015
 API comercial, expansão gerenciada e stack observabilidade são futuro; dados licenciados, planos sem preço, não antecipar módulo. Ler docs/architecture/public-api.md e docs/architecture/infrastructure.md.
+
+Usar PROJECT_STATUS.md, GLOSSARY.md e docs/tasks/TEMPLATE.md; manter tarefa com critérios verificáveis, exclusões, dependências e gate explícito. Não tratar proposta como aceite.

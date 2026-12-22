@@ -51,3 +51,5 @@ ADR 0010: Plano Free/Premium atribuído ao perfil/tenant do clube, distinto de C
 
 ## Catálogo e titularidade (ADR 0011)
 Titular é concedido apenas após reivindicação aprovada pela plataforma sobre clube canônico; existência no catálogo, conta verificada, interesse ou associação não dão acesso de gestão. Clube já reivindicado usa convite do proprietário ou revisão de disputa. Revisores de evidência têm capacidade interna própria, distinta de operador analytics e staff. Ver [cadastro](onboarding-and-club-registry.md).
+
+Consultar [matriz de permissões](../security/permission-matrix.md) como detalhamento candidato; divergência ou grant novo exige aprovação, deny-by-default.

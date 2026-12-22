@@ -37,3 +37,6 @@ MVP Compose self-hosted sem componentes gerenciados, storage local com adapter e
 
 
 ADR 0016: estádio independente, referência canônica opcional na Agenda fase 5; perfil/gestão Venues e FanJourney após MVP, sem integração externa ou nova aba. [Spec](../product/venues-and-fan-journey.md).
+
+## Checkpoint de execução (ADR 0017)
+Fase 2 já tem scaffold em PR #4 draft; reaproveitar, não criar outro. Ver [estado](../../PROJECT_STATUS.md), [handoff](../engineering/codex-handoff.md) e [tarefas](../tasks/README.md). P02-001 e P02-002 precedem gate 2; P03-000 registra decisões necessárias, fase 3 bloqueada até aceite de PH. ChatGPT apenas documentação; Codex VS Code código/testes. Não há merge autorizado.
