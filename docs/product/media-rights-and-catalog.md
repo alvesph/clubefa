@@ -13,3 +13,6 @@ Provenance/rights record por asset: origem/URL, autoria e titular, licença/vers
 Scaffold: apenas ícones/primitives e fixtures fictícias, não coletar escudos/fotos reais, não criar banco/fluxo de licença nesta fase. Gate no catálogo e storage antes de conteúdo real. 
 
 Fontes oficiais: [Lei Geral do Esporte 14.597/2023 arts. 168–169](https://normas.leg.br/?urn=urn:lex:br:federal:lei:2023-06-14;14597!art168), [LPI 9.279/1996](https://www.planalto.gov.br/ccivil_03/leis/l9279.htm), [Lei 9.610/1998](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm), [Creative Commons](https://creativecommons.org/share-your-work/cclicenses/).
+
+## Integração com Legal & Privacy
+Ver [termos e privacidade](legal-and-privacy.md): declarações/autorização de mídia vinculadas ao asset e à finalidade, não embutidas em aceite genérico. Revisar direitos de pessoas retratadas, autoria e marcas separadamente. Implementação de upload e licenças fica na fase própria; não antecipar na P03-004A.
