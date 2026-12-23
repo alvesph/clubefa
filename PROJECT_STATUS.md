@@ -20,7 +20,7 @@ P03-000 é a próxima atividade, exclusivamente documental. Antes de P03-001, re
 
 ## Decisões a fechar
 - Scaffold: npm workspaces + Node 24, npm 11 e versões do lockfile existentes no PR #4; recomendação pnpm antiga não é decisão executável. Ver ADR 0017.
-- Fase 3: biblioteca/provedor de identidade, sessão e MFA, mecanismo dev/test sem bypass público, entrega de e-mail, ferramenta de migrations, política de isolamento PostgreSQL/RLS, procedimentos de operador/revisão, política de recuperação/transferência. Nenhuma escolha de fornecedor/ORM implicitamente aprovada.
+- Fase 3: Keycloak self-hosted escolhido por PH (ADR 0018 em revisão); confirmar backend (NestJS existente vs Go), sessão e MFA, mecanismo dev/test sem bypass público, entrega de e-mail, ferramenta de migrations, política de isolamento PostgreSQL/RLS, procedimentos de operador/revisão, política de recuperação/transferência. Nenhuma escolha de ORM, versão de imagem ou configuração de produção implicitamente aprovada.
 - Antes de dados reais/piloto: fontes/licenças, evidência, idade/consentimento, direitos e retenção, termos/privacidade, hardening/backup/restore, custos e regras de publicação. Não declarar conformidade jurídica.
 
 ## Relatórios de execução
