@@ -71,3 +71,6 @@ Ler docs/product/media-rights-and-catalog.md. Catálogo textual/placeholder neut
 
 ## Handoff e gates (ADR 0017)
 ChatGPT neste ambiente planeja/documenta; Codex no VS Code implementa/testa uma tarefa autorizada. Antes de trabalhar, ler PROJECT_STATUS.md, GLOSSARY.md, docs/engineering/codex-handoff.md e docs/tasks/README.md. Scaffold existente em PR #4, npm workspaces/lockfile; não recriar. Gate 2 exige Docker real e revisão de DS/CI; fase 3 bloqueada até aceite e ADRs de mecanismos. Não mesclar docs/ai em main, usar worktree com SHA explícito. Para identidade consultar docs/data-model/foundation.md, docs/contracts/api-conventions.md e docs/security/ (matriz, ameaças, privacidade). Contratos candidatos não são autorização.
+
+## ADR 0018 — direção P03 aprovada
+Keycloak self-hosted, NestJS, Drizzle/migrations SQL, RBAC + RLS das tabelas privadas tenant, OIDC/sessão server-side, MFA staff/operação e e-mail local. Ler docs/adr/0018-identity-persistence-and-tenant-isolation.md; P03-001 é apenas fundação de persistência Identity, sem Keycloak executável ou login até P03-004. Validar versões e compatibilidade, não presumir novos grants, detalhes de segurança ou permissão de pilotar/merge. Esta decisão supera menções históricas a candidatos no ADR 0001.

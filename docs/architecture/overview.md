@@ -65,3 +65,6 @@ MVP self-hosted em Compose e monólito modular, DB local recomendado e mídia em
 OTel desde scaffold, backend/Next.js server e browser seletivo, exportação off por padrão, logs estruturados/health independentes. [Observabilidade](observability.md). API própria versionada, OpenAPI proposta; futura API comercial com fachada/contrato separado, datasets autorizados, quotas/metering e kill switch, sem endpoints comerciais no MVP. [API comercial](public-api.md).
 
 Modelo conceitual da fase 3: [dados](../data-model/foundation.md), [contratos](../contracts/api-conventions.md), [permissões](../security/permission-matrix.md). Decisões de mecanismos ainda pendentes.
+
+## ADR 0018 — stack P03 aprovada
+NestJS permanece, Keycloak self-hosted é serviço de identidade separado (não microserviço de negócio), Drizzle e migrações SQL versionadas, RLS em tabelas privadas tenant + RBAC servidor. PostgreSQL existente com banco lógico separado para Keycloak e credenciais independentes. Ver ADR 0018 e tarefas; decisões históricas de ORM/auth como candidato ficam superadas nessa direção. Nenhum serviço gerenciado ou novo backend.
