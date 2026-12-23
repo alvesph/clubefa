@@ -1,3 +1,4 @@
+import { identityReadiness } from './identity/readiness.js';
 import { probe } from '@clubefa/telemetry';
 import { Controller, Get, Header, Injectable, Module, ServiceUnavailableException } from '@nestjs/common';
 import { DatabaseModule, RuntimePool } from './database.module.js';
@@ -10,7 +11,10 @@ export class DatabaseHealth {
   constructor(private readonly pool: RuntimePool) {}
   async ready(): Promise<boolean> {
     return probe('db.ready', async () => {
-      try { await this.pool.query('SELECT 1'); return true; } catch { return false; }
+      try {
+        const result = await this.pool.query(identityReadiness);
+        return result.rows[0]?.ready === true;
+      } catch { return false; }
     });
   }
 }

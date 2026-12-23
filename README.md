@@ -5,12 +5,16 @@ Planejamento: PR #3, SHA documental `2a170d3e22a331e9d677ca7185f91e8ab7e0848e`; 
 
 ## Docker local
 Requisitos Docker Engine + Compose v2, portas localhost 3000/3001/6006 livres.
-Para validar a P03-001 sem alterar um ambiente existente, use somente `bash scripts/test-compose.sh`. O script gera senhas temporárias e usa projeto, rede, portas e banco próprios.
+Para validar a P03-001 sem alterar um ambiente existente, use `bash scripts/test-compose.sh`. O script gera senhas temporárias e usa projeto, rede, portas e banco próprios.
 
 Em um **ambiente novo**, prepare o .env local a partir de .env.example com três senhas distintas, aleatórias e URL-safe (POSTGRES_PASSWORD, RUNTIME_PASSWORD e MIGRATION_PASSWORD). Preserve o arquivo local. O entrypoint do PostgreSQL cria as roles somente em volume vazio. Em volumes anteriores à P03, não recrie serviços nem aplique SQL sem autorização específica, backup e preparação das roles. As credenciais de bootstrap da P02 não servem para o novo runtime.
 ```sh
 docker compose config --quiet
-docker compose up --build -d
+docker compose build
+docker compose up -d --wait db
+# Exportar MIGRATION_DATABASE_URL do migrator conforme a seção de persistência.
+: "${MIGRATION_DATABASE_URL:?URL de migration obrigatória}"
+docker compose run --rm --no-deps -T -e DATABASE_URL= -e MIGRATION_DATABASE_URL api npm run db:migrate -w @clubefa/api && unset MIGRATION_DATABASE_URL && docker compose up -d --wait
 docker compose ps
 docker compose --profile storybook up --build -d storybook
 ```
@@ -47,8 +51,29 @@ Smoke responsivo (opcional, local): `npm ci`, `npx playwright install chromium` 
 
 ## Persistência global de identidade (P03-001)
 
-- `npm ci` e `npm run build -w @clubefa/api` preparam a API. O runtime usa DATABASE_URL com a role clubefa_runtime, sem DDL, escrita ou leitura de contact_email. A readiness verifica conexão e role. Não atesta a aplicação das migrations.
+- `npm ci` e `npm run build -w @clubefa/api` preparam a API. O runtime usa DATABASE_URL com a role clubefa_runtime, sem DDL, escrita ou leitura de contact_email. A readiness verifica conexão, role e metadados obrigatórios da identidade. Retorna 503 se faltarem tabelas, colunas, tipos compatíveis, nulabilidade, permissões de leitura previstas, chaves primárias, FK, unicidade externa, check nomeado de status ou triggers de metadados. Não lê dados pessoais nem o histórico do Drizzle. Não detecta toda divergência possível, como alterações internas de funções ou expressões de checks.
 - Para alterar o schema, gerar offline com `npm run db:generate -w @clubefa/api -- --name nome_da_alteracao` e revisar SQL e metadados em apps/api/migrations. Revisar também schemas, triggers e grants customizados. Não editar migrations já aplicadas nem usar push.
 - Para um banco novo autorizado, fornecer MIGRATION_DATABASE_URL da role clubefa_migrator somente ao processo de migration. Na rede Compose o host da URL é db. Com a variável exportada no shell de operação, usar `docker compose run --rm --no-deps -T -e DATABASE_URL= -e MIGRATION_DATABASE_URL api npm run db:migrate -w @clubefa/api`. Remover a variável do shell ao terminar. O histórico do Drizzle fica separado em drizzle. A API não executa essa etapa no startup.
 - O gate descartável aplica novamente o SQL pelo mecanismo versionado, confere o hash do histórico e roda tests/identity.integration.cjs antes e depois do restart. Dados sintéticos existem somente no teste. O override de esbuild em @esbuild-kit/core-utils evita a versão transitiva afetada por GHSA-67mh-4wv8-2f99. Rever quando o Kit retirar o loader legado.
-- Rollback aditivo: reverter o código e preservar as tabelas e o histórico. Validar em cópia antes de restaurar backup. Não remover volume nem executar rollback destrutivo automático.
+
+### Atualização P02 → P03-001 e retorno à P02
+
+Ensaio reproduzível com Docker e Bash na raiz do repositório. Use imagens locais de confiança. Para gerar a imagem P02 a partir da main histórica e testar a revisão atual, execute
+
+```bash
+git archive aaafcae5b27a21d8c5e7c144b29faf625fd25628 | docker build --target api -t cf-p02-api -
+docker build --target api -t cf-p03-api .
+bash scripts/test-identity-upgrade.sh cf-p02-api cf-p03-api
+```
+
+O script exige o Build ID P02 `61783a175a62f35220fe`. Também aceita a imagem API gerada pelo gate Compose como segundo argumento. Usa rede interna sem portas publicadas e três volumes anônimos PostgreSQL 17. Remove os recursos do ensaio e o dump temporário na saída normal. A P02 não tinha tabelas de negócio. A prova usa `gate_probe(42)` do gate antigo e uma tabela sintética com sequência, texto acentuado e nulo. As falhas induzidas pelo script são exclusivas do ensaio.
+
+**Procedimento operacional em cópia, somente com autorização específica**
+
+1. Registre versões, imagens P02, configuração e inventário de bancos, owners, roles, extensões e permissões. Suspenda gravações e mantenha a origem intacta. Registre contagens, hashes ordenados e posições das sequências. O dump de um banco não inclui roles globais. Interrompa se houver dependências sem plano de restauração, roles novas já existentes ou outros consumidores afetados pela revogação de privilégios de PUBLIC.
+2. Em diretório restrito com `umask 077`, execute `pg_dump -Fc -U "$POSTGRES_USER" -d "$POSTGRES_DB" > p02.dump` na origem. Gere `sha256sum p02.dump > p02.sha256` e valide `pg_restore --list p02.dump`. Proteja e retenha uma cópia cifrada fora do host junto do checksum confiável. Não publique dumps ou senhas.
+3. Prepare cluster PostgreSQL 17 separado, volume novo, mesmo banco vazio e owners equivalentes, sem inicializador P03. Confirme o destino em cada conexão. Confira `sha256sum -c p02.sha256` e execute no destino `pg_restore --exit-on-error --single-transaction -U "$POSTGRES_USER" -d "$POSTGRES_DB" p02.dump`. Reconcilie os dados com a origem antes de continuar.
+4. Exporte senhas distintas e aleatórias no shell restrito. No container PostgreSQL restaurado com POSTGRES_USER, POSTGRES_DB e POSTGRES_PASSWORD configurados, execute uma única vez a partir do host `docker exec -i -e RUNTIME_PASSWORD -e MIGRATION_PASSWORD "$DESTINO" bash -s < scripts/init-identity.sh`. O entrypoint não repete essa etapa em volume existente. Revise os grants. Antes da migration, a API P03 com clubefa_runtime deve responder live 200 e ready 503.
+5. Na rede isolada do destino, forneça a URL do migrator apontando para a cópia somente ao job `docker run --rm --network "$REDE" -e MIGRATION_DATABASE_URL "$IMAGEM_API" npm run db:migrate -w @clubefa/api`. Remova as variáveis sensíveis do shell. Confira uma entrada em drizzle.__drizzle_migrations com o migrator, live e ready 200 com o runtime e reconciliação após reinício. Só direcione tráfego após aceite e sem divergências.
+
+**Rollback** — mantenha gravações suspensas. Em caso de falha, isole a cópia P03 e preserve seu histórico. Retome a origem intacta com imagem e configuração P02 ou repita o passo 3 em outro volume limpo e conecte a API P02 à restauração. Exija live e ready 200 e repita a reconciliação antes de liberar tráfego. Se houve escritas após a troca, preserve também o estado novo e interrompa o retorno até reconciliar os deltas com aprovação. Não apague volumes, tabelas ou histórico de migrations.

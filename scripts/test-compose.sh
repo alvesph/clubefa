@@ -44,7 +44,11 @@ wait_http(){
 }
 echo "Projeto descartável: $project; portas $WEB_PORT/$API_PORT/$STORYBOOK_PORT."
 "${compose[@]}" config --quiet
-"${compose[@]}" up --build -d --wait --wait-timeout 180
+"${compose[@]}" build
+"${compose[@]}" up -d --wait --wait-timeout 180 db
+migrate_identity
+migrate_identity
+"${compose[@]}" up -d --wait --wait-timeout 180
 wait_http "http://127.0.0.1:$API_PORT/api/v1/health/live"
 wait_http "http://127.0.0.1:$API_PORT/api/v1/health/ready"
 wait_http "http://127.0.0.1:$WEB_PORT/health"
@@ -58,8 +62,6 @@ build_id="$(read_build_id "http://127.0.0.1:$API_PORT/api/v1/health/live")"
 echo "Build ID comum: $build_id"
 page="$(curl -fsS --max-time 10 "http://127.0.0.1:$WEB_PORT/")"
 [[ "$page" == *"API e banco disponíveis"* ]]
-migrate_identity
-migrate_identity
 test_identity 0
 "${compose[@]}" run --rm --no-deps -T -e CLUBEFA_TEST_DATABASE_URL api npm test
 # All writes are isolated in the fresh disposable database and project.
