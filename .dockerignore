@@ -7,3 +7,8 @@ storybook-static
 .env
 .env.*
 !.env.example
+
+packages/contracts/build-id.json
+.aws
+.codex
+.agents

@@ -1,9 +1,9 @@
 import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
-import { trace, metrics } from '@opentelemetry/api';
+import { metrics } from '@opentelemetry/api';
 import { AppModule } from './app.module.js';
 import { readConfig } from './config.js';
-import { stopTelemetry } from '@clubefa/telemetry';
+import { observe, stopTelemetry } from '@clubefa/telemetry';
 
 async function main() {
   const config = readConfig();
@@ -15,12 +15,21 @@ async function main() {
   app.use((req: {path:string;method:string},res: {statusCode:number;on: (name:string,cb:()=>void)=>void},next:()=>void) => {
     const route = req.path === '/api/v1/health/live' ? 'health.live' : req.path === '/api/v1/health/ready' ? 'health.ready' : 'unknown';
     const start=performance.now();
-    const span=trace.getActiveSpan()?.spanContext();
-    res.on('finish',()=>{
-      const attributes={route,status:res.statusCode};
-      requests.add(1,attributes); duration.record(performance.now()-start,attributes);
-      process.stdout.write(JSON.stringify({timestamp:new Date().toISOString(),level:'info',service:'clubefa-api',event:'http_request',...attributes,durationMs:Math.round(performance.now()-start),...(span?.traceId?{trace_id:span.traceId,span_id:span.spanId}:{})})+'\n');
-    }); next();
+    observe(route, (finish, span) => {
+      res.on('finish',()=>{
+        finish?.(res.statusCode < 400);
+        const attributes={route,status:res.statusCode};
+        requests.add(1,attributes);
+        duration.record(performance.now()-start,attributes);
+        process.stdout.write(JSON.stringify({
+          timestamp:new Date().toISOString(),level:'info',service:'clubefa-api',event:'http_request',
+          ...attributes,durationMs:Math.round(performance.now()-start),
+          ...(span?.traceId?{trace_id:span.traceId,span_id:span.spanId}:{})
+        })+'\n');
+      });
+      res.on('close',()=>finish?.(false));
+      next();
+    });
   });
   await app.listen(config.port,'0.0.0.0');
   process.stdout.write(JSON.stringify({level:'info',event:'api_started',port:config.port})+'\n');

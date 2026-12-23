@@ -1,0 +1,3 @@
+#storybook-root, #storybook-root *, #storybook-root *::before, #storybook-root *::after {
+  box-sizing: border-box;
+}

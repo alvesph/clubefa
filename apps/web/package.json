@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node ../../scripts/build-id.cjs",
     "dev": "node ../../scripts/run-cli.cjs next dev --hostname 0.0.0.0 --port 3000",
+    "prebuild": "node ../../scripts/build-id.cjs",
     "build": "node ../../scripts/run-cli.cjs next build --webpack",
     "start": "node ../../scripts/run-cli.cjs next start --hostname 0.0.0.0 --port 3000",
     "typecheck": "node ../../scripts/run-cli.cjs next typegen && tsc --noEmit"

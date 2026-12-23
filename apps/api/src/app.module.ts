@@ -1,7 +1,8 @@
-import { Controller, Get, Injectable, Module, OnModuleDestroy, ServiceUnavailableException } from '@nestjs/common';
+import { probe } from '@clubefa/telemetry';
+import { Controller, Get, Header, Injectable, Module, OnModuleDestroy, ServiceUnavailableException } from '@nestjs/common';
 import { Pool } from 'pg';
 import { readConfig } from './config.js';
-import type { Health } from '@clubefa/contracts';
+import { buildId, type Health } from '@clubefa/contracts';
 const version = '0.1.0';
 
 @Injectable()
@@ -10,7 +11,9 @@ export class DatabaseHealth implements OnModuleDestroy {
   private readonly pool = new Pool({ connectionString:this.config.databaseUrl,max:this.config.poolMax,connectionTimeoutMillis:1500,query_timeout:1500 });
   constructor() { this.pool.on('error', () => { process.stderr.write(JSON.stringify({level:'error',event:'database_pool_error'})+'\n'); }); }
   async ready(): Promise<boolean> {
-    try { await this.pool.query('SELECT 1'); return true; } catch { return false; }
+    return probe('db.ready', async () => {
+      try { await this.pool.query('SELECT 1'); return true; } catch { return false; }
+    });
   }
   async onModuleDestroy() { await this.pool.end(); }
 }
@@ -18,8 +21,10 @@ export class DatabaseHealth implements OnModuleDestroy {
 @Controller('health')
 export class HealthController {
   constructor(private readonly db: DatabaseHealth) {}
+  @Header('X-Build-Id', buildId)
   @Get('live')
   live(): Health { return {status:'ok', version}; }
+  @Header('X-Build-Id', buildId)
   @Get('ready')
   async ready(): Promise<Health> {
     if (!(await this.db.ready())) throw new ServiceUnavailableException({status:'unavailable',version});

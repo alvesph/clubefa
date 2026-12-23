@@ -35,6 +35,13 @@ wait_http "http://127.0.0.1:$API_PORT/api/v1/health/live"
 wait_http "http://127.0.0.1:$API_PORT/api/v1/health/ready"
 wait_http "http://127.0.0.1:$WEB_PORT/health"
 wait_http "http://127.0.0.1:$STORYBOOK_PORT/"
+read_build_id() {
+  curl -fsS --max-time 10 -D - -o /dev/null "$1" | awk 'tolower($1)=="x-build-id:" {sub(/\r$/, "", $2); print $2}'
+}
+build_id="$(read_build_id "http://127.0.0.1:$API_PORT/api/v1/health/live")"
+[[ "$build_id" =~ ^[a-f0-9]{20}$ ]]
+[[ "$build_id" == "$(read_build_id "http://127.0.0.1:$WEB_PORT/health")" ]]
+echo "Build ID comum: $build_id"
 page="$(curl -fsS --max-time 10 "http://127.0.0.1:$WEB_PORT/")"
 [[ "$page" == *"API e banco disponíveis"* ]]
 # All writes are isolated in the fresh disposable database and project.
