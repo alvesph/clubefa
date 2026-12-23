@@ -6,8 +6,8 @@ Uma tarefa por vez. Os estados abaixo refletem o checkpoint registrado; consulta
 |---|---|---|
 | [P02-001](P02-001.md) | Validar scaffold em Docker Compose | Aceita por PH · evidências no PR #4 |
 | [P02-002](P02-002.md) | Revisar Design System e fechar gate 2 | Aceita por PH · revisão técnica e visual; ativos definitivos pendentes |
-| [P03-000](P03-000.md) | Decisões de identidade e persistência | Próxima · decisão documental; código bloqueado |
-| [P03-001](P03-001.md) | Fundação de conta e identidade | Fase 3 · bloqueado |
+| [P03-000](P03-000.md) | Decisões de identidade e persistência | Aceita por PH · direção arquitetural; detalhes por fatia |
+| [P03-001](P03-001.md) | Fundação de conta e identidade | Próxima · pronta para instrução explícita PH |
 | [P03-002](P03-002.md) | Catálogo e tenant canônico | Fase 3 · bloqueado |
 | [P03-003](P03-003.md) | Política e isolamento multi-tenant | Fase 3 · bloqueado |
 | [P03-004](P03-004.md) | Autenticação, sessão e MFA | Fase 3 · bloqueado |

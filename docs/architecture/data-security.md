@@ -56,3 +56,6 @@ Rede privada, TLS, menores privilégios, configuração/segredos por ambiente va
 Identidade global de estádio e staff local independentes de clube; claim humano/MFA/privacidade, relação clube–estádio não autoriza editar identidade. Visita/presença autodeclaradas e privadas, contadores dedup, opt-in revogável, sem GPS obrigatório ou exposição individual em analytics. [ADR 0016](../adr/0016-venues-and-fan-journey.md).
 
 Complemento: [ameaças](../security/threat-model.md), [matriz](../security/permission-matrix.md) e [privacidade/retenção](../security/privacy-and-retention.md). RLS/ORM/mecanismo de identidade dependem de ADR aprovado.
+
+## ADR 0018 — defesa em profundidade aprovada
+RBAC/policy no backend, escopo de repositório e RLS em tabelas privadas tenant. Contexto local à transação, conexões reutilizadas testadas, migrations sob role separada, runtime sem owner/superuser/BYPASSRLS. Keycloak autentica; não confiar em token antigo para permissão de clube ou revogação. Ver ADR 0018, P03-003 e P03-004.

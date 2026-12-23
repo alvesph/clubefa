@@ -22,3 +22,6 @@ Testar isolamento, solicitação pendente sem permissão, identidade/slug duplic
 Referências técnicas para implementação: [OWASP Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html), [MFA](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html), [Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
 
 Detalhamento conceitual: [modelo](../data-model/foundation.md), [contratos](../contracts/api-conventions.md), [matriz](../security/permission-matrix.md) e [ameaças](../security/threat-model.md). Mecanismos de auth/MFA/sessão/recuperação e evidência em P03-000; não implementar antes do gate.
+
+## Decisão aceita — ADR 0018
+Keycloak self-hosted como IdP, realm único, banco lógico e credenciais separados, OIDC e sessão server-side. NestJS guarda vínculo issuer/subject e autoriza papéis por tenant no domínio. Não persistir credenciais de senha/MFA em tabelas ClubeFã. Tarefa P03-001 modela a identidade somente; integração e validação de sessões/MFA em P03-004. Detalhes de operação/evidências e privacidade nos gates específicos.
