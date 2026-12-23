@@ -12,11 +12,11 @@ Snapshot documental: 23/12/2026. Responsável pelo aceite: PH. Este arquivo é c
 | 0 Produto e docs | direção aprovada | [PR #3](https://github.com/alvesph/clubefa/pull/3): mesclado exclusivamente em docs/ai no commit c617e0335ce900804ab2cbf659b55196b7c60baa |
 | 1 Design System | fundação revisada e visual aceito por PH | 23 stories, Light/Dracula, responsividade, contraste, foco e zoom validados conforme relatório; PH confirmou teste com leitor de tela, sem detalhamento de casos; logo/punho definitivos pendentes, placeholders autorizados |
 | 2 Web Foundation | concluída e integrada na main | [PR #4](https://github.com/alvesph/clubefa/pull/4), código 0254b39834dc2308db0260ad75f351b6d1c14411; [P02-001](https://github.com/alvesph/clubefa/pull/4#issuecomment-7972779921) e [P02-002](https://github.com/alvesph/clubefa/pull/4#issuecomment-7978300879), [ambiente local](https://github.com/alvesph/clubefa/pull/4#issuecomment-7978504563). 8/8 testes, Compose real, lint/typecheck/build, 276 combinações de stories e 12 web; CI mínimo decidido, sem pipeline. PH confirmou visual e leitor de tela em 23/12, sem relatório detalhado do teste manual. Não implica certificação de acessibilidade. Merge de código autorizado e confirmado em main (aaafcae5b27a21d8c5e7c144b29faf625fd25628); [relatório de integração](https://github.com/alvesph/clubefa/pull/4#issuecomment-7978848030). Sem release, tag ou deploy. |
-| 3 Identidade / tenancy | direção P03-000 aceita; primeira fatia pronta para instrução | Keycloak, NestJS, Drizzle, RBAC + RLS, OIDC/session server-side e MFA staff aprovados; detalhes por fatia, requisitos piloto ainda pendentes |
+| 3 Identidade / tenancy | P03-001 integrada; P03-002 aprovada | Keycloak, NestJS, Drizzle, RBAC + RLS, OIDC/session server-side e MFA staff aprovados; detalhes por fatia, requisitos piloto ainda pendentes |
 | 4–12 | planejadas | seguir roadmap; não implementar antecipadamente |
 
 ## Próxima ação no VS Code
-P03-001 é a próxima tarefa no Codex, somente sob instrução explícita e SHA documental. P03-000 direção arquitetural aceita; verificar versões antes de dependências e detalhes de segurança antes de P03-004. A fundação está na main. Nova branch de código parte da main atualizada somente após autorização específica. Ler [handoff](docs/engineering/codex-handoff.md), [tarefas](docs/tasks/README.md) e [roadmap](docs/roadmap/implementation.md). Não criar release/tag nem interpretar esse aceite anterior como autorização para novos merges.
+P03-001 integrada via PR #6 (392c8fd211f9af1774ec83a3e592af04029b415b). PH aprovou a política do PR #7 e liberou P03-002 conforme docs/tasks/P03-002.md após merge documental. P03-003 permanece bloqueada. P03-000 direção arquitetural aceita; verificar versões antes de dependências e detalhes de segurança antes de P03-004. A fundação está na main. Nova branch de código parte da main atualizada somente após autorização específica. Ler [handoff](docs/engineering/codex-handoff.md), [tarefas](docs/tasks/README.md) e [roadmap](docs/roadmap/implementation.md). Não criar release/tag nem interpretar esse aceite anterior como autorização para novos merges.
 
 ## Decisões a fechar
 - Scaffold: npm workspaces + Node 24, npm 11 e versões do lockfile existentes no PR #4; recomendação pnpm antiga não é decisão executável. Ver ADR 0017.
@@ -24,6 +24,7 @@ P03-001 é a próxima tarefa no Codex, somente sob instrução explícita e SHA 
 - Antes de dados reais/piloto: fontes/licenças, evidência, idade/consentimento, direitos e retenção, termos/privacidade, hardening/backup/restore, custos e regras de publicação. Não declarar conformidade jurídica.
 
 ## Relatórios de execução
+P03-001: [relatório de integração PR #6](https://github.com/alvesph/clubefa/pull/6#issuecomment-8000382012).
 [Índice de evidências](docs/reports/README.md). Para tarefas de UI, ambiente local e URLs, checklist manual e aceite de PH antes de fechar. Para PRs de código, política aprovada: typecheck, lint, testes e build em CI quando implementada, Compose local obrigatório com evidências; pipeline não criado nesta etapa.
 
 ## Registro para próximo agente
