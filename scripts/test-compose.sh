@@ -25,6 +25,14 @@ test_identity() {
   "${compose[@]}" run --rm --no-deps -T -e MIGRATION_DATABASE_URL -e CLUBEFA_IDENTITY_FIXTURES=disposable \
     -e CLUBEFA_AFTER_RESTART="$1" api node --test tests/identity.integration.cjs tests/clubs.integration.cjs
 }
+test_tenancy() {
+  "${compose[@]}" exec -T api test ! -e /app/tests/tenancy
+  "${compose[@]}" run --rm --no-deps -T -v "$root/tests/tenancy:/app/tests/tenancy:ro" \
+    api node_modules/.bin/tsc -p tests/tenancy/tsconfig.json
+  "${compose[@]}" run --rm --no-deps -T -v "$root/tests/tenancy:/app/tests/tenancy:ro" \
+    -e MIGRATION_DATABASE_URL -e CLUBEFA_AFTER_RESTART="$1" api node --test \
+    tests/tenancy/policy.cjs tests/tenancy/postgres.cjs
+}
 cleanup(){
   # This exact unique project and the disposable volume it created only.
   "${compose[@]}" down --volumes --remove-orphans >/dev/null || true
@@ -63,6 +71,7 @@ echo "Build ID comum: $build_id"
 page="$(curl -fsS --max-time 10 "http://127.0.0.1:$WEB_PORT/")"
 [[ "$page" == *"API e banco disponíveis"* ]]
 test_identity 0
+test_tenancy 0
 "${compose[@]}" run --rm --no-deps -T -e CLUBEFA_TEST_DATABASE_URL api npm test
 # All writes are isolated in the fresh disposable database and project.
 "${compose[@]}" exec -T db psql -U gate -d gate -v ON_ERROR_STOP=1 -c "CREATE TABLE gate_probe (id integer PRIMARY KEY); INSERT INTO gate_probe VALUES (42);"
@@ -75,4 +84,5 @@ page="$(curl -fsS --max-time 10 "http://127.0.0.1:$WEB_PORT/")"
 [[ "$page" == *"API e banco disponíveis"* ]]
 migrate_identity
 test_identity 1
+test_tenancy 1
 echo 'Compose gate OK: config, builds, readiness, web, Storybook, restart e persistência.'

@@ -1,3 +1,4 @@
+import { TenancyModule } from './tenancy/transaction.js';
 import { ClubsModule } from './clubs/clubs.module.js';
 import { clubsReadiness } from './clubs/readiness.js';
 import { identityReadiness } from './identity/readiness.js';
@@ -38,5 +39,5 @@ export class HealthController {
 @Module({imports:[DatabaseModule],controllers:[HealthController],providers:[DatabaseHealth]})
 export class FoundationModule {}
 
-@Module({imports:[FoundationModule, IdentityModule, ClubsModule]})
+@Module({imports:[FoundationModule, IdentityModule, ClubsModule, TenancyModule]})
 export class AppModule {}
