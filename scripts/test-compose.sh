@@ -23,7 +23,7 @@ migrate_identity() {
 }
 test_identity() {
   "${compose[@]}" run --rm --no-deps -T -e MIGRATION_DATABASE_URL -e CLUBEFA_IDENTITY_FIXTURES=disposable \
-    -e CLUBEFA_AFTER_RESTART="$1" api node --test tests/identity.integration.cjs
+    -e CLUBEFA_AFTER_RESTART="$1" api node --test tests/identity.integration.cjs tests/clubs.integration.cjs
 }
 cleanup(){
   # This exact unique project and the disposable volume it created only.

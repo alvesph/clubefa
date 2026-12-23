@@ -43,10 +43,11 @@ before(async () => {
 after(async () => { await Promise.all([runtime?.end(),owner?.end()]); });
 
 test('journal único e hash do SQL versionado após reaplicação', async () => {
-  const sql = readFileSync('apps/api/migrations/0000_identity.sql');
-  const expected = createHash('sha256').update(sql).digest('hex');
-  const {rows} = await owner.query('SELECT hash FROM drizzle.__drizzle_migrations');
-  assert.deepEqual(rows,[{hash:expected}]);
+  const expected = ['0000_identity','0001_clubs'].map(name => ({
+    hash: createHash('sha256').update(readFileSync('apps/api/migrations/'+name+'.sql')).digest('hex'),
+  }));
+  const {rows} = await owner.query('SELECT hash FROM drizzle.__drizzle_migrations ORDER BY id');
+  assert.deepEqual(rows,expected);
 });
 
 test('homônimos com contato igual preservam IDs, estados, datas e vínculos exatos', async () => {

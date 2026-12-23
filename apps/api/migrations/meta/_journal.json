@@ -8,6 +8,13 @@
       "when": 1797999852012,
       "tag": "0000_identity",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798043987268,
+      "tag": "0001_clubs",
+      "breakpoints": true
     }
   ]
 }

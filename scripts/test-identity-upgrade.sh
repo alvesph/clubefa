@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
 p02=${1:?Informe a imagem API P02}
-p03=${2:?Informe a imagem API P03-001}
+p03=${2:?Informe a imagem API P03-002}
 [[ $(docker run --rm --network none "$p02" cat packages/contracts/build-id.json) == '"61783a175a62f35220fe"' ]]
 tmp=$(mktemp -d)
 net="cf-upgrade-$(date +%s)-$$"
@@ -96,7 +96,7 @@ health "$net-new" 503
 export MIGRATION_DATABASE_URL="postgresql://clubefa_migrator:$MIGRATION_PASSWORD@$dst/fixture"
 docker run --rm --network "$net" -e MIGRATION_DATABASE_URL "$p03" npm run db:migrate -w @clubefa/api
 unset MIGRATION_DATABASE_URL
-[[ $(sql "$dst" 'SELECT count(*) FROM drizzle.__drizzle_migrations') == 1 ]]
+[[ $(sql "$dst" 'SELECT count(*) FROM drizzle.__drizzle_migrations') == 2 ]]
 health "$net-new" 200
 drift() {
   echo "Teste de incompatibilidade: $1"
@@ -105,6 +105,7 @@ drift() {
   sql "$dst" "$3"
   health "$net-new" 200
 }
+drift clubes "ALTER TABLE clubs.club RENAME slug_normalized TO missing" "ALTER TABLE clubs.club RENAME missing TO slug_normalized"
 drift tipo 'ALTER TABLE identity.user_account ALTER display_name TYPE varchar(80)' 'ALTER TABLE identity.user_account ALTER display_name TYPE text'
 drift coluna 'ALTER TABLE identity.external_identity RENAME subject TO missing' 'ALTER TABLE identity.external_identity RENAME missing TO subject'
 drift acesso 'REVOKE SELECT(status) ON identity.user_account FROM clubefa_runtime' 'GRANT SELECT(status) ON identity.user_account TO clubefa_runtime'
