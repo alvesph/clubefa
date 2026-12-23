@@ -12,3 +12,4 @@ packages/contracts/build-id.json
 .aws
 .codex
 .agents
+tests/tenancy
