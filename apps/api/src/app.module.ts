@@ -1,21 +1,22 @@
+import { identityReadiness } from './identity/readiness.js';
 import { probe } from '@clubefa/telemetry';
-import { Controller, Get, Header, Injectable, Module, OnModuleDestroy, ServiceUnavailableException } from '@nestjs/common';
-import { Pool } from 'pg';
-import { readConfig } from './config.js';
+import { Controller, Get, Header, Injectable, Module, ServiceUnavailableException } from '@nestjs/common';
+import { DatabaseModule, RuntimePool } from './database.module.js';
+import { IdentityModule } from './identity/identity.module.js';
 import { buildId, type Health } from '@clubefa/contracts';
 const version = '0.1.0';
 
 @Injectable()
-export class DatabaseHealth implements OnModuleDestroy {
-  private readonly config = readConfig();
-  private readonly pool = new Pool({ connectionString:this.config.databaseUrl,max:this.config.poolMax,connectionTimeoutMillis:1500,query_timeout:1500 });
-  constructor() { this.pool.on('error', () => { process.stderr.write(JSON.stringify({level:'error',event:'database_pool_error'})+'\n'); }); }
+export class DatabaseHealth {
+  constructor(private readonly pool: RuntimePool) {}
   async ready(): Promise<boolean> {
     return probe('db.ready', async () => {
-      try { await this.pool.query('SELECT 1'); return true; } catch { return false; }
+      try {
+        const result = await this.pool.query(identityReadiness);
+        return result.rows[0]?.ready === true;
+      } catch { return false; }
     });
   }
-  async onModuleDestroy() { await this.pool.end(); }
 }
 
 @Controller('health')
@@ -32,8 +33,8 @@ export class HealthController {
   }
 }
 
-@Module({controllers:[HealthController],providers:[DatabaseHealth]})
+@Module({imports:[DatabaseModule],controllers:[HealthController],providers:[DatabaseHealth]})
 export class FoundationModule {}
 
-@Module({imports:[FoundationModule]})
+@Module({imports:[FoundationModule, IdentityModule]})
 export class AppModule {}

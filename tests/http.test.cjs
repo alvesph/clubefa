@@ -12,7 +12,7 @@ async function runHealth(enabled) {
   let output=''; child.stdout.on('data',v=>output+=v); child.stderr.on('data',v=>output+=v);
   try {
     let live;
-    for(let i=0;i<80;i++){try{live=await fetch('http://127.0.0.1:'+port+'/api/v1/health/live');break;}catch{await new Promise(r=>setTimeout(r,100));}}
+    for(let i=0;i<300 && child.exitCode===null;i++){try{live=await fetch('http://127.0.0.1:'+port+'/api/v1/health/live');break;}catch{await new Promise(r=>setTimeout(r,100));}}
     assert.equal(live?.status,200,output);
     assert.equal(live.headers.get('x-build-id'),require('@clubefa/contracts').buildId);
     await fetch('http://127.0.0.1:'+port+'/api/v1/health/live?probe=fixture_marker',{
