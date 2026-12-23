@@ -43,3 +43,6 @@ Trocar o ID somente quando PH autorizar nova tarefa; durante P02-001 não abrir 
 
 ## 4. Final de sessão
 Reportar taskId, código base/branch/commit, SHA docs, implementação realizada, lista de arquivos, comandos (passou/falhou/não executado) e evidências, mudanças de contrato/schema, regressões/risco, rollback e próximo passo. Não alegar cobertura, execução, branch remota ou deploy sem verificar. PR aponta task e rev documental; ChatGPT atualiza PROJECT_STATUS/task control via PR docs após receber evidências/aceite. O agente seguinte retoma do relatório e do estado real, não da memória de chat. Regra de PRs: código e docs independentes.
+
+## 5. Evidências e aceite visual
+Ao finalizar, publicar relatório como comentário no PR de código e comunicar link. ChatGPT mantém índice em docs/reports/README.md e status por PR documental; não duplicar logs sensíveis. Para toda tarefa com UI, disponibilizar ambiente local sem expor publicamente, URLs, dados fictícios, comandos de operação preservando volumes e roteiro manual Light/Dracula, responsividade e acessibilidade. PH valida antes de fechar. Se teste não realizado, registrar como pendente. Não transformar aceite visual em permissão de merge.
