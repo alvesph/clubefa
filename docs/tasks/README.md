@@ -11,6 +11,7 @@ Uma tarefa por vez. Os estados abaixo refletem o checkpoint registrado; consulta
 | [P03-002](P03-002.md) | Catálogo e tenant canônico | Integrada · PR #8 |
 | [P03-003](P03-003.md) | Política e isolamento multi-tenant | Integrada · PR #10 |
 | [P03-004](P03-004.md) | Autenticação, sessão e MFA | Aprovada por PH · preparação liberada após merge documental; gate técnico pendente |
+| [P03-004A](P03-004A.md) | Fundação de documentos legais e privacidade | Direção aprovada por PH · depende de P03-004 e aceite do plano da fatia |
 | [P03-005](P03-005.md) | Cadastro breve do torcedor | Fase 3 · bloqueado |
 | [P03-006](P03-006.md) | Busca de clubes e solicitação de inclusão | Fase 3 · bloqueado |
 | [P03-007](P03-007.md) | Solicitação e verificação de propriedade | Fase 3 · bloqueado |
