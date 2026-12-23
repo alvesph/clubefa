@@ -4,7 +4,7 @@ const {readFileSync}=require('node:fs');
 const {join}=require('node:path');
 const {Pool}=require('pg');
 const {RuntimePool}=require('../../apps/api/dist/database.module.js');
-const {TenantTransactions}=require('../../apps/api/dist/tenancy/transaction.js');
+const {TransactionRunner}=require('../../apps/api/dist/tenancy/internal/runner.js');
 const {actorA,actorB,a,b,policy}=require('./fixtures.cjs');
 let owner, pool, parallel, access;
 const all='SELECT id,value FROM isolation_probe.row_data ORDER BY id';
@@ -23,7 +23,7 @@ before(async()=>{
   pool=new RuntimePool();
   process.env.DATABASE_POOL_MAX='2';
   parallel=new RuntimePool();
-  access=new TenantTransactions(pool,policy(actorA));
+  access=transactions(pool,actorA);
   if(process.env.CLUBEFA_AFTER_RESTART==='0'){
     await owner.query(readFileSync(join(__dirname,'setup.sql'),'utf8'));
   }
@@ -98,15 +98,24 @@ test('constraints compostas e erros sanitizados',async()=>{
     await assert.rejects(c.query(insert,[a,actorA,2,null]),{code:'23505'});
   });
   await direct(actorA,a,'insert',c=>assert.rejects(c.query(insert,[a,actorA,3,2]),{code:'23503'}));
-  for(const args of [[a,actorA,3,2],[a,actorA,1,null],[b,actorB,4,null]]){
-    await assert.rejects(access.run(a,'insert',tx=>tx.query(insert,args)),/^Error: tenant_transaction_failed$/);
+  for(const args of [[3,2],[1,null],[4,null,actorB]]){
+    await assert.rejects(access.run(a,'insert',tx=>tx.create(...args)),/^Error: tenant_transaction_failed$/);
   }
 });
 
-// No pool, external tenant selector or actor credentials in the repository.
+// Only the test repository binds SQL. Its callers never receive the low-level port.
 class ProbeRepository {
-  constructor(tx){this.tx=tx;}
-  list(){return this.tx.query('SELECT id,value FROM isolation_probe.row_data WHERE tenant_id=$1 ORDER BY id',[this.tx.tenantId]);}
+  #sql;
+  constructor(sql){this.#sql=sql;}
+  list(){return this.#sql.query('SELECT id,value FROM isolation_probe.row_data WHERE tenant_id=$1 ORDER BY id',[this.#sql.tenantId]);}
+  create(id,parent=null,actor=actorA){return this.#sql.query(insert,[this.#sql.tenantId,actor,id,parent]);}
+  unfiltered(){return this.#sql.query(all,[]);}
+  remove(id){return this.#sql.query('DELETE FROM isolation_probe.row_data WHERE tenant_id=$1 AND id=$2',[this.#sql.tenantId,id]);}
+  update(value){return this.#sql.query(change,[value,this.#sql.tenantId]);}
+  async backend(){return (await this.#sql.query('SELECT pg_backend_pid() AS pid',[]))[0].pid;}
+}
+function transactions(pool,actor){
+  return new TransactionRunner(pool,policy(actor),sql=>new ProbeRepository(sql));
 }
 async function clean(pid){
   const r=await pool.query(`SELECT pg_backend_pid() AS pid,
@@ -121,22 +130,28 @@ test('repositório e executor expiram após commit e rollback no mesmo backend',
   const pid=(await pool.query('SELECT pg_backend_pid() AS pid')).rows[0].pid;
   let saved;
   await access.run(a,'select',async tx=>{
-    saved=new ProbeRepository(tx);
+    assert.ok(Object.isFrozen(tx));
+    assert.deepEqual(Reflect.ownKeys(tx),[]);
+    assert.equal(tx.query,undefined);
+    saved=tx;
     assert.deepEqual(await saved.list(),[{id:1,value:11}]);
   });
   await assert.rejects(saved.list(),/tenant_scope_closed/);
   await clean(pid);
   await assert.rejects(access.run(a,'update',async tx=>{
-    saved=new ProbeRepository(tx);
-    await tx.query(change,[55,a]);
+    assert.ok(Object.isFrozen(tx));
+    assert.deepEqual(Reflect.ownKeys(tx),[]);
+    assert.equal(tx.query,undefined);
+    saved=tx;
+    await tx.update(55);
     assert.equal((await saved.list())[0].value,55);
     throw new Error('private_marker');
   }),/^Error: tenant_transaction_failed$/);
   await assert.rejects(saved.list(),/tenant_scope_closed/);
   await clean(pid);
-  assert.equal((await access.run(a,'select',tx=>new ProbeRepository(tx).list()))[0].value,11);
-  const other=new TenantTransactions(pool,policy(actorB));
-  assert.deepEqual(await other.run(b,'select',tx=>new ProbeRepository(tx).list()),[{id:1,value:22},{id:2,value:23}]);
+  assert.equal((await access.run(a,'select',tx=>tx.list()))[0].value,11);
+  const other=transactions(pool,actorB);
+  assert.deepEqual(await other.run(b,'select',tx=>tx.list()),[{id:1,value:22},{id:2,value:23}]);
   await clean(pid);
 });
 
@@ -145,11 +160,11 @@ test('duas transações simultâneas sem mistura de atores ou tenants',async()=>
   const ready=new Promise(resolve=>{arrive=resolve;});
   const pids=new Set();
   async function read(actor,tenant){
-    return new TenantTransactions(parallel,policy(actor)).run(tenant,'select',async tx=>{
-      pids.add((await tx.query('SELECT pg_backend_pid() AS pid',[]))[0].pid);
+    return transactions(parallel,actor).run(tenant,'select',async tx=>{
+      pids.add(await tx.backend());
       if(pids.size===2) arrive();
       await Promise.race([ready,new Promise((_,reject)=>setTimeout(reject,3000).unref())]);
-      return tx.query(all,[]);
+      return tx.unfiltered();
     });
   }
   assert.deepEqual(await Promise.all([read(actorA,a),read(actorB,b)]),
@@ -160,17 +175,37 @@ test('duas transações simultâneas sem mistura de atores ou tenants',async()=>
 test('commit de escrita persiste só em A e erro SQL absorvido não simula sucesso',async()=>{
   const pid=(await pool.query('SELECT pg_backend_pid() AS pid')).rows[0].pid;
   try {
-    await access.run(a,'insert',tx=>tx.query(insert,[tx.tenantId,actorA,9,null]));
+    await access.run(a,'insert',tx=>tx.create(9));
     await clean(pid);
-    const read=tx=>new ProbeRepository(tx).list();
+    const read=tx=>tx.list();
     assert.deepEqual(await access.run(a,'select',read),[{id:1,value:11},{id:9,value:33}]);
-    assert.deepEqual(await new TenantTransactions(pool,policy(actorB)).run(b,'select',read),
+    assert.deepEqual(await transactions(pool,actorB).run(b,'select',read),
       [{id:1,value:22},{id:2,value:23}]);
     await assert.rejects(access.run(a,'insert',async tx=>{
-      await tx.query(insert,[a,actorA,9,null]).catch(()=>null);
+      await tx.create(9).catch(()=>null);
     }),/tenant_transaction_failed/);
     await clean(pid);
   } finally {
-    await access.run(a,'delete',tx=>tx.query('DELETE FROM isolation_probe.row_data WHERE tenant_id=$1 AND id=$2',[tx.tenantId,9]));
+    await access.run(a,'delete',tx=>tx.remove(9));
+  }
+});
+
+test('tabelas de negócio mantêm classificação e nenhuma permissão nova em clubs',async()=>{
+  const {rows}=await pool.query(`
+    SELECT n.nspname || '.' || c.relname AS name,
+      c.relrowsecurity OR c.relforcerowsecurity AS rls,
+      has_schema_privilege(n.oid,'USAGE,CREATE') AS accessible,
+      has_any_column_privilege(c.oid,'SELECT,INSERT,UPDATE,REFERENCES') OR
+        has_table_privilege(c.oid,'DELETE,TRUNCATE,TRIGGER') AS granted
+    FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+    WHERE n.nspname IN ('clubs','identity') AND c.relkind='r' ORDER BY 1`);
+  assert.deepEqual(rows.map(r=>r.name),['clubs.club','clubs.club_branding','clubs.registry_entry',
+    'identity.external_identity','identity.user_account']);
+  for(const row of rows){
+    assert.equal(row.rls,false);
+    if(row.name.startsWith('clubs.')){
+      assert.equal(row.accessible,false);
+      assert.equal(row.granted,false);
+    }
   }
 });

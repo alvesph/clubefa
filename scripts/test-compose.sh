@@ -28,6 +28,8 @@ test_identity() {
 test_tenancy() {
   "${compose[@]}" exec -T api test ! -e /app/tests/tenancy
   "${compose[@]}" run --rm --no-deps -T -v "$root/tests/tenancy:/app/tests/tenancy:ro" \
+    api node_modules/.bin/tsc -p tests/tenancy/tsconfig.json
+  "${compose[@]}" run --rm --no-deps -T -v "$root/tests/tenancy:/app/tests/tenancy:ro" \
     -e MIGRATION_DATABASE_URL -e CLUBEFA_AFTER_RESTART="$1" api node --test \
     tests/tenancy/policy.cjs tests/tenancy/postgres.cjs
 }
