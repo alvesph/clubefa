@@ -1,0 +1,11 @@
+'use strict';
+const { spawn } = require('node:child_process');
+const path=require('node:path');
+const [tool,...args]=process.argv.slice(2);
+if(!['next','storybook'].includes(tool)) throw new Error('Unsupported CLI');
+const manifestPath=require.resolve(tool+'/package.json');
+const manifest=require(manifestPath);
+const bin=typeof manifest.bin==='string'?manifest.bin:manifest.bin[tool];
+const child=spawn(process.execPath,[path.resolve(path.dirname(manifestPath),bin),...args],{stdio:'inherit',env:{...process.env,NEXT_TELEMETRY_DISABLED:'1',STORYBOOK_DISABLE_TELEMETRY:'1'}});
+child.on('exit',(code,signal)=>{process.exitCode=code??(signal?1:0)});
+for(const signal of ['SIGINT','SIGTERM']) process.on(signal,()=>child.kill(signal));

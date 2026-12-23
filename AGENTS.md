@@ -1,0 +1,2 @@
+# ClubeFã — roteamento para agentes
+Consultar docs/ai em worktree separada; nunca mesclar docs/ai em main. Neste scaffold, referência aprovada: `2a170d3e22a331e9d677ca7185f91e8ab7e0848e` (PR #3, enquanto não consolidado). Ler AGENTS.md e skills pertinentes nesse commit. Fase 2 apenas; não implementar autenticação, Agenda, Venues ou outros módulos até aceite. Consultar README para comandos reais. Nunca commitar segredos, dados de produção ou documentação de planejamento nesta branch. Não fazer merge/deploy sem autorização.

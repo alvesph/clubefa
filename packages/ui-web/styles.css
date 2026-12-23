@@ -1,0 +1,23 @@
+.cf-button{font:inherit;font-weight:var(--weight-semibold);min-height:var(--touch-min);border:1px solid transparent;border-radius:var(--radius-sm);padding:var(--space-sm) var(--space-lg);cursor:pointer;transition:background-color var(--motion-feedback),opacity var(--motion-feedback)}
+.cf-button--primary{color:var(--on-accent);background:var(--accent)}
+.cf-button--secondary{color:var(--text);background:var(--surface);border-color:var(--control-border)}
+.cf-button--ghost{background:transparent;color:var(--text)}
+.cf-button--destructive{background:var(--destructive);color:var(--on-destructive)}
+.cf-button:disabled{cursor:not-allowed;opacity:.6}
+.cf-button:not(:disabled):active{opacity:.8}
+.cf-button:focus-visible,.cf-field input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.cf-surface{overflow-wrap:anywhere;min-width:0;padding:var(--space-lg);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md)}
+.cf-field{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-sm)}
+.cf-field label{font-weight:var(--weight-medium)}
+.cf-field input{box-sizing:border-box;min-width:0;font:inherit;color:var(--text);background:var(--surface);border:1px solid var(--control-border);border-radius:var(--radius-sm);min-height:var(--touch-min);padding:var(--space-sm) var(--space-md);width:100%}
+.cf-field input::placeholder{color:var(--text-secondary);opacity:1}
+.cf-field input[aria-invalid=true]{border-color:var(--error)}
+.cf-error{color:var(--error);font-size:var(--font-caption)}
+.cf-notice{display:flex;align-items:center;gap:var(--space-sm);padding:var(--space-md);border:1px solid var(--control-border);border-radius:var(--radius-sm);color:var(--text)}
+.cf-notice--success svg{color:var(--success)}
+.cf-notice--error svg{color:var(--error)}
+.cf-skeleton{height:var(--space-3xl);border-radius:var(--radius-sm);background:var(--surface-alt);margin-bottom:var(--space-md)}
+.cf-empty{padding:var(--space-lg);text-align:center;color:var(--text-secondary)}
+.cf-empty strong{color:var(--text)}
+.cf-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.cf-button{transition:none}}

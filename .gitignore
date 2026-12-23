@@ -1,0 +1,12 @@
+node_modules/
+.next/
+dist/
+storybook-static/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+next-env.d.ts
+
+packages/contracts/build-id.json

@@ -1,0 +1,36 @@
+{
+  "name": "clubefa",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @clubefa/api && npm run build -w @clubefa/web && npm run build:storybook",
+    "build:storybook": "node scripts/run-cli.cjs storybook build --output-dir storybook-static",
+    "storybook": "node scripts/run-cli.cjs storybook dev -p 6006 --host 0.0.0.0 --no-open",
+    "typecheck": "npm run typecheck -w @clubefa/api && npm run typecheck -w @clubefa/web",
+    "lint": "eslint apps/api apps/web packages/ui-web",
+    "test": "npm run build -w @clubefa/api && node --test tests/*.test.cjs",
+    "dev:api": "npm run dev -w @clubefa/api",
+    "dev:web": "npm run dev -w @clubefa/web",
+    "test:browser": "node scripts/smoke-browser.cjs"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "11.1.0",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.3",
+    "playwright": "1.62.1",
+    "storybook": "11.1.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.5"
+  }
+}
