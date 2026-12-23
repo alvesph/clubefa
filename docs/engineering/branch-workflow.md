@@ -30,3 +30,11 @@ PR para main: diff deve excluir docs/, .agents/ e assets/references/; AGENTS.md 
  
 ## Exceções
 README de setup, configuração de CI, testes, migrations e scripts operacionais acompanham código porque são necessários para desenvolvimento/execução reproduzível; documentação de produto e regras extensivas de IA ficam em docs/ai. Tokens executáveis e ativos efetivamente usados pela UI ficam na main, alinhados com especificação versionada em docs/ai. Não fazer deploy nem merge sem aprovação.
+
+## Web-first
+ADR 0010: compose/Dockerfiles, stories, tokens executáveis, testes/README técnico entram somente na branch feat/web-foundation (ou equivalente) baseada em main. A branch docs/ai contém apenas especificação; consultar via worktree, registrar SHA no PR. Não executar o app a partir de docs/ai nem mesclar documentação na main. Ver docs/engineering/local-development.md.
+
+## Releases
+SemVer e tags de aplicação somente sobre commits aprovados de main quando existir código; SHA docs/ai registrado nos PRs e manifesto de release. PRs de módulo são fatias independentes, respeitam contratos, dependências e gates. Não criar tags ou pipeline nesta atualização documental. Ver [versionamento e rollback](versioning-and-rollback.md).
+
+ADR 0017: ChatGPT apenas docs; Codex no VS Code código. Ler [handoff](codex-handoff.md) para worktree documental por SHA, inclusive PR #3 antes de merge autorizado. PR #4 existente precede qualquer novo scaffold.

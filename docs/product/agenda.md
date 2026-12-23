@@ -6,7 +6,7 @@ Status: conceito visual e direção de produto aprovados por PH em 22/12/2026. R
 Centralizar partidas, resultados e acontecimentos do clube em uma linha do tempo e calendário. Funcionar mesmo para clubes sem cobertura em APIs; começar com cadastro manual, preparar a evolução para importação externa. Não confundir Agenda (quando acontece) com Eventos (participar de campanhas, concursos, votações etc.). Campanhas podem aparecer na Agenda por suas datas, com uma ligação à experiência de participação; não duplicar sua fonte de verdade.
 
 ## Visão do torcedor (web e app)
-- AppBar, ClubHeader e ClubNav consistentes com Home; Agenda ativa, sem repetir marca ou usar banner.
+- Mobile: CompactClubHeader (sem contadores, CTAs nem escudo/estrelas grandes) e BottomNavigation persistente com Agenda ativa; uma lupa contextual no topo, sem busca duplicada. Web usa navegação responsiva apropriada; ver docs/design/mobile-shell.md. Sem banner.
 - Filtros Todos | Jogos | Eventos; calendário mensal ou lista, navegação por mês e faixa semanal com marcação de dias. Seleção de data e filtro funcionam em conjunto; definir comportamento de seleção e navegação nos detalhes antes de implementar.
 - Próximos: MatchCard com mandante/visitante, escudos, competição, hora, local, status quando necessário; EventCard com título, categoria, data/hora e local. Ordenar por início, com desempate estável; partida em andamento em destaque sem exigir placar ao vivo no MVP.
 - Resultados anteriores: MatchScoreCard, placar e status Encerrado. Não mostrar 0–0 quando resultado desconhecido. Adiado/cancelado não aparece como encerrado; datas indefinidas explicitamente indicadas.
@@ -35,3 +35,15 @@ Separar publicação (DRAFT, PUBLISHED, ARCHIVED; REVIEW_REQUIRED como sinal/est
 
 ## Pendências
 Escolher fornecedor/cobertura/licença e custo; regras de prioridade por campo, auto-publicação, frequência de sincronização, política de notificações, fuso de apresentação, fonte de adversários e competição, categorias finais e UX de detalhes. Não contratar API ou implementar integração ao vivo antes de aprovar.
+
+## Campanhas
+Datas públicas de campanhas participativas são projeção do domínio Campanhas (mesma fonte e links de fase/resultado). Um treino, jogo ou evento de calendário nunca ativa Eventos; aba condicional somente com campanha publicada e visível. Após arquivo, links históricos publicados podem continuar acessíveis. Ver [Campanhas](campaigns.md).
+
+## Jogos globais (ADR 0008)
+Aba Jogos consolida partidas/resultados publicados de todos os clubes, usa mesma fonte da Agenda, permite destacar partidas acompanhadas e interesses de jogos por clube sem declarar torcida. Acompanhar não é notificação automática nem Torcer. Reusar MatchCard/ScoreCard; garantir identidade canônica confirmada de jogo entre clubes, nunca deduplicar por nome/data apenas. Palpites gratuitos separados do resultado oficial, conforme [Explorar](explore.md), sem apostar. Sem fornecedor ou placar ao vivo antecipado.
+
+## Central da partida e evolução de placar (ADR 0009)
+Detalhe de jogo reutilizado na Agenda, Jogos, Explorar e Home. No MVP dados manuais, sem API. Após base priorizar placares quase em tempo real com atualização e cobertura honestas, sem promessa até validar fornecedor. Análise interativa pós-jogo futura, não nova aba inferior; seleção de atleta, mapa renderizado de dados, estatísticas disponíveis, sem PNG estático. Ver [Central da partida](match-analysis.md).
+
+## Estádios (ADR 0016)
+Na fase Agenda, prever Venue ID canônico opcional, fallback textual/local a definir e nome histórico, sem exigir perfil ou gestão do estádio. Vínculos multi-clube não concedem edição. Perfil completo de estádio e FanJourney após MVP. Ver [estádios e trajetória](venues-and-fan-journey.md).

@@ -36,3 +36,9 @@ Segredos e tokens server-side, privilégios mínimos, rate limit para sincroniza
 ## Entrega incremental
 - MVP manual: CRUD autorizado, status, modelo preparado para identidade origem e ids estáveis, API/projeção única, fixture dois clubes, sem credenciais nem chamadas a fornecedor.
 - Depois: selecionar/validar provedor e ADR, criar adaptador, ambiente de teste com fixtures/contratos, importar em revisão, ligar política de publicação e testes de resiliência. Avaliar dados ao vivo somente com cobertura e custo aprovados.
+
+## Evolução de freshness e análise (ADR 0009)
+Cadastro manual continua obrigatório no MVP; não consumir API até aprovação posterior. Após a base, placar quase em tempo real é prioridade estratégica, condicionado a teste de cobertura/licença/custo. Sincronização canônica por partida/lote centralizada, status/última atualização e atraso explícitos, reconciliação e alertas opt-in sem duplicação. Dados táticos/espaciais são pós-jogo e etapa posterior. Ver [dados de partidas](match-data-and-analysis.md) para capacidades e orçamento, sem selecionar provedor agora.
+
+## Identidade de estádio
+ADR 0016: mapear local externo ao Venue canônico com fonte/aliases/contexto, nunca criar um estádio por clube nem assumir titularidade. Match.venueId opcional; preservar referência textual/histórica e override. Sem catálogo de fornecedor no MVP. Ver [Venues](venues-and-fan-journey.md).

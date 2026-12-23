@@ -1,0 +1,4 @@
+# ADR 0016 — Estádios e trajetória pessoal
+Data: 2026-12-22. Status: direção aceita por PH; perfil e jornada após MVP.
+
+Estádio é local esportivo independente de clube (vínculos muitos-para-muitos, fonte/período). Na Agenda MVP prever local canônico opcional com fallback textual/a definir e referência histórica; curadoria sem API externa. Futuro Venues com gestão por solicitação institucional revisada e perfil; FanJourney com visitas e presença/assistiu autodeclaradas, distintos, privados por padrão e totais deduplicados, sem GPS/ingresso obrigatório. Sem aba nova, integrar Explorar/clube/Agenda/Memorial/perfil pessoal. Mapa, conquistas, ginásios e monetização de visitas são futuro. Rejeitar copiar estádio por clube ou inferir visita de acompanhamento. Ver [produto](../product/venues-and-fan-journey.md) e [arquitetura](../architecture/venues-and-fan-journey.md). Não criar código de domínio no scaffold.

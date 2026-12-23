@@ -1,0 +1,21 @@
+# Campanhas — motor extensível e navegação condicional
+
+Status: direção aceita; modelo/contratos conceituais propostos para revisão antes de implementação. Começar por concurso de uniformes, sem implementar um framework genérico de plugins/execução remota, novas campanhas ou workflows arbitrários.
+
+## Domínio
+- CampaignTemplate (catálogo global controlado pela plataforma): type/version, schema de configuração, fases/ações permitidas, capacidades de cliente, políticas e disponibilidade; versão explícita, compatibilidade e evolução auditáveis. Nunca aceitar código, URL arbitrária, layout ou regras executáveis do tenant.
+- Campaign (clubId, stable id, template/version, config validada, título, mídia, regulamento versionado, timezone, publication status, announcement/visibility windows, revisão, vínculos de agenda/mural). CampaignPhase (ordem e períodos do modelo, estado operacional, transições válidas). Separar publicação editorial, fase e visibilidade da navegação; timestamps UTC e timezone IANA, autoridade do relógio servidor. Estados mínimos candidatos draft/scheduled/published/archived/cancelled e fases do tipo, não enum final.
+- CampaignParticipation representa agregações/contratos de participação; separar Submission (autor, versão, conteúdo/media, elegibilidade/status), FinalistSelection (revisão/homologação, snapshot imutável), Vote (votante, campanha/finalista, regra de limite, idempotency key e trilha) e Result (apuração/homologação publicados). Modelo de identificação, voto, privacidade, desempate e concorrência sujeito a ADR.
+- API de navegação por clube/projeção pública devolve capacidades e visibilidade da aba Eventos, ações suportadas e identificadores estáveis; UI renderiza somente tipos conhecidos. Capacidade/feature flag não é autorização. Campanha com tipo desconhecido/cliente incompatível tem fallback seguro e não expõe ação não suportada. Sem polling excessivo nem consulta direta a serviços externos.
+- Projeção Agenda usa IDs canônicos e datas públicas das fases; link campanha, sem cópia de estado editável. Mural e arquivo usam links publicados. Mudanças de visibilidade invalidam caches escopados e preservam links ao encerrar; nenhuma campanha de outro tenant vaza. Admin vê rascunhos autorizados, público só exposição publicada.
+
+## Segurança, transições e votos
+- Autoridade servidor para tenant, ator, capability, regulamento, janela, etapa e elegibilidade. Validar runtime config, transições, concorrência (inclusive borda de data/hora), arquivos/medias e links seguros. Nunca aceitar finalista arbitrário enviado cliente. Audit log de mudanças edição/agendamento/publicação/selecção/voto/apuração/cancelamento, minimizando dados pessoais. Versionar regra; não mudar após voto sem política formal revisada.
+- Submissão web e votação final app-only são limites de produto, não garantia por client header. Backend precisa desenho de autenticação, controles de abuso, limite/rate e idempotência, anti-replay e proteção de integridade; avaliar atestação quando justificável, limitações documentadas; não prometer proteção absoluta. Sem voto web; acesso direto ao endpoint sem autorização deve falhar. Validar voto único/limite definido transacionalmente, finalista congelado, janela e resultado consistente. Não expor voto individual/resultado parcial por padrão; definir política antes.
+- Admin de A não cria/edita/vota/homologa em B sem escopo explícito. Dados e cache com clubId, links e storage validados; usar media allowlist, quarentena/rights. Testar rascunho, agendado, cancelado, arquivo, múltiplas campanhas, fallback de cliente, mudanças em horário/tenant, simultaneidade e falta de rede.
+- Integração app→web sem tokens em URL; deep link canônico permitido, autorização novamente no destino. Preparar telemetria agregada e logs sem PII, controle de abuso e operação. Não introduzir serviço ou SDK pago sem decisão.
+
+## Implementação incremental
+1. Catálogo estático e versionado do único tipo suportado, configuração/CRUD/publicação e navegação condicional; fluxos read-only, agenda compartilhada.
+2. Editor/submissão web e moderação/seleção. 3. Votação app e resultado após regras e testes de integridade aprovados. 4. Outros templates somente por aprovação e desenvolvimento.
+Ver docs/product/campaigns.md e ADR 0006. Nenhuma decisão de fornecedor/ORM/filas/SDK nesta etapa.

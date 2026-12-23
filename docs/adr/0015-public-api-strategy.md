@@ -1,0 +1,4 @@
+# ADR 0015 — API-first e API comercial futura
+Data: 2026-12-22. Status: direção aceita por PH; contratos, licenças, planos e implementação a detalhar.
+
+API NestJS versionada para web/app, REST/OpenAPI como proposta de contrato. API externa futura por fachada/contrato separado, reaproveitar domínio, não expor DB/endpoints privados. OFF por padrão e inexistente no MVP; monetização futura por planos/quotas/datasets, sem preço, cobrança ou fornecedor. Dados publicados não equivalem a licença de comercialização; validar origem e direitos antes de redistribuir; sem PII ou analytics brutos. Credenciais de cliente próprias, scopes, quotas/rate limiting, metering auditável distinto de observabilidade, documentação pública específica e compatibilidade. Não criar gateway/portal/credencial comercial antes de gate. Ver [API comercial](../architecture/public-api.md).
