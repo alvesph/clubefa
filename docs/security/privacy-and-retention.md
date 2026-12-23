@@ -25,3 +25,6 @@ Não é política pública, parecer jurídico ou prova de conformidade. Antes de
 
 ## Gate
 P03-000 decide campos mínimos, consentimento/idade/direitos e armazenamento/evidência necessários antes de produção; tarefas podem usar somente fixtures no dev/test até decisões aprovadas. Política operacional com prazos concretos, base legal, canal e revisão jurídica/privacidade antes do piloto; sem valores arbitrários de retenção escolhidos pelo agente. [LGPD oficial](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm), [ANPD](https://www.gov.br/anpd/pt-br).
+
+## Fundação Legal & Privacy (ADR 0019)
+Ver [especificação de termos, avisos, consentimento e direitos](../product/legal-and-privacy.md) e [P03-004A](../tasks/P03-004A.md). Documentos versionados e controles de aceite/ciência/consentimento separados; P03-004 permanece sintética e P03-005 depende da nova fatia. Não substitui aprovação jurídica e operacional antes de piloto.
