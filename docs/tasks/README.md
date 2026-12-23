@@ -9,7 +9,7 @@ Uma tarefa por vez. Os estados abaixo refletem o checkpoint registrado; consulta
 | [P03-000](P03-000.md) | Decisões de identidade e persistência | Aceita por PH · direção arquitetural; detalhes por fatia |
 | [P03-001](P03-001.md) | Fundação de conta e identidade | Integrada · PR #6 |
 | [P03-002](P03-002.md) | Catálogo e tenant canônico | Integrada · PR #8 |
-| [P03-003](P03-003.md) | Política e isolamento multi-tenant | Proposta · aguarda aceite PH |
+| [P03-003](P03-003.md) | Política e isolamento multi-tenant | Aprovada por PH · pronta após merge documental |
 | [P03-004](P03-004.md) | Autenticação, sessão e MFA | Fase 3 · bloqueado |
 | [P03-005](P03-005.md) | Cadastro breve do torcedor | Fase 3 · bloqueado |
 | [P03-006](P03-006.md) | Busca de clubes e solicitação de inclusão | Fase 3 · bloqueado |
