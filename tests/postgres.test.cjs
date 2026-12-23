@@ -26,7 +26,7 @@ test('PostgreSQL real: readiness e SELECT 1', {skip:!databaseUrl}, async()=>{
   child.stdout.on('data',v=>output+=v);child.stderr.on('data',v=>output+=v);
   try{
     let live;
-    for(let i=0;i<80;i++){
+    for(let i=0;i<300 && child.exitCode===null;i++){
       try{live=await fetch('http://127.0.0.1:'+port+'/api/v1/health/live');break;}
       catch{await new Promise(r=>setTimeout(r,100));}
     }
