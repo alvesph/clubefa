@@ -1,3 +1,5 @@
+import { ClubsModule } from './clubs/clubs.module.js';
+import { clubsReadiness } from './clubs/readiness.js';
 import { identityReadiness } from './identity/readiness.js';
 import { probe } from '@clubefa/telemetry';
 import { Controller, Get, Header, Injectable, Module, ServiceUnavailableException } from '@nestjs/common';
@@ -12,7 +14,7 @@ export class DatabaseHealth {
   async ready(): Promise<boolean> {
     return probe('db.ready', async () => {
       try {
-        const result = await this.pool.query(identityReadiness);
+        const result = await this.pool.query(`SELECT (${identityReadiness}) AND (${clubsReadiness}) AS ready`);
         return result.rows[0]?.ready === true;
       } catch { return false; }
     });
@@ -36,5 +38,5 @@ export class HealthController {
 @Module({imports:[DatabaseModule],controllers:[HealthController],providers:[DatabaseHealth]})
 export class FoundationModule {}
 
-@Module({imports:[FoundationModule, IdentityModule]})
+@Module({imports:[FoundationModule, IdentityModule, ClubsModule]})
 export class AppModule {}
