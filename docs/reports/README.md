@@ -9,4 +9,7 @@ Relatórios completos persistem nos comentários dos PRs de código. Este índic
 
 | P02 — integração | aaafcae5b27a21d8c5e7c144b29faf625fd25628 | [Merge, integridade e ambiente](https://github.com/alvesph/clubefa/pull/4#issuecomment-7978848030) | Integrado em main com autorização PH |
 
+| P03-001 — integração | 392c8fd211f9af1774ec83a3e592af04029b415b | [PR #6](https://github.com/alvesph/clubefa/pull/6#issuecomment-8000382012) | Integrada |
+| P03-002 — integração | a01a72278427997592a0049a3686b3e775a21a90 | [42 execuções](https://github.com/alvesph/clubefa/pull/8#issuecomment-8001492218) · [merge](https://github.com/alvesph/clubefa/pull/8#issuecomment-8001568667) | Integrada; testes pré-merge reportados |
+
 SHA documental usado nos três primeiros relatórios: d6525447d2e1519a0a40b871fd94ca547d75c6f6. Gate 2 aceito no escopo da fundação, placeholders até ativos autorizados. Merge posterior explicitamente autorizado e realizado no PR #4; relatório usou docs/ai c617e0335ce900804ab2cbf659b55196b7c60baa. A suíte completa foi executada antes do merge, não repetida integralmente depois; árvore idêntica e health local confirmado. Dívidas: otimização de chown, avisos de bundle/ESLint/allowScripts, ativos finais e revisão de acessibilidade contínua. A evidência de telemetria se limita a sinais testados localmente, sem Collector ou exportadores externos. [Status](../../PROJECT_STATUS.md).
