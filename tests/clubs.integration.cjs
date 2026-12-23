@@ -1,5 +1,8 @@
 const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
+const { NestFactory } = require('@nestjs/core');
+const { drizzle } = require('drizzle-orm/node-postgres');
+const { AppModule } = require('../apps/api/dist/app.module.js');
 const { Pool } = require('pg');
 const { RuntimePool } = require('../apps/api/dist/database.module.js');
 const { ClubsRepository, reviewCandidates } = require('../apps/api/dist/clubs/clubs.repository.js');
@@ -16,7 +19,7 @@ before(async () => {
   }
   db = new Pool({connectionString:process.env.MIGRATION_DATABASE_URL});
   runtime = new RuntimePool();
-  repo = new ClubsRepository(db);
+  repo = new ClubsRepository(drizzle(db));
   if (process.env.CLUBEFA_AFTER_RESTART === '1') return;
   await db.query(`INSERT INTO clubs.registry_entry
     (id,canonical_key,name,aliases,city,region,country,sport,source_ref) VALUES
@@ -26,6 +29,31 @@ before(async () => {
   await db.query('INSERT INTO clubs.club_branding(club_id) VALUES ($1)',[tenant]);
 });
 after(async()=> { await Promise.all([db?.end(),runtime?.end()]); });
+
+test('Nest não disponibiliza o repositório de clubes no runtime', async () => {
+  const app = await NestFactory.createApplicationContext(AppModule, { logger: false, abortOnError: false });
+  try {
+    assert.throws(() => app.get(ClubsRepository), /Nest could not find ClubsRepository element/);
+  } finally {
+    await app.close();
+  }
+});
+
+test('active com verified_at não concede acesso ao runtime', async () => {
+  // Commit the synthetic state so it is visible across independent connections.
+  try {
+    const result = await db.query(
+      "UPDATE clubs.club SET status='active', verified_at=now() WHERE id=$1 RETURNING verified_at",
+      [tenant],
+    );
+    assert.ok(result.rows[0].verified_at);
+    assert.equal((await repo.findTenant(b)).status, 'active');
+    await assert.rejects(runtime.query('SELECT status FROM clubs.club WHERE id=$1', [tenant]), {code:'42501'});
+    await assert.rejects(runtime.query("UPDATE clubs.club SET status='suspended' WHERE id=$1", [tenant]), {code:'42501'});
+  } finally {
+    await db.query("UPDATE clubs.club SET status='provisioned', verified_at=NULL WHERE id=$1", [tenant]);
+  }
+});
 
 test('homônimos persistem separados e candidatos não alteram o catálogo',async()=>{
   const entries = await Promise.all([repo.findEntry(a),repo.findEntry(b)]);

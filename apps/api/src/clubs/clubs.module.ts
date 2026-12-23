@@ -1,6 +1,5 @@
 import { Module } from '@nestjs/common';
-import { DatabaseModule } from '../database.module.js';
-import { ClubsRepository } from './clubs.repository.js';
 
-@Module({ imports: [DatabaseModule], providers: [ClubsRepository] })
+// No runtime providers until a scoped access policy is approved and implemented.
+@Module({})
 export class ClubsModule {}

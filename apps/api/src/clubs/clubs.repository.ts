@@ -1,7 +1,5 @@
-import { Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
-import { drizzle } from 'drizzle-orm/node-postgres';
-import { RuntimePool } from '../database.module.js';
+import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { branding, registry, tenants } from './schema.js';
 
 type Entry = typeof registry.$inferSelect;
@@ -22,11 +20,9 @@ export function reviewCandidates(input: Facts, entries: Entry[]) {
   }).map(entry => entry.id);
 }
 
-// Internal reads only. No routes, public exports or runtime grants in P03-002.
-@Injectable()
+// Constructed explicitly by the disposable integration harness only.
 export class ClubsRepository {
-  private readonly db;
-  constructor(pool: RuntimePool) { this.db = drizzle(pool); }
+  constructor(private readonly db: Pick<NodePgDatabase, 'select'>) {}
 
   async findEntry(id: string) {
     const [entry] = await this.db.select().from(registry).where(eq(registry.id,id));
