@@ -40,3 +40,6 @@ ADR 0016: estádio independente, referência canônica opcional na Agenda fase 5
 
 ## Checkpoint de execução (ADR 0017)
 Fase 2 já tem scaffold em PR #4 draft; reaproveitar, não criar outro. Ver [estado](../../PROJECT_STATUS.md), [handoff](../engineering/codex-handoff.md) e [tarefas](../tasks/README.md). P02-001 e P02-002 precedem gate 2; P03-000 registra decisões necessárias, fase 3 bloqueada até aceite de PH. ChatGPT apenas documentação; Codex VS Code código/testes. Não há merge autorizado.
+
+## Complemento fase 3 aprovado por PH — 24/12/2026
+P03-004 explicita confirmação de e-mail/SMTP local, recuperação, MFA opcional torcedor e obrigatório staff/operação/admin, gerenciamento e revogação de sessões. P03-009 incorpora fatia de ciclo de vida da conta, direitos, desativação/exclusão, anonimização e preservação de analytics anônimos; P03-010 exige evidências integradas antes de fase 4. Preservar IDs existentes e ordem das demais tarefas. Sem dados reais antes de revisão jurídica de retenção, bases legais e menores; sem warehouse ou serviços pagos antecipados. Ver [privacidade](../security/privacy-and-retention.md).
