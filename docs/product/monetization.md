@@ -1,5 +1,5 @@
 # Monetização — Free, Premium, publicidade e parcerias
-Status: direção e divisão inicial aceitas por PH em 22/12/2026; preços, limites numéricos, percentuais, cobrança, provedores, direitos e rollout pendentes. MVP sem contratação de integração de anúncios/cobrança. Não associar plano do clube ao status do sócio-torcedor ou ao staff do clube.
+Status: direção e divisão inicial aceitas por PH em 22/12/2026; preços, limites numéricos, percentuais, cobrança, provedores, direitos e rollout pendentes. MVP com fundação comercial simulada na fase 3B, sem contratação de integração de anúncios/cobrança. Não associar plano do clube ao status do sócio-torcedor ou ao staff do clube.
 
 ## Planos por perfil/tenant de clube
 | Capacidade | Free | Premium |
@@ -33,3 +33,12 @@ Validar modelo comercial, plano e capacidades, políticas de anúncio/moderaçã
 
 ## API comercial futura (ADR 0015)
 Receita adicional independente de assinaturas de clubes e publicidade: planos de API por cliente/dataset/volume, Sandbox, Starter, Pro e Enterprise como hipóteses; sem precificação ou venda no MVP. API própria da aplicação não é API comercial. Licença/proveniência e direitos de distribuição são requisitos de cada dataset; nenhum dado privado ou terceiro sem permissão. Quotas, credenciais, metering/faturamento separados de analytics e entitlements de clube; ver [arquitetura API comercial](../architecture/public-api.md).
+
+## Ampliação comercial aprovada por PH — 24/12/2026
+Central de Monetização global: configurar por feature identificada, público pagador, tenant, plano, moeda, preço fixo/recorrente/avulso, comissão, franquia, isenção, desconto e vigência; permitir modelos híbridos e agendamento sem deploy. Cobrança por consumo e créditos completos são evolução. Segurança e privacidade nunca são monetizadas. Políticas versionadas, sem cobrança retroativa indevida, respeitando contratos e comunicação prévia.
+ 
+Sócio-torcedor (ST): clube define planos, benefícios e mensalidades; plataforma define comissão negociável por clube, piso opcional e incentivos. Preferir split pelo provedor, sem custódia direta; validar taxas, base bruta/líquida, estornos, repasses, obrigações fiscais e legais antes de operação. Painel do clube no MVP do módulo ST: associados ativos/adimplentes, inadimplência, conversão, cancelamentos, receita, comissão, repasses, conciliação, metas e histórico; acesso granular ao próprio tenant. Carteirinha, benefícios e campanhas conforme fatias aprovadas; analytics avançado de retenção e automação posteriores.
+ 
+Incentivos configuráveis por conversão, crescimento, volume e retenção: descontos de comissão, piso mensal opcional, isenções, créditos de promoção e capacidades premium. Base elegível definida pela plataforma, contas verificadas e vínculos válidos, pagamentos liquidados, deduplicação, janela e snapshot auditáveis; evitar manipulação, quedas artificiais de receita nas faixas e cobrança acima da arrecadação quando o piso for deduzido do split. Simular faixas marginais ou créditos antes de aprovar fórmula. Não fixar percentuais, metas ou piso nesta etapa.
+ 
+Agitar (nome de trabalho; não usar “Turbinar”): promoção paga de publicações, eventos, campanhas, ST, ingressos e conteúdo autorizado, por duração/alcance/orçamento conforme regras futuras. Identificação comercial transparente, métricas separadas de orgânico, moderação, limites de frequência, sem garantia de alcance não validada. Contratos preparados na fundação; entrega da promoção e créditos em fatias posteriores.
