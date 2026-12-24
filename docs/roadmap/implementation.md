@@ -82,3 +82,15 @@ Preservar IDs, gates e tarefas em andamento. Football First, Multi-Sport Ready: 
 | Outras modalidades (transversal) | Adaptadores e regras esportivas específicas, sem duplicar app ou tenant | contratos, dados, UX e aceite por modalidade |
 
 Monetização futura reutiliza fase 3B; sem preços ou integrações antecipados. Sequência pós-MVP sujeita a priorização e gates próprios; não autoriza implementação imediata. Ver [visão](../product/vision.md) e [modelo](../data-model/foundation.md).
+
+## Marca e internacionalização — aprovado por PH em 24/12/2026
+Preservar fases, IDs, gates e tarefa ativa. Na fase 3, avaliar impacto e propor fatia transversal de i18n antes das novas telas das fases 4–7, sem reabrir gates anteriores automaticamente. PH aprova sequência e escolhas técnicas antes da execução.
+
+| Horizonte | Entrega | Aceite |
+|---|---|---|
+| Fundação (fatia transversal) | Catálogos compartilhados pt-BR/en-US, fallback, formatação Intl, contratos e validação CI | Paridade de chaves/parâmetros, testes e Compose; sem regressão de auth/tenancy/DS |
+| MVP | Preferência global, seletor, tradução de telas, erros, e-mails e notificações; adequação das telas existentes | Ambos locales, persistência, acessibilidade, reflow e temas; aceite PH |
+| Pré-lançamento público | Pesquisa INPI e similares, domínios/redes, avaliação jurídica, aprovação de nome e identidade definitiva | Evidências datadas e decisão PH; estratégia de registro aprovada separadamente |
+| Pós-MVP | Espanhol, outros idiomas e eventual tradução de conteúdo | Priorização, privacidade, qualidade e custo; operação internacional exige gate comercial/legal próprio |
+
+Nome provisório não bloqueia desenvolvimento interno. Nenhum registro, integração externa ou implementação autorizados por esta atualização. Ver [especificação](../product/brand-and-internationalization.md).
