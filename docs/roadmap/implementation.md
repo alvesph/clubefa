@@ -94,3 +94,17 @@ Preservar fases, IDs, gates e tarefa ativa. Na fase 3, avaliar impacto e propor 
 | Pós-MVP | Espanhol, outros idiomas e eventual tradução de conteúdo | Priorização, privacidade, qualidade e custo; operação internacional exige gate comercial/legal próprio |
 
 Nome provisório não bloqueia desenvolvimento interno. Nenhum registro, integração externa ou implementação autorizados por esta atualização. Ver [especificação](../product/brand-and-internationalization.md).
+
+## Fundação operacional — aprovada por PH em 24/12/2026
+Ver [especificação operacional](../architecture/production-foundation.md). Complementa e supera somente as restrições anteriores de não selecionar hosting/cache/filas/stack operacional. Preservar fases, IDs, gates e tarefa ativa; nenhuma implementação automática.
+
+| Horizonte | Entrega | Gate |
+|---|---|---|
+| Antes de 3B | Planejar fatia Valkey, pg-boss, outbox e worker; contratos e CI local | Compatibilidade, isolamento, idempotência, retry/DLQ, falha segura, aceite PH |
+| 3B | Usar jobs duráveis em billing simulado | Dedup, replay, conciliação e auditoria; sem cobrança real |
+| 4 | Comentários REST, autorização contextual, moderação e cache seletivo | Testes negativos, revogação, paginação e rate limit; sem chat |
+| Antes de 9 | Terraform/Ansible, VPS KVM 8, Traefik, Cloudflare/R2, CI/CD GHCR/staging/produção, OTel/Loki/Tempo, k6 e backup off-host | Preço/provider validados, orçamento, hardening, rollback, restore RPO/RTO e carga demonstrados; aceite PH |
+| Antes de cobrança real | Webhooks duráveis e reconciliação | Gate comercial existente e testes de recuperação financeira |
+| Pós-MVP | Separação de serviços por saturação/HA; Kubernetes, Helm, ArgoCD e Crossplane quando justificados | ADR com métricas, custo, migração e ownership exclusivo IaC |
+
+Metas de carga e orçamento são hipóteses de validação, não capacidade medida nem contratação. Consulados/amadores/grupos continuam pós-MVP; comentários de seus administradores somente quando autorização contextual estiver implementada.

@@ -6,3 +6,6 @@ MVP: self-hosted Docker Compose, Next.js, NestJS monólito modular, PostgreSQL l
 Evolução: réplicas, CDN/WAF/LB, DB gerenciado, object storage, cache, workers/filas e orquestração conforme métricas e ADR, sem migrar obrigatoriamente para microsserviços. Health, secrets, hardening, testes, rollback e gates antes de piloto. Rejeitar infra distribuída precoce pela complexidade/custo; avaliar necessidade e impacto de cada serviço. Auth/e-mail externo depende de ADR/custo, não contratação implícita.
  
 Ver [infraestrutura](../architecture/infrastructure.md), [configuração](../architecture/configuration.md), [storage](../architecture/storage-and-persistence.md), [backup](../engineering/backup-and-recovery.md), [testes](../engineering/testing-strategy.md). Sem provisionamento nesta fase.
+
+## Complemento aprovado — 24/12/2026
+A direção de produção passa a incluir VPS Hostinger KVM 8, Traefik, Cloudflare/R2, Valkey, PostgreSQL/pg-boss/outbox, CI/CD GitHub Actions/GHCR, Terraform/Ansible e stack OTel OSS. Kubernetes/ArgoCD/Crossplane somente por evidência. A [fundação operacional](../architecture/production-foundation.md) detalha custos, gates, segurança e capacidade. Este complemento supera a postergação genérica desses componentes, mas não autoriza provisionamento ou implementação fora de fase. ADR 0018 permanece vigente.
