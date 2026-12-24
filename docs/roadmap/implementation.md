@@ -70,3 +70,15 @@ Sequência planejada, bloqueada até gate 3 e aceite explícito de cada fatia:
 | P03B-007 | Segurança, qualidade e Gate 3B | CI/Compose, migração/rollback, auditoria, isolamento, OTel e aceite PH |
  
 Fase 8 entrega painel básico ST do clube antes de operação comercial, consumindo contratos da 3B; split real e regras fiscais/contratuais antes de cobrar. Agitar (nome de trabalho, nunca Turbinar) terá fatia própria de promoção transparente; créditos completos, dupla aprovação por pessoas distintas, analytics avançado e ERP são evolução. Nenhum percentual, piso, preço, fórmula de incentivo ou provedor aprovado ainda. Ver [produto](../product/monetization.md) e [arquitetura](../architecture/entitlements-and-sponsorship.md).
+
+## Expansão esportiva e inclusão — aprovada por PH em 24/12/2026
+Preservar IDs, gates e tarefas em andamento. Football First, Multi-Sport Ready: futebol é o foco do piloto, não uma restrição permanente. Na fase 3, revisar identidade/tenancy para evitar um tenant por modalidade ou equipe e preservar vínculos de usuário contextualizados. Antes das fases 4–7, revisar contratos de conteúdo, agenda, elenco e campanhas para múltiplas equipes e categorias esportivas independentes (gênero, idade, nível, modalidade); sem padrão masculino implícito. Gate das fatias relevantes: fixtures fictícias de equipes masculina e feminina no mesmo clube, isolamento entre clubes, escopo de equipe, paridade de UI e filtros; categorias mista/aberta conforme regras da modalidade. Não antecipar implementação multiesportiva completa.
+
+| Horizonte pós-MVP (ordem indicativa) | Entrega | Gate |
+|---|---|---|
+| Consulados | Solicitação, aprovação e revogação de vínculo por representante autorizado do clube | RBAC, auditoria, direitos de marca separados, ausência de acesso privado implícito |
+| Times amadores | Equipes, elenco, agenda, competições e gestão de participantes | identidade, permissões e privacidade |
+| Grupos esportivos | Encontros recorrentes, presença, lista de espera, organização e divisão de despesas | privacidade, moderação e regras comerciais antes de pagamentos |
+| Outras modalidades (transversal) | Adaptadores e regras esportivas específicas, sem duplicar app ou tenant | contratos, dados, UX e aceite por modalidade |
+
+Monetização futura reutiliza fase 3B; sem preços ou integrações antecipados. Sequência pós-MVP sujeita a priorização e gates próprios; não autoriza implementação imediata. Ver [visão](../product/vision.md) e [modelo](../data-model/foundation.md).
