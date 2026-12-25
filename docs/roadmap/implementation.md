@@ -21,8 +21,23 @@ A ordem é aprovada como direção, com gates. PH autorizou iniciar fase 2 em 22
 
 Admin/autorização mínima e onboarding precisam existir antes de publicar itens reais; fase 8 é evolução, não adiamento de controle. O cronograma pode evoluir: conceito da Agenda já aprovado e documentado, sem construir os fluxos pendentes antes de revisão.
 
-## Próxima tarefa sugerida
-Fase 1: especificação do Design System consolidada e aceita, incluindo estados transversais. Validação real de referência Home, punho/logo autorizado, contraste, acessibilidade, motion e responsividade permanece no scaffold. PH aprovou prosseguir para scaffold web-first em feat/web-foundation a partir de main, Docker Compose e Storybook. Vincular SHA documental aprovado no PR de código; consolidação da branch docs/ai sem mesclar em main e merge somente quando autorizado. Selecionar e validar escolhas técnicas do scaffold, declarar pendências. Só então testar componentes/estados/temas e iniciar fatias web. Aceite para fase 2 concedido; não iniciar fase 3 antes do gate.
+## Próxima tarefa e sequência de gates — checkpoint 25/12/2026
+
+**P03-004 é a única fatia de código ativa.** [PR #15](https://github.com/alvesph/clubefa/pull/15) draft na branch `feat/auth-keycloak`, HEAD `875165d9d875b7364d8f85ce4d9f79c95737b54e`; sem merge/deploy. Fases 0–2 aceitas/integradas no escopo aprovado, P03-001/002/003 integradas. O gate 3 continua aberto; 75 execuções Compose reportadas não equivalem ao encerramento do gate.
+
+| Ordem | Entrega / decisão | Condição de saída |
+|---|---|---|
+| Imediata | P03-004: investigar alerta de 2 ocorrências GitGuardian em compose.auth.yaml; tratar A03–A09 e A11 do [registro](https://github.com/alvesph/clubefa/blob/feat/auth-keycloak/auth-lab/PENDENCIAS.md) | Validar/remediar credenciais e histórico conforme decisão PH, step-up, recuperação, admin nominal MFA, abuso, rotação real, revogação/backchannel, scans e aceite visual; nenhum bypass ou grant real |
+| Ainda P03-004 | Regressão completa sobre o HEAD final, incluir evidência de verificação de e-mail, política de senha/recuperação (15 min aprovada na tarefa vs proposta anterior de 10 min no plano), indisponibilidade, concorrência, restore e isolamento; aprovação específica | Comparar contrato aprovado com prática, reconciliar lacunas sem alterar política implicitamente; Compose e navegador, Windows/NVDA/zoom nativo e Light/Dracula por PH; merge somente com autorização expressa |
+| Documental, sem abrir nova implementação | Reconciliar PR #12 (plano técnico), #13 (Legal & Privacy) e #14 (infraestrutura), abertos; resolver conflitos com docs/ai por revisão, preservar decisões posteriores; cada PR tem aceite/merge independente | SHA documental inequívoco e nenhuma decisão perdida; nunca mesclar docs/ai em main |
+| P03-004A | Legal & Privacy antes do cadastro funcional, conforme proposta aprovada de direção no [PR #13](https://github.com/alvesph/clubefa/pull/13) | P03-004 integrada e aceita; versão final do plano aprovada; termos/ciência separados, consentimento opcional, direitos, gate server-side e testes; textos/contas fictícios |
+| P03-005 a P03-008 | Cadastro breve, busca/inclusão, verificação de gestão, equipe/convites/marca (em ordem) | Aceite individual, e-mail verificado, autorização server-side, MFA staff, ausência de duplicação e testes cross-tenant |
+| P03-009 / P03-010 | Privacidade e revisão integrada; gate de identidade/tenancy | Desativação/exclusão, retenção e anonimização efetiva; conta, sessão, catálogo, poderes e isolamento integrados com evidência e aceite PH |
+| Transversal antes de 3B/novas telas | Planejar e submeter à aprovação a fatia pt-BR/en-US (antes de novas telas; mapear dependências ainda em fase 3) e a fatia operacional Valkey/pg-boss/outbox/worker/CI proposta no [PR #14](https://github.com/alvesph/clubefa/pull/14) | Aprovar identificação/ordem exata, bibliotecas, contratos e testes; sem implementar antes do gate pertinente; preservar Postgres como autoridade, não usar cache para conceder acesso nem fila para garantir revogação imediata |
+| 3B | P03B-001 a P03B-007 — fundação comercial simulada, sem dinheiro real | Gate 3 e fatias transversais necessárias aceitos; política comercial, RBAC financeiro, entitlements, incentivos, idempotência, auditoria e gate próprio |
+| 4–12 | Manter todas as fases e dependências da tabela acima | Sem antecipar funcionalidades; revisar múltiplas equipes/modalidades/gêneros, i18n e entitlements em cada contrato aplicável |
+
+**Não considerar o login/cadastro encerrado:** P03-004A e P03-005 não iniciadas; registro e recuperação desabilitados no laboratório conforme PR #15. Ver o [checkpoint do projeto](../../PROJECT_STATUS.md), [backlog](../tasks/README.md) e [evidências](../reports/README.md). Toda ordenação nova é proposta de planejamento até aceite explícito de PH.
 
 Instrumentação mínima acompanha as fatias desde a Home; dashboards podem evoluir quando houver dados, sem adiar autorização, convite/revogação, privacidade ou retenção para fase 8.
 
@@ -40,7 +55,7 @@ MVP Compose self-hosted sem componentes gerenciados, storage local com adapter e
 ADR 0016: estádio independente, referência canônica opcional na Agenda fase 5; perfil/gestão Venues e FanJourney após MVP, sem integração externa ou nova aba. [Spec](../product/venues-and-fan-journey.md).
 
 ## Checkpoint de execução (ADR 0017)
-Fase 2 já tem scaffold em PR #4 draft; reaproveitar, não criar outro. Ver [estado](../../PROJECT_STATUS.md), [handoff](../engineering/codex-handoff.md) e [tarefas](../tasks/README.md). P02-001 e P02-002 precedem gate 2; P03-000 registra decisões necessárias, fase 3 bloqueada até aceite de PH. ChatGPT apenas documentação; Codex VS Code código/testes. Não há merge autorizado.
+Histórico: PR #4 integrado após gate 2 e autorização PH; P03-001/002/003 integradas. P03-004 permanece draft, sem novo merge autorizado. Ver [estado](../../PROJECT_STATUS.md), [handoff](../engineering/codex-handoff.md) e [tarefas](../tasks/README.md). ChatGPT apenas documentação; Codex VS Code código/testes.
 
 ## Complemento fase 3 aprovado por PH — 24/12/2026
 P03-004 explicita confirmação de e-mail/SMTP local, recuperação, MFA opcional torcedor e obrigatório staff/operação/admin, gerenciamento e revogação de sessões. P03-009 incorpora fatia de ciclo de vida da conta, direitos, desativação/exclusão, anonimização e preservação de analytics anônimos; P03-010 exige evidências integradas antes da fase 3B. Preservar IDs existentes e ordem das demais tarefas. Sem dados reais antes de revisão jurídica de retenção, bases legais e menores; sem warehouse ou serviços pagos antecipados. Ver [privacidade](../security/privacy-and-retention.md).
