@@ -10,7 +10,8 @@ Uma tarefa por vez. Os estados abaixo refletem o checkpoint registrado; consulta
 | [P03-001](P03-001.md) | Fundação de conta e identidade | Integrada · PR #6 |
 | [P03-002](P03-002.md) | Catálogo e tenant canônico | Integrada · PR #8 |
 | [P03-003](P03-003.md) | Política e isolamento multi-tenant | Integrada · PR #10 |
-| [P03-004](P03-004.md) | Autenticação, sessão e MFA | Aprovada por PH · preparação liberada após merge documental; gate técnico pendente |
+| [P03-004](P03-004.md) | Autenticação, sessão e MFA | Em execução · [PR #15](https://github.com/alvesph/clubefa/pull/15) draft; A03–A09, A11 e GitGuardian em aberto; sem aceite/merge |
+| [P03-004A](https://github.com/alvesph/clubefa/pull/13) | Legal & Privacy antes do cadastro | Direção aprovada; PR documental aberto; bloqueada até integração/aceite P03-004 e plano específico |
 | [P03-005](P03-005.md) | Cadastro breve do torcedor | Fase 3 · bloqueado |
 | [P03-006](P03-006.md) | Busca de clubes e solicitação de inclusão | Fase 3 · bloqueado |
 | [P03-007](P03-007.md) | Solicitação e verificação de propriedade | Fase 3 · bloqueado |
@@ -19,3 +20,5 @@ Uma tarefa por vez. Os estados abaixo refletem o checkpoint registrado; consulta
 | [P03-010](P03-010.md) | Gate de identidade e tenancy | Fase 3 · bloqueado |
 
 P03-000 pode ser discutida documentalmente, mas nenhuma tarefa de implementação da fase 3 começa antes de gate 2, ADRs aprovados, integração autorizada da fundação e aceite explícito da fatia. Futuras fases ganharão tarefas ao se aproximar de seus gates, não antecipar código. Use [modelo](TEMPLATE.md).
+
+Próxima ação exclusiva: concluir P03-004 e repetir os testes no HEAD final. A P03-004A deve preceder P03-005 após consolidação documental, preservando os IDs. Planejar i18n pt-BR/en-US e fundação operacional (PR #14) nas janelas do [roadmap](../roadmap/implementation.md), com IDs/ordem a aprovar, sem execução antecipada. P03B-001 a P03B-007 permanecem bloqueadas pelo gate 3.
