@@ -119,7 +119,7 @@ Primeira inicialização em diretório sem .auth-lab e com volumes novos do labo
 ```bash
 bash auth-lab/prepare.sh
 auth_lab run --rm -T provision
-auth_lab build kit
+auth_lab build kit browser edge smtp
 auth_lab up -d db edge smtp kit idp
 auth_lab exec -T kit npm run build -w @clubefa/api
 bash auth-lab/migrate.sh
@@ -135,7 +135,7 @@ auth_lab up -d db edge smtp kit idp api web browser
 auth_lab --profile tools ps
 auth_lab --profile tools stop
 # Para reconstruir e iniciar novamente
-auth_lab build kit
+auth_lab build kit browser edge smtp
 auth_lab up -d db edge smtp kit idp api web browser
 ```
 
@@ -143,7 +143,7 @@ Preserve os volumes e .auth-lab juntos. O diretório privado inclui segredos e o
 
 ### Validação por PH
 
-1. Abra https://app.localhost:8443/entrar e use as duas linhas de .auth-lab/acesso.txt como usuário e senha. Mailpit fica em http://127.0.0.1:8025. O login do provedor usa https://id.localhost:8443 e segue a preferência de cores do sistema. A alternância Light/Dracula da aplicação é local à aplicação.
+1. Abra https://app.localhost:8443/entrar e use as duas linhas de .auth-lab/acesso.txt como usuário e senha. Mailpit fica em http://127.0.0.1:8025. O login em https://id.localhost:8443 segue a escolha Light ou Dracula enviada pela aplicação. O tema só lê a preferência visual.
 2. Confira os dois temas, zoom de 200%, largura de 320 px, foco visível, Tab, Shift+Tab e Enter. Com NVDA no Windows, use H para títulos, F para campos e B para botões. Verifique nomes, ordem, erro e anúncio da confirmação de sessão.
 3. Abra duas abas. Verifique a sessão, saia em uma aba e retorne à outra. Recarregar não deve recuperar a sessão. Verifique também o aviso em /entrar?erro=acesso.
 
@@ -162,8 +162,63 @@ bash auth-lab/faults.sh
 bash auth-lab/restore-test.sh
 ```
 
-A política de tenant recebe um resolvedor por requisição que consulta a sessão no servidor a cada avaliação. Não há vínculos ou grants de gestão. Apenas a sessão normal está habilitada. O desafio TOTP sintético não estabelece recência do fator para step-up. Recuperação, cadastro e administração pública permanecem bloqueados. Limites BFF por endereço são compartilhados no loopback. O IdP possui proteção contra força bruta. Não há garantia de limitação equivalente em todas as rotas diretas.
+Veja o [registro de pendências da P03-004](auth-lab/PENDENCIAS.md). A política de tenant recebe um resolvedor por requisição que consulta a sessão no servidor a cada avaliação. Não há vínculos ou grants de gestão. Apenas a sessão normal está habilitada. O desafio TOTP sintético não estabelece recência do fator para step-up. Recuperação, cadastro e administração pública permanecem bloqueados. Limites BFF por endereço são compartilhados no loopback. O IdP possui proteção contra força bruta. Não há garantia de limitação equivalente em todas as rotas diretas.
 
 ### Atualização e retorno
 
 Antes de trocar imagens confira digests e advisories, restaure os dois bancos em isolamento e teste o novo realm em volume novo. O ensaio de restore cria cópias sem acesso público, revoga sessões na cópia de domínio e fecha ambas para conexões. Não aponta serviços para as cópias. Nunca reabrir um backup com sessões antigas. Antes de restaurar serviço, invalidar também sessões no IdP, rotacionar segredos e exigir novo login. Para voltar à base anterior, parar o laboratório, manter os volumes isolados e usar a imagem anterior sem SESSION_DATABASE_URL. A migration 0002 é aditiva. Não executar downgrade de Keycloak no banco atualizado nem remover tabelas.
+
+### Confiança TLS temporária na P03-004
+
+A CA do laboratório pode assinar outros nomes. Prefira um perfil Firefox descartável e exclusivo para testes. Não use lojas de máquina ou políticas corporativas. Importe somente o certificado público. Nunca copie o volume ca, arquivos .key, o realm ou .auth-lab inteiro. Não prossiga diante de divergência de impressão digital, data, cadeia ou nome DNS.
+
+No WSL2, na raiz do repositório, confira o SHA-256 do certificado diretamente no serviço e no arquivo local. Os dois devem coincidir.
+
+```bash
+auth_lab cp edge:/data/caddy/pki/authorities/local/root.crt - | tar -xO | openssl x509 -noout -fingerprint -sha256
+openssl x509 -in .auth-lab/root.crt -noout -fingerprint -sha256 -dates
+curl --cacert .auth-lab/root.crt -fsS -o /dev/null https://app.localhost:8443/entrar
+curl --cacert .auth-lab/root.crt -fsS -o /dev/null https://id.localhost:8443/realms/clubefa/.well-known/openid-configuration
+```
+
+No WSL não há necessidade de alterar a confiança global. O Chromium automatizado cria uma base NSS temporária e a remove ao sair. Para um navegador Windows, abra no Explorer o caminho mostrado por `wslpath -w "$PWD/.auth-lab/root.crt"`. Copie somente esse arquivo para a pasta Downloads com o nome clubefa-lab.crt. Confira no PowerShell o hash do certificado DER, ignorando os dois-pontos ao comparar.
+
+```powershell
+$arquivo = Join-Path $HOME 'Downloads\clubefa-lab.crt'
+$ca = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($arquivo)
+[BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash($ca.RawData)).Replace('-',':')
+$ca.Thumbprint
+```
+
+No Firefox do perfil de teste, abra Configurações → Privacidade e Segurança → Certificados → Ver certificados → Autoridades. Importe esse certificado para identificação de sites. Ao concluir, exclua a autoridade correspondente e descarte o perfil.
+
+Se optar pelo Chrome ou Edge do Windows, a confiança afeta todo o usuário. Depois de conferir o hash, verifique se a CA já existia. Só se a entrada estiver ausente e você aceitar esse alcance, importe-a temporariamente. Guarde a impressão digital para remover apenas a entrada que você criou.
+
+```powershell
+$destino = "Cert:\CurrentUser\Root\$($ca.Thumbprint)"
+if (Test-Path $destino) { throw 'CA já existente. Não altere essa entrada.' }
+Import-Certificate -FilePath $arquivo -CertStoreLocation Cert:\CurrentUser\Root
+```
+
+Após a revisão, na mesma sessão, remova a entrada criada, confira o resultado False, feche as janelas e descarte a cópia pública.
+
+```powershell
+Remove-Item -LiteralPath $destino -Confirm
+Test-Path $destino
+```
+
+Use o encaminhamento localhost do WSL2. Os dois nomes .localhost precisam resolver para loopback. Verifique `Test-NetConnection 127.0.0.1 -Port 8443`. Se falhar, confira o encaminhamento WSL e os serviços. Não exponha portas na LAN, não troque o issuer por IP e não abra exceções de certificado. Navegadores com loja própria exigem importação e remoção no respectivo perfil. Referências da Microsoft sobre [rede WSL](https://learn.microsoft.com/windows/wsl/networking) e [certificados](https://learn.microsoft.com/powershell/module/pki/import-certificate).
+
+### Preferência de tema
+
+A web usa o mesmo ThemeToggle em todos os cabeçalhos. Sem preferência salva, acompanha o sistema, inclusive mudanças durante a visita. A escolha manual em cf-theme prevalece, inclusive após recarregar e entre abas da mesma origem. A lua Lucide oferece “Ativar tema escuro” e o sol “Ativar tema claro”. O ícone é decorativo e o botão tem nome, tooltip, foco e alvo mínimo de 44 px. Sem animação quando o sistema pede movimento reduzido. Em um perfil temporário, confira os dois modos do sistema antes da primeira escolha e depois alterne com Espaço e Enter.
+
+O BFF envia somente light ou dark como preferência visual ao iniciar o redirecionamento. O tema nativo do provedor mantém a preferência na aba durante os desafios. Cookies de sessão e Web Storage não são compartilhados entre as origens. Mudar a preferência em outra aba durante um desafio não altera o formulário já aberto. Um futuro cliente móvel deve seguir a mesma precedência, semântica de ação, contraste e acessibilidade usando controles e armazenamento nativos.
+
+### Manutenção exclusiva do laboratório
+
+O job de [bootstrap temporário](https://www.keycloak.org/server/bootstrap-admin-recovery) usa o namespace de rede do IdP, sem portas administrativas publicadas. Só execute com o único nó local, sem log de shell, em janela reservada para testes. O script para o nó, cria uma conta de serviço temporária com segredo gerado fora do Git, sobe o mesmo nó e exclui o cliente após o ensaio. Não encerre o job no meio. Se interrompido, restrinja o acesso, confira a existência do cliente cf-local-maintenance e retome o script com o mesmo arquivo privado. Só descarte o segredo depois de confirmar a remoção. Invalidar o cliente impede novos tokens. Não distribuir tokens já emitidos.
+
+- `bash auth-lab/maintenance.sh` verifica políticas. O parâmetro --repair-otp completa a configuração TOTP do volume de teste antigo. Novos volumes recebem o algoritmo diretamente no realm.
+- `bash auth-lab/maintenance.sh --rotate` gera outra chave RS256, preservando a anterior durante a sobreposição. Não repetir sem necessidade. A retirada da chave antiga requer verificar expiração de tokens, caches e sessões.
+- Com o script Chromium já copiado, rode `auth_lab exec -T browser node /tmp/browser.cjs --backchannel`. Ao aparecer READY backchannel, execute `bash auth-lab/maintenance.sh --logout` em outro terminal. O job encerra apenas as sessões da fixture torcedor-lab. Verifique também a entrada deduplicada em auth_session.replay.

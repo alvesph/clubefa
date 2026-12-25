@@ -23,13 +23,13 @@ export class Provider {
     this.config=config;
     return config;
   }
-  async start(){
+  async start(theme:'light'|'dark'){
     const config=await this.get();
     const verifier=oidc.randomPKCECodeVerifier(),nonce=random(),state=random();
     const target=oidc.buildAuthorizationUrl(config,{
       redirect_uri:callback,scope:'openid profile email',response_type:'code',state,nonce,
       code_challenge_method:'S256',code_challenge:await oidc.calculatePKCECodeChallenge(verifier),
-      prompt:'login',max_age:'0',
+      cf_theme:theme,prompt:'login',max_age:'0',
     });
     return {target:target.href,pending:{verifier,nonce,state}};
   }

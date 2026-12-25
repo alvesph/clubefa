@@ -30,9 +30,9 @@ export class Sessions implements OnModuleDestroy {
       expires=CASE WHEN l.expires<=now() THEN excluded.expires ELSE l.expires END RETURNING hits`,[this.csrf('limit:'+bucket)]);
     return result.rows[0].hits<=maximum;
   }
-  async begin(){
+  async begin(theme:'light'|'dark'){
     const key=random(),hash=digest(key);
-    const {target,pending}=await this.provider.start();
+    const {target,pending}=await this.provider.start(theme);
     await this.db.query('DELETE FROM auth_session.pending WHERE expires<=now(); DELETE FROM auth_session.replay WHERE expires<=now(); DELETE FROM auth_session.limits WHERE expires<=now()');
     await this.db.query(`UPDATE auth_session.sessions SET revoked=now(),sealed=NULL WHERE revoked IS NULL
       AND (issued<=now()-interval '12 hours' OR touched<=now()-interval '30 minutes')`);

@@ -10,7 +10,7 @@ const realm={
   rememberMe:false,bruteForceProtected:true,failureFactor:5,waitIncrementSeconds:60,maxFailureWaitSeconds:900,
   accessTokenLifespan:300,ssoSessionIdleTimeout:1800,ssoSessionMaxLifespan:43200,
   clientSessionIdleTimeout:1800,clientSessionMaxLifespan:43200,revokeRefreshToken:true,refreshTokenMaxReuse:0,
-  otpPolicyType:'totp',otpPolicyDigits:6,otpPolicyPeriod:30,otpPolicyLookAheadWindow:1,
+  otpPolicyType:'totp',otpPolicyAlgorithm:'HmacSHA1',otpPolicyDigits:6,otpPolicyPeriod:30,otpPolicyLookAheadWindow:1,
   smtpServer:{host:'smtp',port:'1025',from:'lab@example.invalid',auth:'false',ssl:'false'},
   clients:[{clientId:'clubefa-web',enabled:true,protocol:'openid-connect',publicClient:false,
     secret:process.env.CLIENT_SECRET,clientAuthenticatorType:'client-secret',

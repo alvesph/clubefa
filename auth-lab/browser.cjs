@@ -1,48 +1,99 @@
 const {chromium}=require('playwright');
 const {readFileSync}=require('node:fs');
-const {connect}=require('node:tls');
-const {X509Certificate,createHash}=require('node:crypto');
+const {execFileSync}=require('node:child_process');
 const assert=require('node:assert/strict');
 const base='https://app.localhost:8443';
 const idp='https://id.localhost:8443';
 const factor=process.argv.includes('--otp')?JSON.parse(readFileSync('/run/fator.json','utf8')):null;
 const [user,password]=readFileSync('/run/acesso.txt','utf8').trim().split('\n');
 const dns=require('node:dns').promises;
-async function pin(host){
-  return new Promise((resolve,reject)=>{
-    const socket=connect({host,port:8443,servername:host,ca:readFileSync('/run/root.crt')},()=>{
-      const key=new X509Certificate(socket.getPeerCertificate().raw).publicKey.export({type:'spki',format:'der'});
-      resolve(createHash('sha256').update(key).digest('base64'));socket.end();
-    });
-    socket.once('error',reject);
+// Use a temporary Chromium profile. No certificate exceptions or global trust changes.
+const home=require('node:fs').mkdtempSync('/tmp/cf-chrome-');
+const nss=home+'/.local/share/pki/nssdb';
+require('node:fs').mkdirSync(nss,{recursive:true});
+require('node:fs').mkdirSync(home+'/.pki');
+require('node:fs').symlinkSync(nss,home+'/.pki/nssdb');
+execFileSync('certutil',['-N','--empty-password','-d','sql:'+nss]);
+execFileSync('certutil',['-A','-d','sql:'+nss,'-n','ClubeFa lab','-t','C,,','-i','/run/root.crt']);
+async function visual(page,selector) {
+  for(const [width,zoom] of [[320,1],[390,1],[768,1],[1440,1],[1280,2],[1280,4]]){
+    await page.setViewportSize({width,height:800});
+    const valid=await page.evaluate(z=>{
+      document.documentElement.style.zoom=String(z);
+      return document.documentElement.scrollWidth<=innerWidth+1;
+    },zoom);
+    assert.ok(valid,'overflow');
+  }
+  await page.evaluate(()=>document.documentElement.style.zoom='1');
+  const ratios=await page.locator(selector).evaluate(el=>{
+    const css=getComputedStyle(el);
+    function luminance(color){
+      color=color.trim();
+      if(color.startsWith('#'))color=color.slice(1).match(/../g).map(hex=>parseInt(hex,16)).join(',');
+      const rgb=color.match(/[0-9.]+/g).map(Number).slice(0,3).map(n=>n/255).map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4);
+      return rgb[0]*0.2126+rgb[1]*0.7152+rgb[2]*0.0722;
+    }
+    const contrast=(a,b)=>(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+    const surface=luminance(css.getPropertyValue('--surface'));
+    return [contrast(luminance(css.color),luminance(css.backgroundColor)),
+      contrast(luminance(css.getPropertyValue('--control-border')),surface),
+      contrast(luminance(css.getPropertyValue('--focus')),surface)];
   });
+  console.log('contrast CTA border focus',ratios.map(n=>n.toFixed(2)));
+  assert.ok(ratios[0]>=4.5 && ratios[1]>=3 && ratios[2]>=3);
 }
 let stage='tls';
 async function run(){
   const hosts=['app.localhost','id.localhost'];
-  const pins=await Promise.all(hosts.map(pin));
+
   const addr=(await dns.lookup(hosts[0])).address;
-  const browser=await chromium.launch({args:['--ignore-certificate-errors-spki-list='+pins.join(','),
+  const browser=await chromium.launch({env:{...process.env,HOME:home},args:[
     '--host-resolver-rules=MAP app.localhost '+addr+',MAP id.localhost '+addr,'--no-proxy-server']});
   try{
-    const context=await browser.newContext({locale:'pt-BR'});
+    const context=await browser.newContext({locale:'pt-BR',colorScheme:factor?'dark':'light',reducedMotion:factor?'reduce':'no-preference'});
     const page=await context.newPage();
     page.setDefaultTimeout(45000);
     page.on('response',r=>{const u=new URL(r.url());if(r.request().isNavigationRequest())console.log(r.status(),u.hostname,u.pathname);});
     await page.goto(base+'/entrar');
-    const login=page.getByRole('button',{name:'Entrar com Keycloak'});
+    const login=page.getByRole('button',{name:'Entrar',exact:true});
     await login.waitFor();
     for(const width of [320,390,768,1440]){
       await page.setViewportSize({width,height:800});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
-    await page.getByRole('button',{name:'Tema Dracula'}).click();
-    await page.locator('[data-theme=dark]').waitFor();
+    stage='theme-toggle';
+    const toggle=page.locator('.cf-theme-toggle');
+    const icon=factor?'sun':'moon';
+    await toggle.locator('.lucide-'+icon).waitFor();
+    assert.equal(await toggle.getAttribute('title'),factor?'Ativar tema claro':'Ativar tema escuro');
+    assert.equal(await toggle.getAttribute('aria-label'),await toggle.getAttribute('title'));
+    if(factor)assert.equal(await toggle.evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
+    await toggle.focus();
+    await page.keyboard.press('Space');
+    await toggle.locator('.lucide-'+(factor?'moon':'sun')).waitFor();
+    await page.reload();
+    await login.waitFor();
+    const theme=factor?'light':'dark';
+    await page.locator('[data-theme='+theme+']').waitFor();
+    await page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished)));
+    stage='app-layout';
+    await visual(page,'button[type=submit]');
+    await toggle.focus();
+    await page.keyboard.press('Tab');
+    assert.ok(await login.evaluate(el=>el===document.activeElement));
     stage='csrf';
     assert.equal(await page.evaluate(()=>fetch('/auth/login',{method:'POST'}).then(r=>r.status)),403);
     stage='authorize';
-    await login.click();
+    await page.keyboard.press('Enter');
     await page.locator('#username').waitFor();
+    stage='theme';
+    assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),theme);
+    console.log('Keycloak',theme,await page.locator('body').evaluate(b=>[b.className,b.firstElementChild.className,getComputedStyle(b).backgroundColor,getComputedStyle(document.querySelector('#kc-login')).backgroundColor]));
+    stage='provider-layout';
+    await visual(page,'#kc-login');
+    await page.locator('#username').focus();
+    await page.keyboard.press('Tab');
+    assert.ok(await page.locator('#password').evaluate(el=>el===document.activeElement && getComputedStyle(el).outlineStyle!=='none'));
     const url=new URL(page.url());
     assert.equal(url.origin,idp);
     for(const [key,value] of Object.entries({code_challenge_method:'S256',response_type:'code',client_id:'clubefa-web',redirect_uri:base+'/auth/callback'}))assert.equal(url.searchParams.get(key),value);
@@ -130,6 +181,17 @@ async function run(){
       assert.equal((await result.json()).authenticated,true);
       console.log('PASS after access token expiry');
     }
+    if(process.argv.includes('--backchannel')){
+      console.log('READY backchannel');
+      for(let i=0;i<180;i++){
+        await page.waitForTimeout(2000);
+        const response=await context.request.get(base+'/auth/session');
+        if(response.ok() && (await response.json()).authenticated===false){
+          console.log('PASS old cookie rejected');return;
+        }
+      }
+      throw Error('logout_timeout');
+    }
     stage='logout';
     await page.getByRole('button',{name:'Sair'}).click();
     await page.waitForURL(base+'/signed-out');
@@ -137,6 +199,6 @@ async function run(){
     const stale=await context.request.get(base+'/auth/session',{headers:{cookie:cookie.name+'='+cookie.value}});
     assert.equal((await stale.json()).authenticated,false);
     console.log('PASS TLS PKCE CSRF themes widths session logout second-tab replay');
-  }finally{await browser.close();}
+  }finally{await browser.close();require('node:fs').rmSync(home,{recursive:true,force:true});}
 }
 run().catch(e=>{console.error('failed',stage,e.name,e.code??'');process.exitCode=1;});

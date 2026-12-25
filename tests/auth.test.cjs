@@ -33,3 +33,25 @@ test('sem contexto HTTP não há ator autenticado',async()=>{
   const {authenticatedActor}=require('../apps/api/dist/auth/auth.module.js');
   assert.equal(await authenticatedActor(),null);
 });
+
+test('logout assinado exige evento, emissor, audiência, sessão e chave vigente',async()=>{
+  const {generateKeyPair,exportJWK,createLocalJWKSet,SignJWT}=require('jose');
+  const {issuer,clientId}=require('../apps/api/dist/auth/security.js');
+  const provider=new Provider();
+  const pairs=await Promise.all([generateKeyPair('RS256'),generateKeyPair('RS256')]);
+  const keys=await Promise.all(pairs.map(async(pair,i)=>({...await exportJWK(pair.publicKey),kid:String(i)})));
+  const claims={iss:issuer,aud:clientId,sid:random(),jti:random(),iat:Math.floor(Date.now()/1000),
+    events:{'http://schemas.openid.net/event/backchannel-logout':{}}};
+  const sign=(i,changes={})=>new SignJWT({...claims,...changes})
+    .setProtectedHeader({alg:'RS256',kid:String(i)}).sign(pairs[i].privateKey);
+  provider.keys=createLocalJWKSet({keys});
+  for(const invalid of [{iss:'https://example.invalid'},{aud:'other'},{sid:undefined},{nonce:random()},
+    {events:{}},{iat:claims.iat-301},{exp:claims.iat-1},{jti:''}]){
+    await assert.rejects(provider.logoutClaims(await sign(0,invalid)));
+  }
+  const old=await sign(0),current=await sign(1);
+  for(const token of [old,current])assert.equal((await provider.logoutClaims(token)).sid,claims.sid);
+  provider.keys=createLocalJWKSet({keys:[keys[1]]});
+  await assert.rejects(provider.logoutClaims(old));
+  assert.equal((await provider.logoutClaims(current)).sid,claims.sid);
+});
