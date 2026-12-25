@@ -42,6 +42,37 @@ async function visual(page,selector) {
   console.log('contrast CTA border focus',ratios.map(n=>n.toFixed(2)));
   assert.ok(ratios[0]>=4.5 && ratios[1]>=3 && ratios[2]>=3);
 }
+async function capture(page,screen,theme){
+  const label=process.argv.find(arg=>['--before','--after'].includes(arg));
+  if(!label)return;
+  const folder='/tmp/'+label.slice(2);
+  require('node:fs').mkdirSync(folder,{recursive:true});
+  for(const [width,height] of [[1280,800],[390,844]]){
+    await page.setViewportSize({width,height});
+    await page.evaluate(async()=>{await document.fonts.ready;document.activeElement?.blur();});
+    assert.equal(await page.locator('input:not([type=hidden])').evaluateAll(items=>items.some(x=>x.value)),false);
+    await page.screenshot({path:folder+'/'+theme+'-'+screen+'-'+width+'.png',animations:'disabled'});
+    if(label==='--after'){
+      assert.ok(await page.evaluate(()=>{
+        const el=document.querySelector('.auth-brand,#kc-header-wrapper');
+        const brand=getComputedStyle(el);
+        const probe=document.createElement('span');
+        probe.style.color='var(--accent)';
+        el.append(probe);
+        const color=getComputedStyle(probe).color;
+        probe.remove();
+        return brand.color===color && brand.fontWeight==='700' && document.fonts.check('700 32px Inter');
+      }));
+      const result=await page.evaluate(()=>{
+        const brand=document.querySelector('.auth-brand,#kc-header-wrapper').getBoundingClientRect();
+        const card=document.querySelector('.cf-surface,.pf-v5-c-login__main').getBoundingClientRect();
+        return [brand.x+brand.width/2-innerWidth/2,card.x+card.width/2-innerWidth/2,(brand.top+card.bottom-innerHeight)/2];
+      });
+      console.log('offsets',screen,width,result);
+      assert.ok(result.every(x=>Math.abs(x)<=2));
+    }
+  }
+}
 let stage='tls';
 async function run(){
   const hosts=['app.localhost','id.localhost'];
@@ -78,6 +109,7 @@ async function run(){
     await page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished)));
     stage='app-layout';
     await visual(page,'button[type=submit]');
+    await capture(page,'app',theme);
     await toggle.focus();
     await page.keyboard.press('Tab');
     assert.ok(await login.evaluate(el=>el===document.activeElement));
@@ -91,6 +123,8 @@ async function run(){
     console.log('Keycloak',theme,await page.locator('body').evaluate(b=>[b.className,b.firstElementChild.className,getComputedStyle(b).backgroundColor,getComputedStyle(document.querySelector('#kc-login')).backgroundColor]));
     stage='provider-layout';
     await visual(page,'#kc-login');
+    await capture(page,'idp',theme);
+    if(process.argv.includes('--before')||process.argv.includes('--after'))return;
     await page.locator('#username').focus();
     await page.keyboard.press('Tab');
     assert.ok(await page.locator('#password').evaluate(el=>el===document.activeElement && getComputedStyle(el).outlineStyle!=='none'));
@@ -114,7 +148,31 @@ async function run(){
       console.log('PASS admin reset registration redirect origin CORS backchannel');
       return;
     }
+    if(process.argv.includes('--neutral')){
+      stage='neutral';
+      // Fixed negative fixtures only. No guesses, credential lists or caller-provided hosts.
+      const failure=async name=>{
+        await page.fill('#username',name);
+        await page.fill('#password','x');
+        const [response]=await Promise.all([
+          page.waitForResponse(r=>r.request().isNavigationRequest() && r.request().method()==='POST'),
+          page.click('#kc-login'),
+        ]);
+        await page.locator('#username').waitFor();
+        const error=await page.locator('[id^=input-error],.pf-v5-c-helper-text__item-text,.pf-v5-c-alert__title,[role=alert]').first().innerText();
+        assert.ok(error.trim() && !error.includes(name));
+        assert.ok(!(await context.cookies(base)).some(c=>c.name==='__Host-clubefa'));
+        return [response.status(),error.trim()];
+      };
+      assert.deepEqual(await failure('torcedor-lab'),await failure('absent-lab@example.invalid'));
+      console.log('PASS equal visible error and status for both negative fixtures');
+      return;
+    }
     stage='login';
+    const mail=async path=>(await fetch('http://smtp:8025/api/v1/'+path)).json();
+    const inbox=async()=>(await mail('messages')).messages.filter(m=>m.To.some(t=>t.Address==='fator@example.invalid'));
+    const previous=factor?(await inbox()).map(m=>m.ID):[];
+    let consumed;
     await page.fill('#username',factor?.user??user);
     await page.fill('#password',factor?.password??password);
     await page.click('#kc-login');
@@ -131,15 +189,46 @@ async function run(){
       await page.waitForURL(u=>u.origin===base || u.pathname.endsWith('/required-action'));
       if(new URL(page.url()).origin===idp){
         stage='email';
-        const mail=async path=>(await fetch('http://smtp:8025/api/v1/'+path)).json();
-        const list=await mail('messages');
-        const message=list.messages.find(m=>m.To.some(t=>t.Address==='fator@example.invalid'));
-        const body=await mail('message/'+message.ID);
-        const link=new URL(body.Text.match(/https:\/\/id\.localhost:8443\/realms\/clubefa\/login-actions\/action-token[^\s]+/)[0]);
-        assert.equal(link.origin,idp);
-        await page.goto(link.href);
+        assert.equal((await context.request.get(base+'/auth/session')).status(),200);
+        assert.ok(!(await context.cookies(base)).some(c=>c.name==='__Host-clubefa'));
+        const fresh=async()=>(await inbox()).filter(m=>!previous.includes(m.ID));
+        await page.waitForTimeout(1000);
+        const first=(await fresh())[0];
+        assert.ok(first);
+        const readLink=async message=>{
+          const body=await mail('message/'+message.ID);
+          const url=new URL(body.Text.match(/https:\/\/id\.localhost:8443\/realms\/clubefa\/login-actions\/action-token[^\s]+/)[0]);
+          assert.equal(url.origin,idp);
+          return url;
+        };
+        const initial=await readLink(first);
+        if(process.argv.includes('--expiry')){
+          const parts=initial.searchParams.get('key').split('.');
+          // Timer only. Acceptance is always decided by Keycloak.
+          const {exp,iat}=JSON.parse(Buffer.from(parts[1],'base64url').toString());
+          console.log('email lifetime seconds',exp-iat);
+          assert.ok(exp>iat && exp-iat<=900);
+          await page.waitForTimeout(Math.max(1,exp*1000-Date.now()+3000));
+          await page.goto(initial.href);
+          assert.equal(new URL(page.url()).origin,idp);
+          assert.ok(!(await context.cookies(base)).some(c=>c.name==='__Host-clubefa'));
+          assert.equal((await (await context.request.get(base+'/auth/session')).json()).authenticated,false);
+          console.log('PASS expired link did not open BFF session');
+          return;
+        }
+        if(process.argv.includes('--resend')){
+          const resend=page.locator('a[href*="login-actions/required-action"]').first();
+          if(await resend.count()){
+            await resend.click();
+            await page.waitForTimeout(1500);
+            console.log('fresh messages after one immediate resend',(await fresh()).length);
+          }else console.log('resend control not located');
+        }
+        consumed=await readLink((await fresh())[0]);
+        await page.goto(consumed.href);
         console.log('PASS SMTP local');
       }
+      if(process.argv.includes('--expiry')||process.argv.includes('--resend'))assert.ok(consumed);
       console.log('PASS TOTP challenge');
     }
     await page.waitForURL(base+'/entrar*');
@@ -199,6 +288,16 @@ async function run(){
     assert.equal(await other.evaluate(()=>fetch('/auth/session').then(r=>r.json()).then(x=>x.authenticated)),false);
     const stale=await context.request.get(base+'/auth/session',{headers:{cookie:cookie.name+'='+cookie.value}});
     assert.equal((await stale.json()).authenticated,false);
+    if(consumed){
+      const isolated=await browser.newContext();
+      try {
+        const replay=await isolated.newPage();
+        await replay.goto(consumed.href);
+        assert.equal((await (await isolated.request.get(base+'/auth/session')).json()).authenticated,false);
+        assert.ok(!(await isolated.cookies(base)).some(c=>c.name==='__Host-clubefa'));
+        console.log('PASS reused mail link did not open another session');
+      }finally{await isolated.close();}
+    }
     console.log('PASS TLS PKCE CSRF themes widths session logout second-tab replay');
   }finally{await browser.close();require('node:fs').rmSync(home,{recursive:true,force:true});}
 }

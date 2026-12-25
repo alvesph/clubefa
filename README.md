@@ -120,7 +120,9 @@ Primeira inicialização em diretório sem .auth-lab e com volumes novos do labo
 bash auth-lab/prepare.sh
 auth_lab run --rm -T provision
 auth_lab build kit browser edge smtp
-auth_lab up -d db edge smtp kit idp
+auth_lab up -d db edge smtp kit
+bash auth-lab/fonts.sh
+auth_lab up -d idp
 auth_lab exec -T kit npm run build -w @clubefa/api
 bash auth-lab/migrate.sh
 auth_lab cp edge:/data/caddy/pki/authorities/local/root.crt .auth-lab/root.crt
@@ -131,12 +133,16 @@ auth_lab up -d api web browser
 Rotina com os volumes existentes
 
 ```bash
-auth_lab up -d db edge smtp kit idp api web browser
+auth_lab up -d db edge smtp kit
+bash auth-lab/fonts.sh
+auth_lab up -d idp api web browser
 auth_lab --profile tools ps
 auth_lab --profile tools stop
 # Para reconstruir e iniciar novamente
 auth_lab build kit browser edge smtp
-auth_lab up -d db edge smtp kit idp api web browser
+auth_lab up -d db edge smtp kit
+bash auth-lab/fonts.sh
+auth_lab up -d idp api web browser
 ```
 
 Preserve os volumes e .auth-lab juntos. O diretório privado inclui segredos e o JSON de importação. Nunca envie esses arquivos, mensagens do Mailpit ou capturas de URLs de callback. Importar somente o certificado público .auth-lab/root.crt em perfil de navegador exclusivo de teste, após comparar a impressão digital com `openssl x509 -in .auth-lab/root.crt -noout -fingerprint -sha256`. Remover a confiança ao terminar. Não ignorar avisos TLS.
@@ -221,4 +227,4 @@ O job de [bootstrap temporário](https://www.keycloak.org/server/bootstrap-admin
 
 - `bash auth-lab/maintenance.sh` verifica políticas. O parâmetro --repair-otp completa a configuração TOTP do volume de teste antigo. Novos volumes recebem o algoritmo diretamente no realm.
 - `bash auth-lab/maintenance.sh --rotate` gera outra chave RS256, preservando a anterior durante a sobreposição. Não repetir sem necessidade. A retirada da chave antiga requer verificar expiração de tokens, caches e sessões.
-- Com o script Chromium já copiado, rode `auth_lab exec -T browser node /tmp/browser.cjs --backchannel`. Ao aparecer READY backchannel, execute `bash auth-lab/maintenance.sh --logout` em outro terminal. O job encerra apenas as sessões da fixture torcedor-lab. Verifique também a entrada deduplicada em auth_session.replay.
+- Com o Chromium preparado e a fixture torcedor-lab sem sessões, rode `bash auth-lab/backchannel.sh`. O ensaio aguarda a revogação no banco antes de consultar a sessão.

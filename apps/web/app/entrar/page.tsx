@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
-import {ThemeToggle,useTheme,Button,Surface,Skeleton,StatusNotice} from '@clubefa/ui-web';
+import {AuthLayout} from './auth-layout';
+import {useTheme,Button,Skeleton,StatusNotice} from '@clubefa/ui-web';
 import './login.css';
 
 export default function Login(){
@@ -26,13 +27,10 @@ export default function Login(){
     return ()=>{window.removeEventListener('focus',load);window.removeEventListener('pageshow',restore);};
   },[]);
   const active=session?.authenticated;
-  return <div className="cf-theme-root auth-screen" data-theme={theme}>
-    <main>
-      <header><strong>ClubeFã</strong><ThemeToggle theme={theme} toggle={toggle}/></header>
-      <Surface>
+  return <AuthLayout theme={theme} toggle={toggle}>
         <p className="auth-label">AMBIENTE DE TESTE</p>
-        <h1>{active?'Sessão ativa':'Entre no ClubeFã'}</h1>
-        <p className="secondary">{active?'Você está usando uma conta fictícia, sem acesso à gestão de clubes.':'Use somente a conta fictícia fornecida para esta validação. O cadastro está desativado.'}</p>
+        <h1>{active?'Sessão ativa':'Acesse sua conta'}</h1>
+        <p className="secondary">{active?'Você está usando uma conta fictícia, sem acesso à gestão de clubes.':'Use a conta fictícia fornecida para o teste. O cadastro está desativado.'}</p>
         {error && <StatusNotice kind="error">{error}</StatusNotice>}
         {message && !error && <StatusNotice kind="success">{message}</StatusNotice>}
         {session?<form action={active?'/auth/logout':'/auth/login'} method="post">
@@ -47,7 +45,5 @@ export default function Login(){
           }}>Verificar sessão</Button>}
           <Button type="submit">{active?'Sair':'Entrar'}</Button>
         </form>:error?<Button onClick={()=>location.reload()}>Tentar novamente</Button>:<Skeleton/>}
-      </Surface>
-    </main>
-  </div>;
+  </AuthLayout>;
 }

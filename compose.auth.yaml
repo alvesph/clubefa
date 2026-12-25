@@ -80,12 +80,13 @@ services:
       KC_LOG_LEVEL: error
       KC_CACHE: local
       JAVA_OPTS_KC_HEAP: -Xms128m -Xmx512m
-    command: [start, --import-realm]
+    command: [start, --import-realm, --spi-theme--cache-themes=false, --spi-theme--cache-templates=false, --spi-theme--static-max-age=-1]
     volumes:
       - ./.auth-lab/import:/opt/keycloak/data/import:ro
       - ./auth-lab/password-blacklists:/opt/keycloak/data/password-blacklists:ro
       - ./auth-lab/theme/clubefa:/opt/keycloak/themes/clubefa:ro
       - ./packages/tokens/theme.css:/opt/keycloak/themes/clubefa/login/resources/css/tokens.css:ro
+      - ./.auth-lab/fonts:/opt/keycloak/themes/clubefa/login/resources/fonts:ro
     depends_on:
       db:
         condition: service_healthy

@@ -65,6 +65,26 @@ async function run(){
         }
       } finally {await request(item,'DELETE');}
     }
+    if(process.argv.includes('--inspect-admin')){
+      const admins=await request('/admin/realms/master/roles/admin/users');
+      const humans=admins.filter(u=>u.enabled && !u.serviceAccountClientId && !u.username.startsWith('service-account-'));
+      let enrolled=0;
+      for(const u of humans){
+        const factors=await request('/admin/realms/master/users/'+u.id+'/credentials');
+        if(factors.some(c=>c.type==='otp'))enrolled++;
+      }
+      console.log('master direct nominal admins / OTP enrolled',humans.length,enrolled);
+    }
+    if(process.argv.includes('--verify-lab')){
+      const path=realm+'/users/ba9b1da4-ff85-46e5-950e-33dca367a413';
+      const fixture=await request(path);
+      assert.equal(fixture.username,'fator-lab');
+      assert.equal(fixture.email,'fator@example.invalid');
+      assert.equal((await request(path+'/sessions')).length,0);
+      await request(path,'PUT',{emailVerified:false});
+      assert.equal((await request(path)).emailVerified,false);
+      console.log('PASS verification pending for synthetic account');
+    }
     if(process.argv.includes('--rotate')){
       const before=await request(realm+'/keys');
       const providers=await request(realm+'/components?type=org.keycloak.keys.KeyProvider');
@@ -77,6 +97,30 @@ async function run(){
       assert.ok(before.active.RS256 && after.active.RS256 && before.active.RS256!==after.active.RS256);
       assert.ok(after.keys.some(k=>k.kid===before.active.RS256));
       console.log('PASS RS256 rotated with overlap');
+    }
+    if(process.argv.includes('--retire-probe')){
+      // Publish a passive test key. No active key or outstanding token is retired.
+      const name='lab-passive-'+require('node:crypto').randomUUID();
+      const endpoint=realm+'/components';
+      const current=(await request(realm+'/keys')).active.RS256;
+      const jwks=()=>request('/realms/clubefa/protocol/openid-connect/certs');
+      await request(endpoint,'POST',{name,parentId:settings.id,providerId:'rsa-generated',
+        providerType:'org.keycloak.keys.KeyProvider',config:{priority:['0'],enabled:['true'],
+          active:['false'],algorithm:['RS256'],keySize:['3072']}});
+      const list=await request(endpoint+'?type=org.keycloak.keys.KeyProvider');
+      const probe=list.find(p=>p.name===name);
+      assert.ok(probe && probe.config.active[0]==='false');
+      const entry=endpoint+'/'+probe.id;
+      const state=await request(realm+'/keys');
+      const key=state.keys.find(k=>k.providerId===probe.id);
+      try {
+        assert.ok(key && key.kid!==current && (await jwks()).keys.some(k=>k.kid===key.kid));
+      } finally {
+        await request(entry,'PUT',{...probe,config:{...probe.config,enabled:['false']}});
+      }
+      assert.ok(!(await jwks()).keys.some(k=>k.kid===key.kid));
+      assert.equal((await request(realm+'/keys')).active.RS256,current);
+      console.log('PASS passive RSA probe retired from real JWKS');
     }
     if(process.argv.includes('--logout')){
       const user='ba9b1da4-ff85-46e5-950e-33dca367a411';
