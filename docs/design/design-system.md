@@ -142,3 +142,15 @@ Venues e FanJourney reutilizam Card, Button/Toggle (Já estive aqui, Estive nest
 
 ## Placeholder de identidade
 Usar ícone neutro e nome textual quando escudo/fotografia oficial não tiver licença aprovada. Jamais desenhar imitação ou indicar selo oficial. Ver [direitos de mídia](../product/media-rights-and-catalog.md).
+
+## Autenticação — revisão visual (referência PH, 25/12/2026)
+Direção aprovada para documentação: adaptar a composição da referência Login & Sign Up UI/UX enviada por PH, sem copiar sua identidade visual. A referência apresenta dois cards independentes, ícone de identidade, títulos, campos com labels e ícones, CTA destacado, separador de login social e links recíprocos. Não reproduzir gradiente azul/rosa, sombras fortes, ícone genérico de usuário como marca ou cores externas. A imagem externa não será versionada sem autorização de uso verificável.
+
+- Marca global ClubeFã, Inter/Lucide, tokens semânticos existentes, Light/Dracula, Surface/Card, Input, Button e Divider. Hierarquia clara, espaçamento consistente e CTA principal único por tela. Texto acolhedor, curto e localizado; exemplos candidatos: “Bem-vindo de volta!” e “Faça parte da torcida!”.
+- Login e cadastro em rotas/estados separados, não dois formulários simultâneos. Card centralizado no desktop, composição fluida no mobile, sem navegação de clube antes da autenticação. Sem fundo decorativo ou novo tema.
+- Login: e-mail, senha, mostrar/ocultar senha acessível, recuperação de senha e link para cadastro. Cadastro curto: nome, e-mail, senha, requisitos conforme política vigente, termos/privacidade conforme fluxo aprovado e link para login. Preservar confirmação de e-mail, MFA, recuperação, logout e política de sessão existentes; não alterar regras de segurança nem papéis.
+- Login social Google/Facebook aparece na referência, mas não constitui aprovação de integração. Não renderizar botões inoperantes; avaliar provedores separadamente com ADR, segurança e privacidade. Keycloak/OIDC e sessão server-side do ADR 0018 permanecem; adaptar a superfície de autenticação autorizada, sem capturar credenciais em novo formulário fora do fluxo aprovado.
+- Estados: foco, preenchimento automático e password managers, erro acessível sem enumeração de contas, loading, indisponibilidade, verificação pendente e MFA conforme contratos vigentes. Não registrar senha, tokens ou PII em telemetria.
+- Aceite futuro: revisar stories Light/Dracula, 320/390/768/1440 px, zoom 200%, teclado, leitor de tela, contraste WCAG 2.2 AA e regressões de login/cadastro/recuperação/MFA/logout/sessão conforme funcionalidades existentes. Sem novos tokens ou dependências sem revisão.
+
+Classificação: refinamento visual da fase de identidade, após gate vigente e autorização de implementação; não reabrir ou alterar critérios de segurança de P03-004. Esta especificação não autoriza código, merge ou deploy.
