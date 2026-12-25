@@ -94,3 +94,9 @@ Preservar fases, IDs, gates e tarefa ativa. Na fase 3, avaliar impacto e propor 
 | Pós-MVP | Espanhol, outros idiomas e eventual tradução de conteúdo | Priorização, privacidade, qualidade e custo; operação internacional exige gate comercial/legal próprio |
 
 Nome provisório não bloqueia desenvolvimento interno. Nenhum registro, integração externa ou implementação autorizados por esta atualização. Ver [especificação](../product/brand-and-internationalization.md).
+
+## Retro Sports Editorial — aprovado por PH em 25/12/2026
+Refinamento transversal do Design System: Light — Paper e Dark — Dracula Vintage. Após o gate de autenticação vigente, propor fatia de migração de tokens e revisão Storybook antes das novas telas, coordenada com refinamento de login (PR #17) e i18n. Preservar IDs, gates e tarefas em andamento; não iniciar código sem autorização. Aceite: contraste, estados, responsividade, temas, identidade de clubes, acessibilidade, regressão de auth e revisão visual por PH. Ver [Design System](../design/design-system.md) e [tokens candidatos](../design/tokens.proposed.json).
+
+## Identidade contextual e loading esportivo (25/12/2026)
+Incluir na fatia transversal Retro Sports Editorial, sem alterar gates: ClubIdentityStrip e carregamento esportivo contextual; validar stories, fallback, contraste, reduced motion, desempenho e navegação global/clube. Sem implementação antecipada.
