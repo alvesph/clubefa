@@ -14,10 +14,11 @@ async function run(){
   const result=await token();
   if(!result.ok)throw Error('bootstrap '+result.status);
   const {access_token}=await result.json();
-  async function request(path,method='GET',payload){
+  async function request(path,method='GET',payload,expected){
     const res=await fetch(origin+path,{method,redirect:'error',signal:AbortSignal.timeout(8000),
       headers:{Authorization:'Bearer '+access_token,'Content-Type':'application/json'},
       body:payload?JSON.stringify(payload):undefined});
+    if(expected){assert.equal(res.status,expected);return;}
     if(!res.ok)throw Error('admin '+res.status+' '+method+' '+path.split('/')[4]);
     if(method==='GET')return res.json();
   }
@@ -26,10 +27,44 @@ async function run(){
   assert.equal(clients[0].clientId,client);
   try {
     if(process.argv.includes('--repair-otp'))await request(realm,'PUT',{otpPolicyType:'totp',otpPolicyAlgorithm:'HmacSHA1',otpPolicyDigits:6,otpPolicyPeriod:30,otpPolicyLookAheadWindow:1,otpPolicyInitialCounter:0});
+    const policy=require('./policy.cjs');
+    if(process.argv.includes('--policy')){
+      const prior=await request(realm);
+      if(prior.passwordPolicy && prior.passwordPolicy!==policy.passwordPolicy)throw Error('policy drift');
+      await request(realm,'PUT',policy);
+    }
     const settings=await request(realm);
     assert.ok(settings.bruteForceProtected && settings.failureFactor===5 && settings.waitIncrementSeconds>=60);
     assert.ok(!settings.registrationAllowed && !settings.resetPasswordAllowed);
     console.log('PASS brute-force policy, reset and signup disabled');
+    if(process.argv.includes('--policy')){
+      assert.ok(settings.verifyEmail && settings.actionTokenGeneratedByUserLifespan===900);
+      for(const rule of policy.passwordPolicy.split(' and '))assert.ok(settings.passwordPolicy.includes(rule.split('(')[0]));
+      const username='policy-'+require('node:crypto').randomBytes(10).toString('hex');
+      const email=username+'@example.invalid';
+      const firstName='Nome sintético longo';
+      const path=realm+'/users';
+      await request(path,'POST',{username,email,firstName,lastName:'Teste',enabled:false});
+      const [fixture]=await request(path+'?exact=true&username='+username);
+      assert.ok(fixture && !fixture.enabled && fixture.username===username);
+      const item=path+'/'+fixture.id;
+      try {
+        const phrase=n=>require('node:crypto').randomBytes(n).toString('hex').slice(0,n);
+        for(const [label,value,expected] of [
+          ['14',phrase(14),400],['15',phrase(15),204],['128',phrase(128),204],['129',phrase(129),400],
+          ['unicode','á ç '+phrase(18),204],['blocklist','Exemplo bloqueado fictício',400],
+          ['username',username,400],['email',email,400],['firstName',firstName,400]
+        ]){
+          try {
+            await request(item+'/reset-password','PUT',{type:'password',value,temporary:false},expected);
+            console.log('PASS policy '+label);
+          }catch(error){
+            console.log('FAIL policy '+label);
+            throw error;
+          }
+        }
+      } finally {await request(item,'DELETE');}
+    }
     if(process.argv.includes('--rotate')){
       const before=await request(realm+'/keys');
       const providers=await request(realm+'/components?type=org.keycloak.keys.KeyProvider');

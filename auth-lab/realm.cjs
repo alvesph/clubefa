@@ -6,7 +6,7 @@ const origin='https://app.localhost:8443';
 const realm={
   realm:'clubefa',enabled:true,displayName:'ClubeFã',sslRequired:'all',
   loginTheme:'clubefa',internationalizationEnabled:true,supportedLocales:['pt-BR'],defaultLocale:'pt-BR',
-  registrationAllowed:false,resetPasswordAllowed:false,verifyEmail:true,editUsernameAllowed:false,
+  ...require('./policy.cjs'),editUsernameAllowed:false,
   rememberMe:false,bruteForceProtected:true,failureFactor:5,waitIncrementSeconds:60,maxFailureWaitSeconds:900,
   accessTokenLifespan:300,ssoSessionIdleTimeout:1800,ssoSessionMaxLifespan:43200,
   clientSessionIdleTimeout:1800,clientSessionMaxLifespan:43200,revokeRefreshToken:true,refreshTokenMaxReuse:0,

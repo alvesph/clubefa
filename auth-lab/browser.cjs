@@ -182,15 +182,16 @@ async function run(){
       console.log('PASS after access token expiry');
     }
     if(process.argv.includes('--backchannel')){
+      await page.close();await other.close();
       console.log('READY backchannel');
-      for(let i=0;i<180;i++){
-        await page.waitForTimeout(2000);
-        const response=await context.request.get(base+'/auth/session');
-        if(response.ok() && (await response.json()).authenticated===false){
-          console.log('PASS old cookie rejected');return;
-        }
-      }
-      throw Error('logout_timeout');
+      const input=require('node:readline').createInterface({input:process.stdin})[Symbol.asyncIterator]();
+      assert.equal((await input.next()).value,'check');
+      process.stdin.destroy();
+      const response=await context.request.get(base+'/auth/session',{headers:{cookie:cookie.name+'='+cookie.value}});
+      assert.equal(response.status(),200);
+      assert.equal((await response.json()).authenticated,false);
+      console.log('PASS old cookie rejected');
+      return;
     }
     stage='logout';
     await page.getByRole('button',{name:'Sair'}).click();

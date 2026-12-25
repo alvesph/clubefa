@@ -44,7 +44,7 @@ services:
     profiles: [setup]
     user: "1000:1000"
     network_mode: none
-    volumes: [./.auth-lab:/out, ./auth-lab/realm.cjs:/realm.cjs:ro]
+    volumes: [./.auth-lab:/out, ./auth-lab/realm.cjs:/realm.cjs:ro, ./auth-lab/policy.cjs:/policy.cjs:ro]
     environment:
       CLIENT_SECRET: ${CLIENT_SECRET:?}
     command: [node,/realm.cjs]
@@ -83,6 +83,7 @@ services:
     command: [start, --import-realm]
     volumes:
       - ./.auth-lab/import:/opt/keycloak/data/import:ro
+      - ./auth-lab/password-blacklists:/opt/keycloak/data/password-blacklists:ro
       - ./auth-lab/theme/clubefa:/opt/keycloak/themes/clubefa:ro
       - ./packages/tokens/theme.css:/opt/keycloak/themes/clubefa/login/resources/css/tokens.css:ro
     depends_on:
