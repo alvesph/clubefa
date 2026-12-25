@@ -1,0 +1,47 @@
+{
+  admin off
+  auto_https disable_redirects
+  log {
+    level ERROR
+    output discard
+  }
+}
+https://app.localhost:8443 {
+  tls internal
+  header {
+    Referrer-Policy same-origin
+    X-Content-Type-Options nosniff
+    X-Frame-Options DENY
+  }
+  route {
+    redir / /entrar 302
+    respond /auth/backchannel-logout* 404
+    handle_path /auth/* {
+      rewrite * /api/v1/auth{path}
+      reverse_proxy api:3001
+    }
+    handle /api/v1/health/* {
+      reverse_proxy api:3001
+    }
+    handle {
+      reverse_proxy web:3000 {
+        header_up -Cookie
+      }
+    }
+  }
+}
+https://id.localhost:8443 {
+  tls internal
+  @login path /realms/clubefa/protocol/openid-connect/auth /realms/clubefa/login-actions/authenticate /realms/clubefa/login-actions/restart /realms/clubefa/login-actions/required-action /realms/clubefa/login-actions/action-token /resources/*
+  handle @login {
+    reverse_proxy idp:8080
+  }
+  @server {
+    method GET POST
+    path /realms/clubefa/.well-known/openid-configuration /realms/clubefa/protocol/openid-connect/certs /realms/clubefa/protocol/openid-connect/token /realms/clubefa/protocol/openid-connect/token/introspect /realms/clubefa/protocol/openid-connect/logout
+  }
+  handle @server {
+    reverse_proxy idp:8080
+  }
+  respond 404
+}

@@ -1,0 +1,108 @@
+services:
+  kit:
+    build:
+      context: .
+      dockerfile: auth-lab/Dockerfile
+    image: cf-p004-workspace
+    profiles: [tools]
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"
+      STORYBOOK_DISABLE_TELEMETRY: "1"
+    command: [sleep, infinity]
+  browser:
+    image: mcr.microsoft.com/playwright:v1.62.1-noble
+    profiles: [tools]
+    volumes:
+      - ./.auth-lab/acesso.txt:/run/acesso.txt:ro
+      - ./.auth-lab/fator.json:/run/fator.json:ro
+      - ./.auth-lab/root.crt:/run/root.crt:ro
+    environment:
+      NODE_EXTRA_CA_CERTS: /run/root.crt
+    command: [sleep, infinity]
+  api:
+    image: cf-p004-workspace
+    command: [sh,-ec,"npm run build -w @clubefa/api && npm run start -w @clubefa/api"]
+    volumes: [./.auth-lab/root.crt:/run/root.crt:ro]
+    environment:
+      NODE_EXTRA_CA_CERTS: /run/root.crt
+      DATABASE_URL: postgresql://clubefa_runtime:${RUNTIME_PASSWORD:?}@db/lab
+      SESSION_DATABASE_URL: postgresql://clubefa_bff:${SESSION_PASSWORD:?}@db/lab
+      CLIENT_SECRET: ${CLIENT_SECRET:?}
+      VAULT_KEY: ${VAULT_KEY:?}
+      OTEL_SDK_DISABLED: "true"
+  web:
+    image: cf-p004-workspace
+    command: [sh,-ec,"npm run build -w @clubefa/web && npm run start -w @clubefa/web"]
+    environment:
+      API_INTERNAL_URL: http://api:3001
+      NEXT_TELEMETRY_DISABLED: "1"
+      OTEL_SDK_DISABLED: "true"
+  provision:
+    image: node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
+    profiles: [setup]
+    user: "1000:1000"
+    network_mode: none
+    volumes: [./.auth-lab:/out, ./auth-lab/realm.cjs:/realm.cjs:ro]
+    environment:
+      CLIENT_SECRET: ${CLIENT_SECRET:?}
+    command: [node,/realm.cjs]
+  db:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_DB: lab
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+      RUNTIME_PASSWORD: ${RUNTIME_PASSWORD:?}
+      MIGRATION_PASSWORD: ${MIGRATION_PASSWORD:?}
+      SESSION_PASSWORD: ${SESSION_PASSWORD:?}
+      KC_PASSWORD: ${KC_PASSWORD:?}
+    volumes:
+      - pg3:/var/lib/postgresql/data
+      - ./scripts/init-identity.sh:/docker-entrypoint-initdb.d/10-identity.sh:ro
+      - ./auth-lab/init.sh:/docker-entrypoint-initdb.d/20-lab.sh:ro
+    healthcheck:
+      test: ["CMD","pg_isready","-h","127.0.0.1","-U","lab"]
+      interval: 3s
+      retries: 40
+  idp:
+    image: quay.io/keycloak/keycloak:26.8.4@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db:5432/clubefa_keycloak
+      KC_DB_SCHEMA: keycloak
+      KC_DB_USERNAME: clubefa_keycloak
+      KC_DB_PASSWORD: ${KC_PASSWORD:?}
+      KC_HOSTNAME: https://id.localhost:8443
+      KC_HTTP_ENABLED: "true"
+      KC_PROXY_HEADERS: xforwarded
+      KC_LOG_LEVEL: error
+      KC_CACHE: local
+      JAVA_OPTS_KC_HEAP: -Xms128m -Xmx512m
+    command: [start, --import-realm]
+    volumes:
+      - ./.auth-lab/import:/opt/keycloak/data/import:ro
+      - ./auth-lab/theme/clubefa:/opt/keycloak/themes/clubefa:ro
+    depends_on:
+      db:
+        condition: service_healthy
+  edge:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    ports: ["127.0.0.1:8443:8443"]
+    volumes: [./auth-lab/Caddyfile:/etc/caddy/Caddyfile:ro, ca:/data]
+    networks:
+      default:
+        aliases: [app.localhost,id.localhost]
+      loop: {}
+  smtp:
+    image: axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    ports: ["127.0.0.1:8025:8025"]
+    environment:
+      MP_QUIET: "true"
+    networks: [default, loop]
+networks:
+  default:
+    internal: true
+  loop: {}
+volumes:
+  pg3:
+  ca:

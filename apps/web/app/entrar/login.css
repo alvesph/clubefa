@@ -1,0 +1,8 @@
+.auth-screen{background:var(--background);color:var(--text);min-height:100dvh;padding-block:clamp(1rem,8vh,7rem)}
+.auth-screen main{max-width:34rem;padding:clamp(1rem,4vw,2rem)}
+.auth-screen header strong{font-size:1.6rem;color:var(--accent);letter-spacing:-.04em}
+.auth-screen h1{font-size:clamp(1.75rem,5vw,2.3rem);line-height:1.18;overflow-wrap:anywhere}
+.auth-screen section{padding:clamp(1.25rem,5vw,2.5rem);border-top:4px solid var(--accent)}
+.auth-label{font-size:.8rem;color:var(--accent);letter-spacing:.12em;font-weight:700}
+.auth-screen form{display:grid;gap:1rem;margin-top:2rem}
+.auth-screen button{white-space:normal;min-height:44px}

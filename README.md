@@ -74,7 +74,7 @@ O script exige o Build ID P02 `61783a175a62f35220fe`. Também aceita a imagem AP
 2. Em diretório restrito com `umask 077`, execute `pg_dump -Fc -U "$POSTGRES_USER" -d "$POSTGRES_DB" > p02.dump` na origem. Gere `sha256sum p02.dump > p02.sha256` e valide `pg_restore --list p02.dump`. Proteja e retenha uma cópia cifrada fora do host junto do checksum confiável. Não publique dumps ou senhas.
 3. Prepare cluster PostgreSQL 17 separado, volume novo, mesmo banco vazio e owners equivalentes, sem inicializador P03. Confirme o destino em cada conexão. Confira `sha256sum -c p02.sha256` e execute no destino `pg_restore --exit-on-error --single-transaction -U "$POSTGRES_USER" -d "$POSTGRES_DB" p02.dump`. Reconcilie os dados com a origem antes de continuar.
 4. Exporte senhas distintas e aleatórias no shell restrito. No container PostgreSQL restaurado com POSTGRES_USER, POSTGRES_DB e POSTGRES_PASSWORD configurados, execute uma única vez a partir do host `docker exec -i -e RUNTIME_PASSWORD -e MIGRATION_PASSWORD "$DESTINO" bash -s < scripts/init-identity.sh`. O entrypoint não repete essa etapa em volume existente. Revise os grants. Antes da migration, a API P03 com clubefa_runtime deve responder live 200 e ready 503.
-5. Na rede isolada do destino, forneça a URL do migrator apontando para a cópia somente ao job `docker run --rm --network "$REDE" -e MIGRATION_DATABASE_URL "$IMAGEM_API" npm run db:migrate -w @clubefa/api`. Remova as variáveis sensíveis do shell. Confira duas entradas (identity e clubs) em drizzle.__drizzle_migrations com o migrator, live e ready 200 com o runtime e reconciliação após reinício. Só direcione tráfego após aceite e sem divergências.
+5. Na rede isolada do destino, forneça a URL do migrator apontando para a cópia somente ao job `docker run --rm --network "$REDE" -e MIGRATION_DATABASE_URL "$IMAGEM_API" npm run db:migrate -w @clubefa/api`. Remova as variáveis sensíveis do shell. Confira três entradas (identity, clubs e auth) em drizzle.__drizzle_migrations com o migrator, live e ready 200 com o runtime e reconciliação após reinício. Só direcione tráfego após aceite e sem divergências.
 
 **Rollback** — mantenha gravações suspensas. Em caso de falha, isole a cópia P03 e preserve seu histórico. Retome a origem intacta com imagem e configuração P02 ou repita o passo 3 em outro volume limpo e conecte a API P02 à restauração. Exija live e ready 200 e repita a reconciliação antes de liberar tráfego. Se houve escritas após a troca, preserve também o estado novo e interrompa o retorno até reconciliar os deltas com aprovação. Não apague volumes, tabelas ou histórico de migrations.
 
@@ -103,3 +103,67 @@ O executor usa BEGIN e set_config local parametrizado para ator, tenant e ação
 Execute bash scripts/test-compose.sh. O diretório tests/tenancy fica fora da imagem e é montado somente para testes. A tabela de prova, as permissões CRUD e os atores sintéticos existem apenas no projeto descartável. A prova usa ENABLE e FORCE, políticas por comando e chaves compostas. Uma escrita que também consulta linhas precisa da política de SELECT para localizar as linhas do próprio escopo. A abrangência de leitura e escrita será definida por recurso quando houver tabelas privadas reais. Para cada nova tabela privada, revisar explicitamente grants, políticas, constraints, joins, erros e testes de isolamento antes de permitir uso.
 
 Para retornar à P03-002 basta restaurar a imagem anterior e conferir health e dados. Não há SQL a desfazer. Não usar o volume de desenvolvimento para ensaios.
+
+## P03-004 · Laboratório local de autenticação
+
+Use somente fixtures locais. O projeto `cf-p004-lab` usa seu próprio PostgreSQL e a autoridade certificadora local do Caddy. Não use o arquivo .env de desenvolvimento. Os comandos abaixo pressupõem Bash, Docker Compose e UID 1000. Em uma nova sessão de terminal defina a função novamente.
+
+```bash
+auth_lab() {
+  docker compose --env-file .auth-lab/compose.env -p cf-p004-lab -f compose.auth.yaml "$@"
+}
+```
+
+Primeira inicialização em diretório sem .auth-lab e com volumes novos do laboratório, exclusivamente. O provisionamento falha se os arquivos já existirem. A importação do Keycloak ignora um realm existente. Alterar o JSON não atualiza um realm já importado.
+
+```bash
+bash auth-lab/prepare.sh
+auth_lab run --rm -T provision
+auth_lab build kit
+auth_lab up -d db edge smtp kit idp
+auth_lab exec -T kit npm run build -w @clubefa/api
+bash auth-lab/migrate.sh
+auth_lab cp edge:/data/caddy/pki/authorities/local/root.crt .auth-lab/root.crt
+chmod 600 .auth-lab/root.crt
+auth_lab up -d api web browser
+```
+
+Rotina com os volumes existentes
+
+```bash
+auth_lab up -d db edge smtp kit idp api web browser
+auth_lab --profile tools ps
+auth_lab --profile tools stop
+# Para reconstruir e iniciar novamente
+auth_lab build kit
+auth_lab up -d db edge smtp kit idp api web browser
+```
+
+Preserve os volumes e .auth-lab juntos. O diretório privado inclui segredos e o JSON de importação. Nunca envie esses arquivos, mensagens do Mailpit ou capturas de URLs de callback. Importar somente o certificado público .auth-lab/root.crt em perfil de navegador exclusivo de teste, após comparar a impressão digital com `openssl x509 -in .auth-lab/root.crt -noout -fingerprint -sha256`. Remover a confiança ao terminar. Não ignorar avisos TLS.
+
+### Validação por PH
+
+1. Abra https://app.localhost:8443/entrar e use as duas linhas de .auth-lab/acesso.txt como usuário e senha. Mailpit fica em http://127.0.0.1:8025. O login do provedor usa https://id.localhost:8443 e segue a preferência de cores do sistema. A alternância Light/Dracula da aplicação é local à aplicação.
+2. Confira os dois temas, zoom de 200%, largura de 320 px, foco visível, Tab, Shift+Tab e Enter. Com NVDA no Windows, use H para títulos, F para campos e B para botões. Verifique nomes, ordem, erro e anúncio da confirmação de sessão.
+3. Abra duas abas. Verifique a sessão, saia em uma aba e retorne à outra. Recarregar não deve recuperar a sessão. Verifique também o aviso em /entrar?erro=acesso.
+
+### Verificações reproduzíveis
+
+Aguarde a disponibilidade de web, API e IdP. Copie o Playwright do kit sempre que recriar o navegador. O primeiro login com --otp verifica o e-mail via Mailpit. Execuções posteriores usam a conta já verificada. Execute os ensaios de falha sem outros usuários no laboratório.
+
+```bash
+auth_lab exec -T kit tar cf - node_modules/playwright node_modules/playwright-core | auth_lab exec -T browser tar -C /tmp -xf -
+auth_lab cp auth-lab/browser.cjs browser:/tmp/browser.cjs
+auth_lab exec -T browser node /tmp/browser.cjs
+auth_lab exec -T browser node /tmp/browser.cjs --otp
+auth_lab exec -T browser node /tmp/browser.cjs --negative
+auth_lab exec -T browser node /tmp/browser.cjs --refresh
+bash auth-lab/faults.sh
+bash auth-lab/restore-test.sh
+```
+
+A política de tenant recebe um resolvedor por requisição que consulta a sessão no servidor a cada avaliação. Não há vínculos ou grants de gestão. Apenas a sessão normal está habilitada. O desafio TOTP sintético não estabelece recência do fator para step-up. Recuperação, cadastro e administração pública permanecem bloqueados. Limites BFF por endereço são compartilhados no loopback. O IdP possui proteção contra força bruta. Não há garantia de limitação equivalente em todas as rotas diretas.
+
+### Atualização e retorno
+
+Antes de trocar imagens confira digests e advisories, restaure os dois bancos em isolamento e teste o novo realm em volume novo. O ensaio de restore cria cópias sem acesso público, revoga sessões na cópia de domínio e fecha ambas para conexões. Não aponta serviços para as cópias. Nunca reabrir um backup com sessões antigas. Antes de restaurar serviço, invalidar também sessões no IdP, rotacionar segredos e exigir novo login. Para voltar à base anterior, parar o laboratório, manter os volumes isolados e usar a imagem anterior sem SESSION_DATABASE_URL. A migration 0002 é aditiva. Não executar downgrade de Keycloak no banco atualizado nem remover tabelas.
