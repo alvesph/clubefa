@@ -1,3 +1,4 @@
+import { authenticatedActor } from '../auth/auth.module.js';
 import { Injectable, Module } from '@nestjs/common';
 import { DatabaseModule, RuntimePool } from '../database.module.js';
 import { TenantPolicy, type Action } from './internal/policy.js';
@@ -16,7 +17,7 @@ export class TenantTransactions {
   constructor(pool: RuntimePool) {
     // No injectable authority, permission matrix or repository factory.
     const policy = new TenantPolicy({
-      authenticatedActor: async () => null,
+      authenticatedActor,
       effectiveBinding: async () => null,
     }, new Map());
     this.#runner = new TransactionRunner(pool, policy, ({ tenantId, action }) => ({ tenantId, action }));

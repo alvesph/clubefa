@@ -1,12 +1,12 @@
 'use client';
 import {useState} from 'react';
-import {Button, Surface, StatusNotice, Skeleton, EmptyState, TextField} from '@clubefa/ui-web';
+import {ThemeToggle,useTheme,Button, Surface, StatusNotice, Skeleton, EmptyState, TextField} from '@clubefa/ui-web';
 export function FoundationView({apiStatus}:{apiStatus:'ok'|'unavailable'}) {
-  const [dark,setDark]=useState(false);
+  const {theme,toggle}=useTheme();
   const [loading,setLoading]=useState(false);
-  return <div data-theme={dark?'dark':'light'} style={{minHeight:'100vh',background:'var(--background)',color:'var(--text)'}}>
+  return <div className="cf-theme-root" data-theme={theme} style={{minHeight:'100vh',background:'var(--background)',color:'var(--text)'}}>
     <main>
-      <header><strong>ClubeFã</strong><Button variant="secondary" onClick={()=>setDark(!dark)}>{dark?'Tema claro':'Tema Dracula'}</Button></header>
+      <header><strong>ClubeFã</strong><ThemeToggle theme={theme} toggle={toggle}/></header>
       <h1>Web Foundation</h1><p className="secondary">Ambiente de validação dos componentes e da infraestrutura.</p>
       <div className="foundation-grid">
         <Surface><h2>Conexão com a API</h2><StatusNotice kind={apiStatus==='ok'?'success':'error'}>{apiStatus==='ok'?'API e banco disponíveis':'API ou banco indisponível'}</StatusNotice></Surface>

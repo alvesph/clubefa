@@ -15,6 +15,13 @@
       "when": 1798043987268,
       "tag": "0001_clubs",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798118884408,
+      "tag": "0002_auth",
+      "breakpoints": true
     }
   ]
 }
