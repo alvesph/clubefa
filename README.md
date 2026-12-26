@@ -168,7 +168,14 @@ bash auth-lab/faults.sh
 bash auth-lab/restore-test.sh
 ```
 
-Veja o [registro de pendências da P03-004](auth-lab/PENDENCIAS.md). A política de tenant recebe um resolvedor por requisição que consulta a sessão no servidor a cada avaliação. Não há vínculos ou grants de gestão. Apenas a sessão normal está habilitada. Por decisão de 25/12/2026, o TOTP permanece somente como fator de login normal nesta fase; o step-up privilegiado fica diferido até haver uma prova futura vinculada à operação e à sessão. O desafio TOTP sintético não estabelece recência do fator. Recuperação por senha, MFA ou conta permanece desabilitada até existir processo aprovado e executável. Também não será nomeado custodiante nominal: o console público permanece fechado e o bootstrap administrativo será temporário e local. A política nativa de senha permanece sem extensão; a lacuna de bloqueio por primeiro nome fica documentada e impede uso com dados reais. As imagens atuais permanecem isoladas em loopback, sem troca/rebuild nesta fase. O aceite visual básico foi aprovado por PH em 25/12/2026; zoom nativo completo e NVDA continuam como validações separadas. Cadastro permanece bloqueado. Limites BFF por endereço são compartilhados no loopback. O IdP possui proteção contra força bruta. Não há garantia de limitação equivalente em todas as rotas diretas.
+Veja o [registro de pendências da P03-004](auth-lab/PENDENCIAS.md). **A P03-004 não está concluída.**
+
+- **Sessão e autorização:** o resolvedor de tenant consulta a sessão a cada avaliação. Não há vínculos nem grants de gestão; somente a sessão normal está habilitada. Cadastro permanece bloqueado.
+- **MFA e recuperação:** TOTP é apenas fator de login normal. Step-up privilegiado foi adiado, não corrigido; recuperação de senha, MFA ou conta permanece desabilitada até existir processo aprovado e executável.
+- **Administração:** não há custodiante nomeado. O console público permanece fechado; bootstrap administrativo é temporário e local.
+- **Senhas e imagens:** a política nativa permanece sem extensão. A lacuna de bloqueio por primeiro nome não foi corrigida e impede uso com dados reais. Imagens atuais ficam isoladas em loopback, sem troca ou rebuild nesta fase.
+- **Abuso:** o IdP possui proteção contra força bruta e os limites BFF por endereço são compartilhados no loopback; não há garantia equivalente em todas as rotas diretas. A equivalência temporal não foi comprovada e permanece risco residual.
+- **Aceite visual e bloqueios:** a revisão básica foi aprovada por PH em 25/12/2026; NVDA e zoom nativo continuam pendentes e impedem fechar A11. A13 aguarda confirmação externa do GitGuardian; A14 continua com a lacuna de política de senha não corrigida.
 
 ### Atualização e retorno
 
