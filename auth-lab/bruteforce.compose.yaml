@@ -1,0 +1,4 @@
+services:
+  maintenance:
+    volumes:
+      - "./.auth-lab/bruteforce.json:/tmp/bruteforce.json"

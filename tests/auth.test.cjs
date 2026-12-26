@@ -55,3 +55,41 @@ test('logout assinado exige evento, emissor, audiência, sessão e chave vigente
   await assert.rejects(provider.logoutClaims(old));
   assert.equal((await provider.logoutClaims(current)).sid,claims.sid);
 });
+
+test('logout rejects a retired JWKS key after the remote cache expires',async()=>{
+  const {createServer}=require('node:http');
+  const {generateKeyPair,exportJWK,createRemoteJWKSet,SignJWT}=require('jose');
+  const {issuer,clientId}=require('../apps/api/dist/auth/security.js');
+  const pairs=await Promise.all([generateKeyPair('RS256'),generateKeyPair('RS256')]);
+  const keys=await Promise.all(pairs.map(async(pair,i)=>({...await exportJWK(pair.publicKey),kid:String(i),alg:'RS256',use:'sig'})));
+  let published=[keys[0]];
+  const server=createServer((_req,res)=>{
+    res.writeHead(200,{'content-type':'application/jwk-set+json'});
+    res.end(JSON.stringify({keys:published}));
+  });
+  await new Promise((resolve,reject)=>{
+    server.once('error',reject);
+    server.listen(0,'127.0.0.1',resolve);
+  });
+  const provider=new Provider();
+  provider.keys=createRemoteJWKSet(new URL(`http://127.0.0.1:${server.address().port}/jwks`));
+  const claims={sid:'synthetic-session',sub:'synthetic-account',jti:'synthetic-logout',
+    events:{'http://schemas.openid.net/event/backchannel-logout':{}}};
+  const sign=i=>new SignJWT(claims).setProtectedHeader({alg:'RS256',kid:String(i)})
+    .setIssuer(issuer).setAudience(clientId).setIssuedAt().setExpirationTime('1h').sign(pairs[i].privateKey);
+  const old=await sign(0),current=await sign(1);
+  const realNow=Date.now;
+  let now=realNow();
+  try{
+    Date.now=()=>now;
+    assert.equal((await provider.logoutClaims(old)).sid,claims.sid);
+    published=[keys[1]];
+    assert.equal((await provider.logoutClaims(old)).sid,claims.sid);
+    now+=600001;
+    await assert.rejects(provider.logoutClaims(old));
+    assert.equal((await provider.logoutClaims(current)).sid,claims.sid);
+  }finally{
+    Date.now=realNow;
+    await new Promise((resolve,reject)=>server.close(error=>error?reject(error):resolve()));
+  }
+});

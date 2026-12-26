@@ -2,7 +2,19 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 umask 077
-lab(){ docker compose --env-file .auth-lab/compose.env -p cf-p004-lab -f compose.auth.yaml -f auth-lab/admin.compose.yaml "$@"; }
+fixture_compose=()
+for arg in "$@"; do
+  case "$arg" in
+    --create-bruteforce|--delete-bruteforce|--create-timing|--delete-timing)
+      fixture_compose=(-f auth-lab/bruteforce.compose.yaml) ;;
+  esac
+done
+if [[ ${#fixture_compose[@]} -gt 0 && ! -f .auth-lab/bruteforce.json ]]; then
+  echo 'Brute-force fixture file is required for this maintenance operation' >&2
+  exit 1
+fi
+lab(){ docker compose --env-file .auth-lab/compose.env -p cf-p004-lab -f compose.auth.yaml \
+  -f auth-lab/admin.compose.yaml "${fixture_compose[@]}" "$@"; }
 key=.auth-lab/maintenance
 if [[ ! -f "$key" ]]; then
   (set -C; openssl rand -hex 32 > "$key")

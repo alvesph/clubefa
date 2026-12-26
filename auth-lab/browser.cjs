@@ -148,7 +148,7 @@ async function run(){
       console.log('PASS admin reset registration redirect origin CORS backchannel');
       return;
     }
-    if(process.argv.includes('--neutral')){
+    if(process.argv.includes('--neutral')||process.argv.includes('--neutral-timing')){
       stage='neutral';
       // Fixed negative fixtures only. No guesses, credential lists or caller-provided hosts.
       const failure=async name=>{
@@ -162,10 +162,103 @@ async function run(){
         const error=await page.locator('[id^=input-error],.pf-v5-c-helper-text__item-text,.pf-v5-c-alert__title,[role=alert]').first().innerText();
         assert.ok(error.trim() && !error.includes(name));
         assert.ok(!(await context.cookies(base)).some(c=>c.name==='__Host-clubefa'));
-        return [response.status(),error.trim()];
+        const timing=response.request().timing();
+        return {status:response.status(),error:error.trim(),elapsedMs:timing.responseEnd};
       };
-      assert.deepEqual(await failure('torcedor-lab'),await failure('absent-lab@example.invalid'));
+      if(process.argv.includes('--neutral-timing')){
+        const probe=JSON.parse(readFileSync('/tmp/bruteforce.json','utf8'));
+        const warmup=await failure(probe.warmup.username);
+        if(warmup.status===429)console.error('timing warmup was rate-limited');
+        assert.notEqual(warmup.status,429,'timing warmup account was rate-limited');
+        await failure('absent-time-warmup@example.invalid');
+        const samples={existing:[],absent:[]};
+        const crypto=require('node:crypto');
+        const knownFirst=Array.from({length:20},(_,index)=>index<10);
+        for(let index=knownFirst.length-1;index>0;index--){
+          const swap=crypto.randomInt(index+1);
+          [knownFirst[index],knownFirst[swap]]=[knownFirst[swap],knownFirst[index]];
+        }
+        for(const [index,isKnownFirst] of knownFirst.entries()){
+          const known=probe.users[index].username;
+          const missing='absent-time-'+(index+1)+'@example.invalid';
+          const results=isKnownFirst
+            ? [await failure(known),await failure(missing)]
+            : [await failure(missing),await failure(known)];
+          const [knownResult,missingResult]=isKnownFirst?[results[0],results[1]]:[results[1],results[0]];
+          if(knownResult.status===429)console.error('timing existing account was rate-limited at pair',index+1);
+          if(knownResult.status!==missingResult.status)console.error('timing response status mismatch at pair',index+1);
+          if(knownResult.error!==missingResult.error)console.error('timing visible message mismatch at pair',index+1);
+          if(!Number.isFinite(knownResult.elapsedMs)||!Number.isFinite(missingResult.elapsedMs))
+            console.error('timing measurement missing at pair',index+1);
+          assert.notEqual(knownResult.status,429,'synthetic account was rate-limited; timing sample is incomplete');
+          assert.equal(knownResult.status,missingResult.status);
+          assert.equal(knownResult.error,missingResult.error);
+          assert.ok(Number.isFinite(knownResult.elapsedMs)&&knownResult.elapsedMs>0);
+          assert.ok(Number.isFinite(missingResult.elapsedMs)&&missingResult.elapsedMs>0);
+          samples.existing.push(knownResult.elapsedMs);
+          samples.absent.push(missingResult.elapsedMs);
+        }
+        const median=values=>{
+          const sorted=values.slice().sort((a,b)=>a-b);
+          const middle=Math.floor(sorted.length/2);
+          return sorted.length%2?sorted[middle]:(sorted[middle-1]+sorted[middle])/2;
+        };
+        const pairedDifferences=samples.existing.map((elapsedMs,index)=>elapsedMs-samples.absent[index]);
+        console.log('OBSERVATION only; 20 paired samples, no acceptance threshold',JSON.stringify({
+          existingMs:samples.existing.map(value=>Number(value.toFixed(1))),
+          absentMs:samples.absent.map(value=>Number(value.toFixed(1))),
+          existingMedianMs:Number(median(samples.existing).toFixed(1)),
+          absentMedianMs:Number(median(samples.absent).toFixed(1)),
+          pairedDifferenceMs:pairedDifferences.map(value=>Number(value.toFixed(1))),
+          medianPairedDifferenceMs:Number(median(pairedDifferences).toFixed(1)),
+          order:knownFirst.map(value=>value?'existing-first':'absent-first'),
+        }));
+        return;
+      }
+      const known=await failure('torcedor-lab');
+      const missing=await failure('absent-lab@example.invalid');
+      assert.deepEqual([known.status,known.error],[missing.status,missing.error]);
       console.log('PASS equal visible error and status for both negative fixtures');
+      return;
+    }
+    if(process.argv.includes('--bruteforce')){
+      stage='direct-idp-bruteforce';
+      const probe=JSON.parse(readFileSync('/tmp/bruteforce.json','utf8'));
+      let blocked=false;
+      for(let attempt=0;attempt<5;attempt++){
+        await page.fill('#username',probe.username);
+        await page.fill('#password','synthetic-invalid-password');
+        const [response]=await Promise.all([
+          page.waitForResponse(r=>r.request().isNavigationRequest() && r.request().method()==='POST'),
+          page.click('#kc-login'),
+        ]);
+        assert.ok(response.status()===200 || response.status()===429);
+        if(response.status()===429){blocked=true;break;}
+        await page.locator('#username').waitFor();
+      }
+      if(!blocked){
+        await page.fill('#username',probe.username);
+        await page.fill('#password',probe.password);
+        const [response]=await Promise.all([
+          page.waitForResponse(r=>r.request().isNavigationRequest() && r.request().method()==='POST'),
+          page.click('#kc-login'),
+        ]);
+        blocked=response.status()===429 || (response.status()===200 && new URL(page.url()).origin===idp);
+      }
+      assert.ok(blocked,'direct IdP must reject correct credentials during the temporary lock');
+      assert.ok(!(await context.cookies(base)).some(c=>c.name==='__Host-clubefa'));
+      assert.equal((await (await context.request.get(base+'/auth/session')).json()).authenticated,false);
+      await page.waitForTimeout(probe.waitSeconds*1000+1000);
+      await page.fill('#username',probe.username);
+      await page.fill('#password',probe.password);
+      const [unlocked]=await Promise.all([
+        page.waitForResponse(r=>r.request().isNavigationRequest() && r.request().method()==='POST'),
+        page.click('#kc-login'),
+      ]);
+      assert.equal(unlocked.status(),302,'valid synthetic credentials should work after the configured lock window');
+      await page.waitForTimeout(1000);
+      assert.equal((await (await context.request.get(base+'/auth/session')).json()).authenticated,false);
+      console.log('PASS direct IdP brute-force lock and recovery after natural window');
       return;
     }
     stage='login';
@@ -218,13 +311,25 @@ async function run(){
         }
         if(process.argv.includes('--resend')){
           const resend=page.locator('a[href*="login-actions/required-action"]').first();
-          if(await resend.count()){
-            await resend.click();
-            await page.waitForTimeout(1500);
-            console.log('fresh messages after one immediate resend',(await fresh()).length);
-          }else console.log('resend control not located');
-        }
-        consumed=await readLink((await fresh())[0]);
+          stage='email-cooldown';
+          assert.equal((await fresh()).length,1);
+          await resend.click();
+          await page.waitForTimeout(1500);
+          assert.equal((await fresh()).length,1);
+          assert.equal((await (await context.request.get(base+'/auth/session')).json()).authenticated,false);
+          // Wait out the native window without modifying the clock or IdP settings.
+          await page.waitForTimeout(31000);
+          assert.equal((await fresh()).length,1);
+          await resend.click();
+          for(let i=0;i<20 && (await fresh()).length<2;i++)await page.waitForTimeout(500);
+          const messages=await fresh();
+          assert.equal(messages.length,2);
+          const second=messages.find(m=>m.ID!==first.ID);
+          assert.ok(second);
+          consumed=await readLink(second);
+          assert.ok(consumed.href!==initial.href);
+          console.log('PASS immediate resend suppressed, new mail after 30s');
+        }else consumed=initial;
         await page.goto(consumed.href);
         console.log('PASS SMTP local');
       }

@@ -3,7 +3,9 @@ services:
     image: cf-p004-workspace
     network_mode: service:idp
     profiles: [maintenance]
-    volumes: ["./auth-lab/maintenance.cjs:/maintenance.cjs:ro", "./auth-lab/policy.cjs:/policy.cjs:ro"]
+    volumes:
+      - "./auth-lab/maintenance.cjs:/maintenance.cjs:ro"
+      - "./auth-lab/policy.cjs:/policy.cjs:ro"
     command: [node,/maintenance.cjs]
     read_only: true
     cap_drop: [ALL]
