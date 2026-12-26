@@ -4,6 +4,7 @@ const origin='http://127.0.0.1:8080';
 const client='cf-local-maintenance';
 const secret=require('node:fs').readFileSync(0,'utf8').trim();
 const realm='/admin/realms/clubefa';
+let stage='bootstrap';
 async function token(){
   return fetch(origin+'/realms/master/protocol/openid-connect/token',{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),
@@ -26,13 +27,18 @@ async function run(){
   assert.equal(clients.length,1);
   assert.equal(clients[0].clientId,client);
   try {
-    if(process.argv.includes('--repair-otp'))await request(realm,'PUT',{otpPolicyType:'totp',otpPolicyAlgorithm:'HmacSHA1',otpPolicyDigits:6,otpPolicyPeriod:30,otpPolicyLookAheadWindow:1,otpPolicyInitialCounter:0});
+    if(process.argv.includes('--repair-otp')){
+      stage='realm';
+      await request(realm,'PUT',{otpPolicyType:'totp',otpPolicyAlgorithm:'HmacSHA1',otpPolicyDigits:6,otpPolicyPeriod:30,otpPolicyLookAheadWindow:1,otpPolicyInitialCounter:0});
+    }
     const policy=require('./policy.cjs');
     if(process.argv.includes('--policy')){
+      stage='policy';
       const prior=await request(realm);
       if(prior.passwordPolicy && prior.passwordPolicy!==policy.passwordPolicy)throw Error('policy drift');
       await request(realm,'PUT',policy);
     }
+    stage='realm';
     const settings=await request(realm);
     assert.ok(settings.bruteForceProtected && settings.failureFactor===5 && settings.waitIncrementSeconds>=60);
     assert.ok(!settings.registrationAllowed && !settings.resetPasswordAllowed);
@@ -66,6 +72,7 @@ async function run(){
       } finally {await request(item,'DELETE');}
     }
     if(process.argv.includes('--inspect-admin')){
+      stage='admin';
       const admins=await request('/admin/realms/master/roles/admin/users');
       const humans=admins.filter(u=>u.enabled && !u.serviceAccountClientId && !u.username.startsWith('service-account-'));
       let enrolled=0;
@@ -76,6 +83,7 @@ async function run(){
       console.log('master direct nominal admins / OTP enrolled',humans.length,enrolled);
     }
     if(process.argv.includes('--verify-lab')){
+      stage='verification';
       const path=realm+'/users/ba9b1da4-ff85-46e5-950e-33dca367a413';
       const fixture=await request(path);
       assert.equal(fixture.username,'fator-lab');
@@ -87,6 +95,7 @@ async function run(){
     }
     const bruteFile='/tmp/bruteforce.json';
     if(process.argv.includes('--create-bruteforce')){
+      stage='fixture';
       assert.equal(require('node:fs').readFileSync(bruteFile,'utf8'),'');
       const probe={username:'brute-'+require('node:crypto').randomBytes(12).toString('hex'),
         password:require('node:crypto').randomBytes(24).toString('base64url'),
@@ -102,6 +111,7 @@ async function run(){
       console.log('PASS disposable brute-force fixture created');
     }
     if(process.argv.includes('--create-timing')){
+      stage='fixture';
       const fs=require('node:fs');
       const crypto=require('node:crypto');
       assert.equal(fs.readFileSync(bruteFile,'utf8'),'');
@@ -121,6 +131,7 @@ async function run(){
       console.log('PASS disposable timing fixtures created');
     }
     if(process.argv.includes('--delete-bruteforce')){
+      stage='fixture';
       const probeFile=require('node:fs');
       const contents=probeFile.readFileSync(bruteFile,'utf8');
       if(contents){
@@ -139,6 +150,7 @@ async function run(){
       console.log('PASS disposable brute-force fixture removed');
     }
     if(process.argv.includes('--delete-timing')){
+      stage='fixture';
       const fs=require('node:fs');
       const contents=fs.readFileSync(bruteFile,'utf8');
       if(contents){
@@ -162,6 +174,7 @@ async function run(){
     }
     const drill=process.argv.includes('--rotation-drill');
     if(drill){
+      stage='rotation';
       // Only a new, empty disposable realm. Never touch pre-existing providers.
       const users=await request(realm+'/users');
       assert.deepEqual(users.map(u=>u.username).sort(),['fator-lab','torcedor-lab']);
@@ -203,6 +216,7 @@ async function run(){
       console.log('PASS RS256 active, overlap, former active absent from JWKS, successor active');
     }
     if(process.argv.includes('--rotate')){
+      stage='rotation';
       const before=await request(realm+'/keys');
       const providers=await request(realm+'/components?type=org.keycloak.keys.KeyProvider');
       const priority=Math.max(...providers.map(p=>Number(p.config.priority?.[0]||0)))+1;
@@ -216,6 +230,7 @@ async function run(){
       console.log('PASS RS256 rotated with overlap');
     }
     if(process.argv.includes('--retire-probe')){
+      stage='rotation';
       // Publish a passive test key. No active key or outstanding token is retired.
       const name='lab-passive-'+require('node:crypto').randomUUID();
       const endpoint=realm+'/components';
@@ -240,6 +255,7 @@ async function run(){
       console.log('PASS passive RSA probe retired from real JWKS');
     }
     if(process.argv.includes('--logout')){
+      stage='session';
       const user='ba9b1da4-ff85-46e5-950e-33dca367a411';
       const path=realm+'/users/'+user;
       assert.equal((await request(path)).username,'torcedor-lab');
@@ -249,9 +265,18 @@ async function run(){
       console.log('PASS IdP revoked synthetic sessions');
     }
   } finally {
-    await request('/admin/realms/master/clients/'+clients[0].id,'DELETE');
-    assert.equal((await token()).status,401);
-    console.log('PASS temporary client removed');
+    try {
+      await request('/admin/realms/master/clients/'+clients[0].id,'DELETE');
+      assert.equal((await token()).status,401);
+      console.log('PASS temporary client removed');
+    }catch(error){
+      stage='cleanup';
+      throw error;
+    }
   }
 }
-run().catch(e=>{console.error(e.name==='AssertionError'?`assertion failed: ${e.message}`:e.message.slice(0,80));process.exitCode=1;});
+run().catch(error=>{
+  const type=error instanceof assert.AssertionError?'AssertionError':error instanceof Error?'Error':'UnknownError';
+  console.error(`FAIL ${stage} ${type}`);
+  process.exitCode=1;
+});
