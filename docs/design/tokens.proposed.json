@@ -1,14 +1,14 @@
 {
-  "status": "Paleta, direção e catálogo base aprovados por PH em 2026-12-22; valores de uso e acessibilidade devem ser validados em implementação.",
+  "status": "Direção Retro Sports Editorial aprovada por PH em 2026-12-25; valores candidatos sujeitos a validação em Storybook e revisão de contraste. Substitui a direção cromática de 22/12, não os contratos.",
   "color": {
     "light": {
-      "background": "#F8F9FC",
-      "surface": "#FFFFFF",
-      "surfaceAlt": "#F1F3F7",
-      "border": "#DDE1E8",
-      "text": "#202331",
-      "textSecondary": "#596171",
-      "accent": "#6940A5",
+      "background": "#F5F1E4",
+      "surface": "#FAF7ED",
+      "surfaceAlt": "#E7E3D6",
+      "border": "#D5D0C2",
+      "text": "#30332E",
+      "textSecondary": "#55584F",
+      "accent": "#526D7D",
       "onAccent": "#FFFFFF",
       "success": "#26734D",
       "error": "#C53030",
@@ -16,24 +16,24 @@
       "onDestructive": "#FFFFFF",
       "destructive": "#C53030",
       "controlBorder": "#717A8C",
-      "focus": "#6940A5"
+      "focus": "#526D7D"
     },
     "dark": {
       "background": "#282A36",
       "surface": "#343746",
-      "surfaceAlt": "#44475A",
-      "border": "#50546B",
-      "text": "#F8F8F2",
-      "textSecondary": "#C5C9DA",
-      "accent": "#BD93F9",
-      "onAccent": "#282A36",
+      "surfaceAlt": "#30323E",
+      "border": "#484B59",
+      "text": "#F0EBDD",
+      "textSecondary": "#B8B8C0",
+      "accent": "#A2BCCB",
+      "onAccent": "#202630",
       "success": "#50FA7B",
       "error": "#FF9999",
       "warning": "#F1FA8C",
       "onDestructive": "#282A36",
       "destructive": "#FF5555",
       "controlBorder": "#A0A4BC",
-      "focus": "#BD93F9"
+      "focus": "#A2BCCB"
     },
     "semantic": {
       "cardYellow": "#F1FA8C",
@@ -46,6 +46,15 @@
       "source": "validated tenant configuration",
       "fallback": "theme accent",
       "contrast": "derive accessible foreground and outline per theme"
+    },
+    "editorial": {
+      "light": {
+        "heritage": "#8A6854"
+      },
+      "dark": {
+        "heritage": "#C6A58C"
+      },
+      "note": "Acentos candidatos para contexto histórico/editorial, não estados funcionais, não substituem cores de clube; validar contraste antes de uso."
     }
   },
   "spacing": {
