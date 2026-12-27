@@ -23,3 +23,6 @@ Controles mínimos: TLS, firewall/rede privada, RBAC/tenant no servidor, MFA sta
  
 ## Gates
 Scaffold dev reproduzível em Compose (web/API/DB e Storybook opcional), config schema, health e OTel instrumentado/testável sem exportação por padrão; fixtures dois tenants, testes. Antes de piloto público: escolher hosting/reverse proxy, TLS, backup/restore e segurança, capacidade mínima, RPO/RTO, procedimento de deploy e rollback, política de retenção e canal de suporte/alerta operacional básico. Nenhuma stack de monitoramento completa nesta etapa; ativação opcional futura depende de capacidade/necessidade. Não implementar ambientes, pipelines ou cloud na branch documental.
+
+## Atualização de direção — 24/12/2026
+A [fundação operacional de produção](production-foundation.md) é a especificação vigente para escolhas de hosting, cache, jobs, storage externo, CI/CD, IaC, observabilidade e DR. Os trechos anteriores de candidatos e postergação são históricos onde conflitarem. Compose local e monólito permanecem; contratação e execução dependem de gates.

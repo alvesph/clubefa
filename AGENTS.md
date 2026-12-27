@@ -74,3 +74,6 @@ ChatGPT neste ambiente planeja/documenta; Codex no VS Code implementa/testa uma 
 
 ## ADR 0018 — direção P03 aprovada
 Keycloak self-hosted, NestJS, Drizzle/migrations SQL, RBAC + RLS das tabelas privadas tenant, OIDC/sessão server-side, MFA staff/operação e e-mail local. Ler docs/adr/0018-identity-persistence-and-tenant-isolation.md; P03-001 é apenas fundação de persistência Identity, sem Keycloak executável ou login até P03-004. Validar versões e compatibilidade, não presumir novos grants, detalhes de segurança ou permissão de pilotar/merge. Esta decisão supera menções históricas a candidatos no ADR 0001.
+
+## Complemento operacional aprovado em 24/12/2026
+Ler docs/architecture/production-foundation.md e o complemento ADR 0013 antes de tarefas de infraestrutura, billing, cache, jobs, comentários ou CI/CD. Supera apenas a postergação genérica de hosting/cache/filas/observabilidade: escolhas planejadas Hostinger KVM 8, Traefik, Cloudflare/R2, Valkey, pg-boss/outbox, GitHub Actions/GHCR, Terraform/Ansible; Crossplane/ArgoCD/Helm somente em Kubernetes futuro. Preservar gates e tarefa ativa, não contratar/deploy/merge. Comentários de administradores contextuais exigem revisão explícita de permissões e módulo autorizado; sem chat. E-mail transacional continua previsto. Metas de custo/carga exigem validação.
