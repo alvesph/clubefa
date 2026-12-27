@@ -8,7 +8,7 @@ import {labels} from './labels';
 
 
 type HistoryPage={items:LegalHistory[];next:number|null};
-type Screen={partial?:boolean;texts:LegalText[];status?:LegalStatus;csrf?:string;preferences?:Preference[];history?:HistoryPage};
+type Screen={requestedLocale?:LegalLocale;partial?:boolean;texts:LegalText[];status?:LegalStatus;csrf?:string;preferences?:Preference[];history?:HistoryPage};
 async function api<T,>(path:string,body?:object):Promise<T>{
   const response=await fetch(path,{cache:'no-store',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
   if(!response.ok)throw new Error(String(response.status));
@@ -24,7 +24,8 @@ async function load(params:URLSearchParams,locale:LegalLocale):Promise<Screen>{
     const revision=params.get('revision')??(await api<LegalDocument[]>(root+'documents')).find(d=>d.key===view)?.revision;
     if(!revision || !/^\d+$/.test(String(revision)))throw Error();
     const variant=params.get('variant');
-    return {texts:[await read(view,Number(revision),variant==='en-US'||variant==='pt-BR'?variant:locale)]};
+    const requestedLocale=variant==='en-US'||variant==='pt-BR'?variant:locale;
+    return {requestedLocale,texts:[await read(view,Number(revision),requestedLocale)]};
   }
   const session=await api<{authenticated:boolean;csrf:string}>('/auth/session');
   if(!session.authenticated)throw Error();
@@ -115,7 +116,7 @@ export default function Legal(){
       {view==='rights'&&<><h1>{t.rights}</h1><p>{t.guide}</p></>}
       {doc&&<>
         {review&&<span className="legal-kicker">{t.reviewStep} · {terms?'1':'2'} / 2</span>}
-        {locale!==doc.locale&&<StatusNotice>{t.fallback}</StatusNotice>}
+        {(screen?.requestedLocale??locale)!==doc.locale&&<StatusNotice>{t.fallback}</StatusNotice>}
         <DocumentReader key={doc.document_text_id} title={t[doc.key]} content={doc.content} language={doc.locale}
           metadata={t.version+' '+doc.revision+' · '+doc.locale+' · '+t.effective+' '+new Date(doc.effective_at).toLocaleDateString(locale)+' · '+t[doc.materiality]}
           confirmed={last?(terms?t.terms_accepted:t.notice_acknowledged):undefined}/>

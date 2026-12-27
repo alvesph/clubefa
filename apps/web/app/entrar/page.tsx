@@ -9,46 +9,55 @@ export default function Login(){
   const locale=useLanguage();
   const {theme}=useTheme();
   const [session,show]=useState<{authenticated:boolean;csrf:string}>();
+  const [legal,setLegal]=useState<'loading'|'complete'|'unavailable'>('loading');
   const [error,fail]=useState<'accessError'|'error'|'wrongOrigin'>();
   const [message,notify]=useState<'confirmed'|'signedOut'>();
   const [start,simulate]=useState(false);
   const [identify,proceed]=useState(false);
   useEffect(()=>{
-    let current=true;
+    let generation=0;
     const load=async()=>{
+      const request=++generation;
+      setLegal('loading');
+      notify(undefined);
       const signup=location.pathname==='/cadastro';
       simulate(signup);
       try{
         const result=await fetch('/auth/session',{cache:'no-store'});
         if(!result.ok)throw Error();
         const data=await result.json();
-        if(!current)return;
+        if(request!==generation)return;
         if(location.origin!=='https://app.localhost:8443'){fail('wrongOrigin');return;}
         if(location.search.includes('erro='))fail('accessError');
         if(!data.authenticated&&location.pathname==='/signed-out')notify('signedOut');
-        if(data.authenticated){
-          const status=await fetch('/api/v1/legal/me/status',{cache:'no-store'});
-          if(!current)return;
-          if(!status.ok)fail('error');
-          else if(!(await status.json()).complete){location.replace('/legal?view=review');return;}
-          else if(signup){location.replace('/entrar');return;}
-        }
         show(data);
-      }catch{if(current){show(undefined);fail('error');}}
+        if(!data.authenticated)return;
+        try{
+          const status=await fetch('/api/v1/legal/me/status',{cache:'no-store'});
+          if(!status.ok)throw Error();
+          const {complete}=await status.json();
+          if(request!==generation)return;
+          if(complete===false){location.replace('/legal?view=review');return;}
+          if(complete!==true)throw Error();
+          if(signup){location.replace('/entrar');return;}
+          setLegal('complete');
+        }catch{if(request===generation)setLegal('unavailable');}
+      }catch{if(request===generation){show(undefined);fail('error');}}
     };
     void load();
     const restore=(event:PageTransitionEvent)=>{if(event.persisted)void load();};
     window.addEventListener('pageshow',restore);
     window.addEventListener('focus',load);
-    return ()=>{current=false;window.removeEventListener('focus',load);window.removeEventListener('pageshow',restore);};
+    return ()=>{generation++;window.removeEventListener('focus',load);window.removeEventListener('pageshow',restore);};
   },[]);
   if(!locale)return null;
   const t=labels[locale];
   const active=session?.authenticated;
-  const intro=start&&!identify;
+  const intro=!active&&start&&!identify;
   return <AuthLayout locale={locale}>
     <h1>{active?t.active:start?(intro?t.simulation:t.identify):t.welcome}</h1>
-    <p className="secondary">{active?t.done:intro?t.intro:t.credentials}</p>
+    {active&&legal==='unavailable'?<StatusNotice kind="error">{t.legalUnavailable}</StatusNotice>:
+      <p className="secondary">{active?(legal==='complete'?t.done:t.loading):intro?t.intro:t.credentials}</p>}
     {error&&<StatusNotice kind="error">{t[error]}</StatusNotice>}
     {message&&!error&&<StatusNotice kind="success">{t[message]}</StatusNotice>}
     {session?intro?<Button onClick={()=>proceed(true)}>{t.start}</Button>:
