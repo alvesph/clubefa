@@ -19,3 +19,16 @@ export function EmptyState({title,description,action}:{title:string;description:
   return <div className="cf-empty"><strong>{title}</strong><p>{description}</p>{action}</div>;
 }
 export {ThemeToggle,useTheme} from './theme-toggle';
+
+export function DocumentReader({title,metadata,content,language,confirmed}:{
+  title:string;metadata:string;content:string;language:string;confirmed?:string;
+}){
+  return <article className="cf-reader">
+    <h1>{title}</h1>
+    <p className="cf-reader-meta">{metadata}</p>
+    <div className="cf-reading" tabIndex={0} role="region" aria-label={title}>
+      <p lang={language}>{content}</p>
+    </div>
+    {confirmed&&<strong className="cf-confirmed" role="status"><CheckCircle2 aria-hidden="true" size={20}/>{confirmed}</strong>}
+  </article>;
+}

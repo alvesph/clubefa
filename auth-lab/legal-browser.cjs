@@ -13,10 +13,12 @@ module.exports=async function legal(page,base,phase){
   if(phase==='visitor'){
     await page.goto(base+'/legal?view=terms&locale=en-US');
     assert.equal(await status(),401);
-    await page.locator('.legal-copy[lang=en-US]').waitFor();
+    await page.locator('.cf-reading p[lang=en-US]').waitFor();
     await widths();
+    await page.locator('select').selectOption('pt-BR');
+    await page.locator('.cf-reading p[lang=pt-BR]').waitFor();
     await page.goto(base+'/legal?view=privacy_notice');
-    await page.locator('.legal-copy[lang=pt-BR]').waitFor();
+    await page.locator('.cf-reading p[lang=pt-BR]').waitFor();
     await page.locator('.cf-theme-toggle').click();
     await widths();
     await page.goto(base+'/legal?view=rights');
@@ -28,7 +30,7 @@ module.exports=async function legal(page,base,phase){
     assert.equal(await status(),401);
     return;
   }
-  await page.goto(base+'/legal');
+  assert.equal(new URL(page.url()).searchParams.get('view'),'review');
   await button('Aceitar os termos').waitFor();
   await widths();
   assert.equal(await status(),200);
@@ -40,12 +42,20 @@ module.exports=async function legal(page,base,phase){
     return [await post({}),await post({csrf:session.csrf,accountId:'synthetic'})];
   });
   assert.deepEqual(failures,[403,400]);
+  await page.screenshot({path:'/tmp/ux/review.png',fullPage:true});
   await button('Recusar').first().click();
   await page.getByText(/Nenhum aceite/).waitFor();
   await button('Aceitar os termos').click();
   await page.getByText('Termos aceitos',{exact:true}).waitFor();
+  await button('Continuar').click();
+  await button('Registrar ciência').waitFor();
+  await page.screenshot({path:'/tmp/ux/notice.png',fullPage:true});
   await button('Registrar ciência').click();
-  await page.getByText(/Documentos em dia/).waitFor();
+  await page.getByText('Ciência registrada',{exact:true}).waitFor();
+  await button('Continuar').click();
+  await button('Concluir sem conceder').click();
+  await page.getByText('Sessão ativa',{exact:true}).waitFor();
+  await page.goto(base+'/legal');
   await button('Conceder').click();
   await button('Retirar').click();
   await page.getByText(/Permissão retirada/).waitFor();

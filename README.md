@@ -266,18 +266,48 @@ HTTPS e usar perfil de navegador separado. Não aceitar exceções de TLS.
 ```bash
 auth_lab cp auth-lab/browser.cjs browser:/tmp/browser.cjs
 auth_lab cp auth-lab/legal-browser.cjs browser:/tmp/legal-browser.cjs
+auth_lab cp auth-lab/ux.cjs browser:/tmp/ux.cjs
+auth_lab exec -T browser node /tmp/browser.cjs --ux
 auth_lab exec -T browser node /tmp/browser.cjs --legal
 ```
 
 3. Para aceite manual, usar uma conta sintética pendente. Abrir /entrar, ler os documentos
-   em português e inglês, testar /legal?view=rights sem login. Autenticar, abrir /legal,
-   recusar, revisar e confirmar cada documento separadamente. Conceder e retirar a preferência.
+   em português e inglês, testar /legal?view=rights sem login. Em /cadastro, escolher o idioma
+   e iniciar a simulação sem informar dados pessoais. Autenticar somente no Keycloak.
+   Com documentos pendentes, revisar em /legal?view=review, recusar e confirmar cada documento
+   separadamente. Pular a opção em /legal?view=options. Em /legal, conceder e retirar a preferência.
    Conferir o histórico e o logout em duas abas. Verificar Light e Dracula, foco, Tab,
    Shift+Tab, Enter, zoom nativo de 200% e 400% e leitura com NVDA. Conferir que o idioma
    da variante e o texto apresentado batem com a evidência.
 4. O teste de versão publica uma revisão editorial com mínimo conservado e uma material
    com mínimo atualizado. Reproduzir visualmente em cópia privada com a tela antiga aberta.
    O envio antigo deve responder 409, mostrar o aviso e recarregar o texto sem aceitar.
+
+### Jornada visual e diagnóstico de origem
+
+Usar realm novo e isolado para carregar os idiomas do arquivo de importação. A importação
+não altera automaticamente realms existentes. A aplicação envia apenas pt-BR ou en-US em
+`ui_locales`. A escolha local é visual. Não existe preferência de idioma de conta nesta
+fatia. A URL histórica usa `variant` para apontar ao texto exato sem trocar o idioma da UI.
+
+A origem da aplicação continua `https://app.localhost:8443`. Uma porta de host diferente
+muda o Origin do navegador. POST direto por 18443 com CSRF válido resultou em 403 e corpo
+vazio JSON. Não substituir o cabeçalho no proxy. Mapear o destino de rede dos dois nomes
+mantendo as URLs autorizadas no navegador. Para o laboratório UX em 28443, após validar
+e confiar na CA pública exclusiva do ensaio conforme o procedimento acima, abrir um perfil
+isolado no Windows. Não reutilizar o perfil dos demais laboratórios.
+
+```powershell
+& "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" `
+  "--user-data-dir=$env:TEMP\ClubeFa-UX21" `
+  "--host-resolver-rules=MAP app.localhost:8443 127.0.0.1:28443, MAP id.localhost:8443 127.0.0.1:28443" `
+  "https://app.localhost:8443/entrar"
+```
+
+Antes do login confirmar o seletor de idioma, o tema Paper ou Dracula Vintage e a CA do
+laboratório. Se o navegador ignorar a regra, interromper o ensaio. Não aceitar exceções TLS.
+Fechar o perfil e remover a confiança dessa CA ao final. As capturas públicas de --ux ficam
+em /tmp/ux no browser. Não publicar telas com credenciais, cookies, tokens ou dados reais.
 
 ### Contratos e limites
 

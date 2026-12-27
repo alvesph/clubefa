@@ -8,7 +8,7 @@ import '@clubefa/ui-web/styles.css';
 import './preview.css';
 const preview:Preview={
  parameters:{layout:'fullscreen'},
- globalTypes:{theme:{description:'Tema',toolbar:{title:'Tema',items:[{value:'light',title:'Light'},{value:'dark',title:'Dracula'}],dynamicTitle:true}}},
+ globalTypes:{theme:{description:'Tema',toolbar:{title:'Tema',items:[{value:'light',title:'Light Paper'},{value:'dark',title:'Dark Dracula Vintage'}],dynamicTitle:true}}},
  initialGlobals:{theme:'light'},
  decorators:[(Story,ctx)=><div data-theme={ctx.globals.theme} style={{fontFamily:'Inter, system-ui, sans-serif',background:'var(--background)',color:'var(--text)',padding:'var(--space-xl)',minHeight:'100vh',fontSize:'var(--font-body)',lineHeight:'var(--line-body)'}}><Story/></div>]
 };

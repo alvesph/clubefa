@@ -56,7 +56,7 @@ class AuthController {
     if(!this.valid(req) || cookie(req,sid))return send(res,403);
     try {
       if(!await this.limit(req,'login',10))return send(res,429);
-      const {key,target}=await this.sessions.begin(req.body?.theme==='dark'?'dark':'light');
+      const {key,target}=await this.sessions.begin(req.body?.theme==='dark'?'dark':'light',req.body?.locale==='en-US'?'en-US':'pt-BR');
       set(res,flow,key,300);
       redirect(res,target);
     } catch {redirect(res,'/entrar?erro=servico');}

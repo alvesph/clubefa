@@ -1,5 +1,13 @@
 export const labels={
   'pt-BR':{
+    welcome:'Bem-vindo de volta!',login:'Entrar',active:'Sessão ativa',check:'Verificar sessão',
+    confirmed:'Sessão confirmada pelo servidor.',signedOut:'Você saiu da sua conta.',
+    wrongOrigin:'Para entrar, use o perfil de teste configurado para a porta 8443.',
+    accessError:'Não foi possível entrar. Tente novamente.',start:'Começar',next:'Continuar',
+    simulation:'Simulação de cadastro',identify:'Identificação',intro:'Escolha o idioma no topo da página. Esta demonstração não cria uma conta.',
+    credentials:'Entre com a conta fictícia fornecida. Não use dados reais.',finish:'Concluir sem conceder',
+    reviewStep:'Revisão de documentos',optional:'Você pode mudar esta escolha a qualquer momento.',
+    backStep:'Voltar',finishGranted:'Concluir',
     terms:'Termos de Uso',privacy_notice:'Aviso de Privacidade',privacy:'Minha privacidade',
     fixture:'Simulação · dados fictícios',back:'Voltar ao acesso',rights:'Direitos e suporte',
     guide:'Canal simulado. Para consultar, corrigir ou pedir a exclusão de dados, indique o direito e descreva o pedido sem incluir informações pessoais. Neste teste, nenhum pedido é recebido ou enviado.',
@@ -17,6 +25,14 @@ export const labels={
     summary:'Usamos uma identidade fictícia para testar o acesso e registrar suas escolhas.',
   },
   'en-US':{
+    welcome:'Welcome back!',login:'Sign in',active:'Active session',check:'Check session',
+    confirmed:'Session confirmed by the server.',signedOut:'You have signed out.',
+    wrongOrigin:'To sign in, use the test profile configured for port 8443.',
+    accessError:'Unable to sign in. Try again.',start:'Start',next:'Continue',
+    simulation:'Registration simulation',identify:'Identification',intro:'Choose your language at the top of the page. This demo does not create an account.',
+    credentials:'Use the supplied fictional account. Do not enter real data.',finish:'Finish without granting',
+    reviewStep:'Document review',optional:'You can change this choice at any time.',
+    backStep:'Back',finishGranted:'Finish',
     terms:'Terms of Use',privacy_notice:'Privacy Notice',privacy:'My privacy',
     fixture:'Simulation · fictional data',back:'Back to sign-in',rights:'Rights and support',
     guide:'Simulated channel. To request access, correction or deletion, specify the right and describe the request without sharing personal information. No request is collected or sent in this test.',

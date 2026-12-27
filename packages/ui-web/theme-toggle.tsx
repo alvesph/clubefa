@@ -41,9 +41,9 @@ export function useTheme(){
   return {theme,toggle};
 }
 
-export function ThemeToggle({theme,toggle}:{theme:Theme;toggle:()=>void}){
+export function ThemeToggle({theme,toggle,locale}:{locale?:string;theme:Theme;toggle:()=>void}){
   const Icon=theme==='dark'?Sun:Moon;
-  const label=theme==='dark'?'Ativar tema claro':'Ativar tema escuro';
+  const label=locale==='en-US'?(theme==='dark'?'Switch to light theme':'Switch to dark theme'):theme==='dark'?'Ativar tema claro':'Ativar tema escuro';
   return <button type="button" className="cf-button cf-button--secondary cf-theme-toggle"
     title={label} aria-label={label} onClick={toggle}>
     <Icon key={theme} size={20} aria-hidden="true" focusable="false"/>

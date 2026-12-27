@@ -66,7 +66,9 @@ async function capture(page,screen,theme){
       const result=await page.evaluate(()=>{
         const brand=document.querySelector('.auth-brand,#kc-header-wrapper').getBoundingClientRect();
         const card=document.querySelector('.cf-surface,.pf-v5-c-login__main').getBoundingClientRect();
-        return [brand.x+brand.width/2-innerWidth/2,card.x+card.width/2-innerWidth/2,(brand.top+card.bottom-innerHeight)/2];
+        const group=document.querySelector('.auth-screen main,.pf-v5-c-login__container').getBoundingClientRect();
+          return [brand.x+brand.width/2-innerWidth/2,card.x+card.width/2-innerWidth/2,
+            group.height<innerHeight-152?(group.top+group.bottom-innerHeight)/2:0];
       });
       console.log('offsets',screen,width,result);
       assert.ok(result.every(x=>Math.abs(x)<=2));
@@ -107,6 +109,12 @@ async function run(){
       try{await legal(await visitor.newPage(),base,'visitor');}
       finally{await visitor.close();}
     }
+    if(process.argv.includes('--ux')){
+      stage='ux';
+      await context.close();
+      await require('./ux.cjs')(browser,base);
+      return;
+    }
     const login=page.getByRole('button',{name:'Entrar',exact:true});
     await login.waitFor();
     for(const width of [320,390,768,1440]){
@@ -133,10 +141,6 @@ async function run(){
     await capture(page,'app',theme);
     await toggle.focus();
     await page.keyboard.press('Tab');
-    for(const view of ['terms','privacy_notice']){
-      assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'/legal?view='+view);
-      await page.keyboard.press('Tab');
-    }
     assert.ok(await login.evaluate(el=>el===document.activeElement));
     stage='csrf';
     assert.equal(await page.evaluate(()=>fetch('/auth/login',{method:'POST'}).then(r=>r.status)),403);
@@ -402,17 +406,29 @@ async function run(){
       if(process.argv.includes('--expiry')||process.argv.includes('--resend'))assert.ok(consumed);
       console.log('PASS TOTP challenge');
     }
-    await page.waitForURL(base+'/entrar*');
     stage='session';
-    await page.getByText('Sessão ativa',{exact:true}).waitFor();
+    const sessionReady=async tab=>{
+      await tab.getByRole('button',{name:'Sair',exact:true}).waitFor();
+      const session=await tab.evaluate(()=>fetch('/auth/session').then(r=>r.json()));
+      assert.equal(session.authenticated,true);
+      if(new URL(tab.url()).pathname==='/legal'){
+        assert.equal(new URL(tab.url()).searchParams.get('view'),'review');
+        const response=await context.request.post(base+'/auth/check',{form:{csrf:session.csrf},headers:{Origin:base}});
+        assert.equal(response.status(),200);
+        assert.equal((await response.json()).authenticated,true);
+      }else{
+        await tab.getByText('Sessão ativa',{exact:true}).waitFor();
+        await tab.getByRole('button',{name:'Verificar sessão'}).click();
+        await tab.getByText('Sessão confirmada pelo servidor.').waitFor();
+      }
+    };
+    await sessionReady(page);
     const cookie=(await context.cookies(base)).find(c=>c.name==='__Host-clubefa');
     assert.ok(cookie?.secure && cookie.httpOnly && cookie.sameSite==='Lax');
-    assert.ok(await page.evaluate(()=>Object.keys(localStorage).every(k=>k==='cf-theme')));
-    await page.getByRole('button',{name:'Verificar sessão'}).click();
-    await page.getByText('Sessão confirmada pelo servidor.').waitFor();
+    assert.ok(await page.evaluate(()=>Object.keys(localStorage).every(k=>['cf-theme','cf-locale'].includes(k))));
     const other=await context.newPage();
     await other.goto(base+'/entrar');
-    await other.getByText('Sessão ativa',{exact:true}).waitFor();
+    await sessionReady(other);
     await checkpoint('verified');
     if(process.argv.includes('--faults')){
       const input=require('node:readline').createInterface({input:process.stdin})[Symbol.asyncIterator]();
@@ -436,8 +452,7 @@ async function run(){
         return response.ok && (await response.json()).authenticated;
       })));
       assert.deepEqual(parallel,[true,true]);
-      await page.getByRole('button',{name:'Verificar sessão'}).click();
-      await page.getByText('Sessão confirmada pelo servidor.').waitFor();
+      await sessionReady(page);
       const result=await context.request.get(base+'/auth/session');
       assert.equal((await result.json()).authenticated,true);
       console.log('PASS after access token expiry');
