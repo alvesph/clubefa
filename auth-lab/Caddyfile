@@ -21,6 +21,9 @@ https://app.localhost:8443 {
       rewrite * /api/v1/auth{path}
       reverse_proxy api:3001
     }
+    handle /api/v1/legal/* {
+      reverse_proxy api:3001
+    }
     handle /api/v1/health/* {
       reverse_proxy api:3001
     }

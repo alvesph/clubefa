@@ -100,6 +100,13 @@ async function run(){
     page.setDefaultTimeout(45000);
     page.on('response',r=>{const u=new URL(r.url());if(r.request().isNavigationRequest())console.log(r.status(),u.hostname,u.pathname);});
     await page.goto(base+'/entrar');
+    const legal=process.argv.includes('--legal')?require('./legal-browser.cjs'):null;
+    if(legal){
+      stage='legal-public';
+      const visitor=await browser.newContext();
+      try{await legal(await visitor.newPage(),base,'visitor');}
+      finally{await visitor.close();}
+    }
     const login=page.getByRole('button',{name:'Entrar',exact:true});
     await login.waitFor();
     for(const width of [320,390,768,1440]){
@@ -126,6 +133,10 @@ async function run(){
     await capture(page,'app',theme);
     await toggle.focus();
     await page.keyboard.press('Tab');
+    for(const view of ['terms','privacy_notice']){
+      assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'/legal?view='+view);
+      await page.keyboard.press('Tab');
+    }
     assert.ok(await login.evaluate(el=>el===document.activeElement));
     stage='csrf';
     assert.equal(await page.evaluate(()=>fetch('/auth/login',{method:'POST'}).then(r=>r.status)),403);
@@ -443,12 +454,14 @@ async function run(){
       console.log('PASS old cookie rejected');
       return;
     }
+    if(legal){stage='legal-private';await legal(page,base,'member');}
     stage='logout';
     await page.getByRole('button',{name:'Sair'}).click();
     await page.waitForURL(base+'/signed-out');
     assert.equal(await other.evaluate(()=>fetch('/auth/session').then(r=>r.json()).then(x=>x.authenticated)),false);
     const stale=await context.request.get(base+'/auth/session',{headers:{cookie:cookie.name+'='+cookie.value}});
     assert.equal((await stale.json()).authenticated,false);
+    if(legal)await legal(page,base,'logout');
     if(consumed){
       await checkpoint('logout');
       const isolated=await browser.newContext();

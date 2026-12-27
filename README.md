@@ -240,3 +240,72 @@ O job de [bootstrap temporário](https://www.keycloak.org/server/bootstrap-admin
 - `bash auth-lab/http-limits.sh` valida por HTTP os limites de login (10/11) e callback (30/31) e remove apenas as pendências e buckets sintéticos do contêiner efêmero. Pode ser repetido sem aguardar a expiração dos buckets.
 - Para o limitador BFF e replay PostgreSQL em rollback: `auth_lab exec -T api node <auth-lab/replay.cjs`. Confirma limite de 10 chamadas por bucket e nega a 11ª; usa somente linhas sintéticas na transação isolada.
 - Com o Chromium preparado e a fixture torcedor-lab sem sessões, rode `bash auth-lab/backchannel.sh`. O ensaio aguarda a revogação no banco antes de consultar a sessão.
+
+## P03-004A — documentos e privacidade no laboratório
+
+Apenas textos e identidades de teste. A migration aditiva `0003_legal` não publica conteúdo.
+Em laboratório novo, `auth-lab/migrate.sh` carrega `auth-lab/legal.sql` com a role de migration.
+Não executar contra o volume de desenvolvimento. Não há publicação por HTTP, decisão de base
+legal, prazo de retenção real ou coleta de pedidos. A conta continua técnica.
+
+### Validação dirigida
+
+Usar uma cópia isolada do projeto, com nome, volumes, segredos e portas exclusivos.
+Os scripts do laboratório usam o projeto local `cf-p004-lab` por padrão. Se já houver um
+laboratório ativo, não reutilizar esse nome nem seus arquivos privados. Na cópia de teste,
+alinhar o nome do projeto nos scripts e no comando Compose. Manter as origens internas
+HTTPS e usar perfil de navegador separado. Não aceitar exceções de TLS.
+
+1. Seguir a preparação P03-004 até a migration. Antes de iniciar a API, executar
+   `bash auth-lab/legal-test.sh` com o kit compilado. O script requer a base lab sem
+   conexões, cria uma cópia nova legal_test e recusa reutilização. Os testes de concorrência,
+   cópia de evidência, perda de privilégios e publicação usam exclusivamente essa cópia.
+2. Iniciar os serviços e copiar Playwright como na P03-004. Com a primeira conta ainda
+   pendente e o helper auth_lab do laboratório, executar uma vez:
+
+```bash
+auth_lab cp auth-lab/browser.cjs browser:/tmp/browser.cjs
+auth_lab cp auth-lab/legal-browser.cjs browser:/tmp/legal-browser.cjs
+auth_lab exec -T browser node /tmp/browser.cjs --legal
+```
+
+3. Para aceite manual, usar uma conta sintética pendente. Abrir /entrar, ler os documentos
+   em português e inglês, testar /legal?view=rights sem login. Autenticar, abrir /legal,
+   recusar, revisar e confirmar cada documento separadamente. Conceder e retirar a preferência.
+   Conferir o histórico e o logout em duas abas. Verificar Light e Dracula, foco, Tab,
+   Shift+Tab, Enter, zoom nativo de 200% e 400% e leitura com NVDA. Conferir que o idioma
+   da variante e o texto apresentado batem com a evidência.
+4. O teste de versão publica uma revisão editorial com mínimo conservado e uma material
+   com mínimo atualizado. Reproduzir visualmente em cópia privada com a tela antiga aberta.
+   O envio antigo deve responder 409, mostrar o aviso e recarregar o texto sem aceitar.
+
+### Contratos e limites
+
+A API usa /api/v1/legal. GET /documents lista as revisões em vigor. GET /documents/:key/:revision
+recebe locale pt-BR ou en-US e identifica o idioma realmente devolvido. A publicação atômica
+insere a release e variantes antes de mover o ponteiro. A revisão material avança o mínimo.
+O hash é SHA-256 do texto exato em UTF-8. Todos os textos são sintéticos e renderizados como texto.
+
+GET /me/status, /me/history e /me/consents exigem sessão e retornam no-store. Histórico tem
+20 itens por página com offset e next. POST /me/acceptances e /me/consents recebem csrf,
+idempotency_key UUID e action, com document_text_id ou purpose_version_id respectivamente.
+Repetir a mesma requisição usa a mesma chave. Escolhas em versões antigas e conflitos retornam 409.
+Sem sessão, 401. Origem ou CSRF inválido, 403. Entrada inválida, 400. Banco indisponível, 503.
+O gate interno protectedOperation verifica a sessão, CSRF e requisitos na transação da
+operação dependente e responde legal_pending (403) se necessário. Só repositórios internos
+auditados podem receber a transação. Nenhuma rota de negócio foi criada. O runtime é fronteira
+de confiança. RLS é defesa adicional, não protege contra comprometimento do próprio runtime.
+O contexto legal é global e incompatível com o contexto de tenant. Nenhuma concessão por
+clube, modalidade, campanha, mídia, assinatura ou patrocínio deriva dessas escolhas.
+
+Retenção restrita ao laboratório descartável. A evidência não inclui IP, e-mail, cookies,
+tokens ou corpo da requisição. Antes de uso real, definir retenção e descarte, inventário
+por finalidade, canal verificado de direitos e autorizações por conteúdo e tenant em seus
+gates próprios. Não há envio externo, rastreamento opcional ou recebimento de dados reais.
+
+Rollback por imagem anterior com operações dependentes bloqueadas. Preservar tabelas,
+histórico e versões. Não retroceder ponteiros ou reativar finalidades antigas. Restaurar
+somente em cópia fechada, revogar sessões, desativar finalidades e reconciliar retiradas
+posteriores ao backup antes de qualquer reabertura. O ensaio restore-test.sh desativa as
+finalidades na cópia. Uma nova versão exige escolha nova. Manter documentação, direitos,
+suporte e logout acessíveis durante a contingência.

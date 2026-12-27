@@ -25,12 +25,16 @@ function redirect(res:ServerResponse,target:string){
   res.end();
 }
 
+function validMutation(req:Request,sessions:Sessions){
+  const token=cookie(req,challenge);
+  return !!token && req.headers.origin===origin && req.body?.csrf===sessions.csrf(token);
+}
+
 @Controller('auth')
 class AuthController {
   constructor(private readonly sessions:Sessions){}
   private valid(req:Request){
-    const token=cookie(req,challenge);
-    return !!token && req.headers.origin===origin && req.body?.csrf===this.sessions.csrf(token);
+    return validMutation(req,this.sessions);
   }
   private limit(req:Request,route:string,n:number){
     const address=req.headers['x-forwarded-for']??req.socket.remoteAddress;
@@ -112,16 +116,19 @@ export class AuthModule implements NestModule {
     consumer.apply((req:Request,res:ServerResponse,next:()=>void)=>{
       const key=cookie(req,sid);
       if(!key)return next();
-      actor.run(async()=>{
+      actor.run({valid:()=>validMutation(req,this.sessions),resolve:async()=>{
         if(res.destroyed || res.writableEnded)return null;
         return (await this.sessions.check(key))?.account??null;
-      },next);
+      }},next);
     }).forRoutes('*path');
   }
 }
 
 // Store only a server resolver. Revalidate the opaque cookie on every policy evaluation.
-const actor=new AsyncLocalStorage<()=>Promise<string|null>>();
+const actor=new AsyncLocalStorage<{resolve:()=>Promise<string|null>;valid:()=>boolean}>();
 export async function authenticatedActor():Promise<string|null>{
-  return actor.getStore()?.()??null;
+  return actor.getStore()?.resolve()??null;
+}
+export function validActorMutation():boolean{
+  return actor.getStore()?.valid()??false;
 }
