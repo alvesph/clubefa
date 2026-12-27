@@ -19,9 +19,32 @@ async function run(){
     const res=await fetch(origin+path,{method,redirect:'error',signal:AbortSignal.timeout(8000),
       headers:{Authorization:'Bearer '+access_token,'Content-Type':'application/json'},
       body:payload?JSON.stringify(payload):undefined});
-    if(expected){assert.equal(res.status,expected);return;}
+    if(expected){assert.equal(res.status,expected);return res;}
     if(!res.ok)throw Error('admin '+res.status+' '+method+' '+path.split('/')[4]);
     if(method==='GET')return res.json();
+  }
+  async function createFixture(data){
+    const response=await request(realm+'/users','POST',data,201);
+    const id=response.headers.get('location')?.split('/').pop();
+    assert.match(id,/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i);
+    return id;
+  }
+  async function ownedFixture(probe,kind){
+    const patterns={brute:/^brute-[a-f0-9]{24}$/,timing:/^timing-[a-f0-9]{24}$/,policy:/^policy-[a-f0-9]{20}$/};
+    assert.match(probe.username,patterns[kind]);
+    const users=await request(realm+'/users?exact=true&username='+encodeURIComponent(probe.username));
+    if(users.length===0)return;
+    assert.equal(users.length,1);
+    const user=users[0];
+    assert.match(probe.id,/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i);
+    assert.equal(user.id,probe.id);
+    assert.equal(user.username,probe.username);
+    assert.equal(user.email,probe.username+'@example.invalid');
+    assert.equal(user.enabled,kind!=='policy');
+    assert.equal(user.firstName,kind==='policy'?'Nome sintético longo':'Synthetic');
+    assert.equal(user.lastName,{brute:'Probe',timing:'Timing',policy:'Teste'}[kind]);
+    assert.ok(!user.serviceAccountClientId);
+    return realm+'/users/'+user.id;
   }
   const clients=await request('/admin/realms/master/clients?clientId='+client);
   assert.equal(clients.length,1);
@@ -49,11 +72,9 @@ async function run(){
       const username='policy-'+require('node:crypto').randomBytes(10).toString('hex');
       const email=username+'@example.invalid';
       const firstName='Nome sintético longo';
-      const path=realm+'/users';
-      await request(path,'POST',{username,email,firstName,lastName:'Teste',enabled:false});
-      const [fixture]=await request(path+'?exact=true&username='+username);
-      assert.ok(fixture && !fixture.enabled && fixture.username===username);
-      const item=path+'/'+fixture.id;
+      const id=await createFixture({username,email,firstName,lastName:'Teste',enabled:false});
+      const item=await ownedFixture({id,username},'policy');
+      assert.ok(item);
       try {
         const phrase=n=>require('node:crypto').randomBytes(n).toString('hex').slice(0,n);
         for(const [label,value,expected] of [
@@ -69,7 +90,10 @@ async function run(){
             throw error;
           }
         }
-      } finally {await request(item,'DELETE');}
+      } finally {
+        assert.equal(await ownedFixture({id,username},'policy'),item);
+        await request(item,'DELETE');
+      }
     }
     if(process.argv.includes('--inspect-admin')){
       stage='admin';
@@ -102,11 +126,12 @@ async function run(){
         waitSeconds:settings.waitIncrementSeconds};
       assert.ok(probe.waitSeconds>=60 && probe.waitSeconds<=900);
       require('node:fs').writeFileSync(bruteFile,JSON.stringify(probe),{mode:0o600});
-      await request(realm+'/users','POST',{username:probe.username,email:probe.username+'@example.invalid',
-        emailVerified:true,enabled:true,firstName:'Synthetic',lastName:'Probe'},201);
-      const [fixture]=await request(realm+'/users?exact=true&username='+encodeURIComponent(probe.username));
-      assert.ok(fixture && fixture.enabled);
-      await request(realm+'/users/'+fixture.id+'/reset-password','PUT',
+      probe.id=await createFixture({username:probe.username,email:probe.username+'@example.invalid',
+        emailVerified:true,enabled:true,firstName:'Synthetic',lastName:'Probe'});
+      require('node:fs').writeFileSync(bruteFile,JSON.stringify(probe));
+      const item=await ownedFixture(probe,'brute');
+      assert.ok(item);
+      await request(item+'/reset-password','PUT',
         {type:'password',value:probe.password,temporary:false},204);
       console.log('PASS disposable brute-force fixture created');
     }
@@ -121,69 +146,51 @@ async function run(){
       }));
       fs.writeFileSync(bruteFile,JSON.stringify({warmup:probes[0],users:probes.slice(1)}),{mode:0o600});
       for(const probe of probes){
-        await request(realm+'/users','POST',{username:probe.username,email:probe.username+'@example.invalid',
-          emailVerified:true,enabled:true,firstName:'Synthetic',lastName:'Timing'},201);
-        const [fixture]=await request(realm+'/users?exact=true&username='+encodeURIComponent(probe.username));
-        assert.ok(fixture && fixture.enabled);
-        await request(realm+'/users/'+fixture.id+'/reset-password','PUT',
+        probe.id=await createFixture({username:probe.username,email:probe.username+'@example.invalid',
+          emailVerified:true,enabled:true,firstName:'Synthetic',lastName:'Timing'});
+        fs.writeFileSync(bruteFile,JSON.stringify({warmup:probes[0],users:probes.slice(1)}));
+        const item=await ownedFixture(probe,'timing');
+        assert.ok(item);
+        await request(item+'/reset-password','PUT',
           {type:'password',value:probe.password,temporary:false},204);
       }
       console.log('PASS disposable timing fixtures created');
     }
-    if(process.argv.includes('--delete-bruteforce')){
-      stage='fixture';
-      const probeFile=require('node:fs');
-      const contents=probeFile.readFileSync(bruteFile,'utf8');
-      if(contents){
-        const probe=JSON.parse(contents);
-        const path=realm+'/users?exact=true&username='+encodeURIComponent(probe.username);
-        const fixtures=await request(path);
-        for(const fixture of fixtures){
-          const user=realm+'/users/'+fixture.id;
-          if((await request(user+'/sessions')).length)await request(user+'/logout','POST');
-          assert.equal((await request(user+'/sessions')).length,0);
-          await request(user,'DELETE',undefined,204);
-        }
-        assert.equal((await request(path)).length,0);
-      }
-      probeFile.writeFileSync(bruteFile,'');
-      console.log('PASS disposable brute-force fixture removed');
-    }
-    if(process.argv.includes('--delete-timing')){
+    const timing=process.argv.includes('--delete-timing');
+    if(timing || process.argv.includes('--delete-bruteforce')){
       stage='fixture';
       const fs=require('node:fs');
       const contents=fs.readFileSync(bruteFile,'utf8');
       if(contents){
         const fixture=JSON.parse(contents);
-        const probes=[fixture.warmup,...fixture.users];
-        assert.equal(probes.length,21);
+        const probes=timing?[fixture.warmup,...fixture.users]:[fixture];
+        const kind=timing?'timing':'brute';
+        assert.equal(probes.length,timing?21:1);
+        assert.equal(new Set(probes.map(p=>p.username)).size,probes.length);
+        // Reject a mismatched batch before the first logout or deletion.
+        for(const probe of probes)await ownedFixture(probe,kind);
         for(const probe of probes){
-          const path=realm+'/users?exact=true&username='+encodeURIComponent(probe.username);
-          const fixtures=await request(path);
-          for(const user of fixtures){
-            const item=realm+'/users/'+user.id;
-            if((await request(item+'/sessions')).length)await request(item+'/logout','POST');
-            assert.equal((await request(item+'/sessions')).length,0);
-            await request(item,'DELETE',undefined,204);
-          }
-          assert.equal((await request(path)).length,0);
+          const item=await ownedFixture(probe,kind);
+          if(!item)continue;
+          if((await request(item+'/sessions')).length)await request(item+'/logout','POST');
+          assert.equal((await request(item+'/sessions')).length,0);
+          assert.equal(await ownedFixture(probe,kind),item);
+          await request(item,'DELETE',undefined,204);
+          assert.equal(await ownedFixture(probe,kind),undefined);
         }
       }
       fs.writeFileSync(bruteFile,'');
-      console.log('PASS disposable timing fixtures removed');
+      console.log('PASS disposable fixtures removed');
     }
     const drill=process.argv.includes('--rotation-drill');
     if(drill){
       stage='rotation';
-      // Only a new, empty disposable realm. Never touch pre-existing providers.
-      const users=await request(realm+'/users');
-      assert.deepEqual(users.map(u=>u.username).sort(),['fator-lab','torcedor-lab']);
-      for(const user of users){
-        if((await request(realm+'/users/'+user.id+'/sessions')).length){
-          await request(realm+'/users/'+user.id+'/logout','POST');
-        }
-        assert.equal((await request(realm+'/users/'+user.id+'/sessions')).length,0);
+      async function requireIdleRealm(){
+        const users=await request(realm+'/users');
+        assert.deepEqual(users.map(u=>u.username).sort(),['fator-lab','torcedor-lab']);
+        for(const user of users)assert.equal((await request(realm+'/users/'+user.id+'/sessions')).length,0);
       }
+      await requireIdleRealm();
       const endpoint=realm+'/components';
       const keys=()=>request(realm+'/keys');
       const published=async kid=>(await request('/realms/clubefa/protocol/openid-connect/certs')).keys.some(k=>k.kid===kid);
@@ -191,6 +198,7 @@ async function run(){
       const priority=Math.max(...providers.map(p=>Number(p.config.priority?.[0]||0)))+1;
       const label='rotation-test-'+require('node:crypto').randomUUID();
       async function activate(rank){
+        await requireIdleRealm();
         await request(endpoint,'POST',{name:label+'-'+rank,parentId:settings.id,
           providerId:'rsa-generated',providerType:'org.keycloak.keys.KeyProvider',
           config:{priority:[String(rank)],enabled:['true'],active:['true'],algorithm:['RS256'],keySize:['3072']}});
@@ -206,8 +214,8 @@ async function run(){
       const next=await activate(priority+1);
       assert.notEqual(first.kid,next.kid);
       assert.ok(await published(first.kid));
-      for(const user of users)assert.equal((await request(realm+'/users/'+user.id+'/sessions')).length,0);
       assert.equal((await keys()).active.RS256,next.kid);
+      await requireIdleRealm();
       await request(endpoint+'/'+first.component.id,'PUT',{...first.component,
         config:{...first.component.config,active:['false'],enabled:['false']}});
       assert.equal(await published(first.kid),false);

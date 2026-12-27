@@ -1,13 +1,14 @@
 # P03-004 · Registro de pendências
 
-**P03-004 NÃO está concluída.** A11 ainda aguarda validação de NVDA e zoom nativo; A13 e A14 seguem abertos. O gate técnico exige resolver os bloqueadores aplicáveis e obter revisão de PH.
+**P03-004 NÃO está concluída.** A11 ainda aguarda validação de NVDA e zoom nativo; A13 teve triagem concluída e A14 segue aberto. O gate técnico exige resolver os bloqueadores aplicáveis e obter revisão de PH.
 
 | Situação | Itens |
 |---|---|
 | Corrigidos (6) | A01, A02, A07, A08, A10, A12 |
 | Parciais (3) | A06 (risco temporal residual), A11 (NVDA e zoom nativo pendentes), A15 |
 | Adiados — decisão, não correção (4) | A03, A04, A05, A09; aguardam registro em `docs/ai` e retorno nos respectivos gates |
-| Abertos (2) | A13, A14 |
+| Triagem concluída (1) | A13 |
+| Aberto (1) | A14 |
 
 Referência aprovada 69de3eba2d30acc33bd239ab2136cdf01997848c. Checkpoint do PR #16 edfd100f3e1e3b24e9f4894289457c0b5aca62d4 consultado separadamente. Plano 542b1e4. Somente laboratório descartável.
 
@@ -25,13 +26,13 @@ Referência aprovada 69de3eba2d30acc33bd239ab2136cdf01997848c. Checkpoint do PR 
 | A10 | CA de teste | Alta | Corrigido | TLS estrito, orientação Windows e WSL e remoção de confiança | Chromium com CA no NSS temporário, sem exceções TLS. Procedimento no README. Windows ainda requer validação manual | Não |
 | A11 | Aceite visual | Alta | Parcial | Light, Dracula, zoom nativo, teclado, leitor de tela e estados visuais revisados | PH aprovou a revisão visual básica em 25/12/2026. [16 capturas antes e depois](evidence/README.md) continuam disponíveis. NVDA e zoom nativo permanecem pendentes e impedem o fechamento do gate visual | Sim — A11 não pode ser fechado sem NVDA e zoom nativo |
 | A12 | ThemeToggle compartilhado | Média | Corrigido | Preferência inicial do SO, persistência, ação acessível, redução de movimento e tema no IdP | Moon no claro, Sun no escuro. Teste Chromium com Espaço, Tab, Enter, recarga e dois temas no Keycloak. Story ThemePreference | Não |
-| A13 | GitGuardian 44255109 | Alta | Aberto — triagem externa | Não concluir o gate sem confirmação do responsável pelo workspace. Não ocultar, reescrever ou suprimir o alerta sem autorização | 25/12/2026: PH decidiu manter a triagem aberta. `compose-check.sh` confirmou interpolação obrigatória sem senhas literais; o fornecedor ainda não confirmou o incidente | Sim |
+| A13 | GitGuardian 44255109 | Alta | Triagem concluída | Confirmar classificação pelo responsável e conferir o check | PH confirmou no painel oficial “Ignored — Not a secret (false positive)”. Duas interpolações obrigatórias no Compose. Check histórico abaixo | Não para triagem |
 | A14 | Política de senha | Alta | Aberto — lacuna não corrigida | Não ampliar a política nesta fase. Manter o bloqueio atual sem extensão e registrar como dívida até haver suporte nativo ou decisão futura. Corpus de comprometimento deve ser licenciado, versionado e atualizado offline | 25/12/2026: PH decidiu manter bloqueado. `--policy` recusou 14/129, lista local, username e e-mail e aceitou 15/128/unicode; o primeiro nome continuou aceito com HTTP 204 em vez de 400. Nenhuma extensão foi instalada | Sim para uso de dados reais; não para laboratório atual |
 | A15 | Verificação de e-mail e recuperação | Alta | Parcial | Confirmação obrigatória, reenvio limitado, expiração e replay; recuperação em 15 min só após aprovação | Expiração real em 900 s manteve email_verified falso. Confirmação válida mudou para verdadeiro. Reenvio imediato não duplicou a mensagem em 1,5 s; após 30 s, --resend recebeu nova mensagem e manteve a sessão fechada. Replay sem nova sessão. Recuperação permanece desabilitada por decisão de 25/12/2026 | Sim para recuperação futura |
 
 ### Checkpoint do PR #16
 
-O [comentário do GitGuardian](https://github.com/alvesph/clubefa/pull/15#issuecomment-8055487230) associa duas ocorrências do mesmo incidente ao compose.auth.yaml em 4a7d40b. As duas URLs nas linhas 28 e 29 usam interpolação obrigatória, assim como os outros nove campos sensíveis. O comentário não indica coordenadas individuais. Nenhuma senha literal foi encontrada nesse arquivo. O diretório privado gerado por prepare.sh não está na árvore. Na releitura de 25/12/2026 o comentário 8055487230 ainda exibia duas linhas Triggered. O status combinado do GitHub não trouxe uma conclusão do fornecedor. O comentário não prova o estado atual do painel privado. Aguardamos confirmação do responsável pelo workspace GitGuardian no incidente 44255109. Não houve supressão, reescrita ou encerramento externo do alerta.
+O [comentário do GitGuardian](https://github.com/alvesph/clubefa/pull/15#issuecomment-8055487230) associa duas ocorrências do mesmo incidente ao compose.auth.yaml em 4a7d40b. As duas URLs nas linhas 28 e 29 usam interpolação obrigatória, assim como os outros nove campos sensíveis. O comentário não indica coordenadas individuais. Nenhuma senha literal foi encontrada nesse arquivo. O diretório privado gerado por prepare.sh não está na árvore. PH confirmou a classificação no painel oficial. O [check histórico do PR #15](https://github.com/alvesph/clubefa/runs/160137830479) em 2ca8d4b permanece em failure. Não há check registrado em c40fc38. A triagem está encerrada, sem alegar check verde. Conferir o resultado do candidato final e reabrir a investigação somente com evidência nova.
 
 Em laboratório já provisionado, após recriar o IdP para montar a lista, execute na raiz com a função auth_lab do README. O comando de política retorna falha enquanto persistir a lacuna de nome. O ensaio de backchannel substitui a execução manual em dois terminais descrita anteriormente. Requer ausência de sessão ativa da fixture e nenhum uso simultâneo do laboratório.
 
