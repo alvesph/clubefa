@@ -7,11 +7,6 @@
   background:var(--background);
   color:var(--text);
 }
-.auth-tools {
-  position:absolute;
-  inset-block-start:max(var(--space-lg),env(safe-area-inset-top));
-  inset-inline-end:max(var(--space-lg),env(safe-area-inset-right));
-}
 .auth-screen main {width:min(100%,28rem);min-width:0;padding:0}
 .auth-brand {
   display:block;
@@ -26,14 +21,23 @@
 .auth-screen section {padding:clamp(var(--space-lg),6vw,var(--space-2xl));text-align:center}
 .auth-screen h1 {font-size:var(--font-title);line-height:var(--line-title);overflow-wrap:anywhere}
 .auth-screen .secondary {text-wrap:balance}
-.auth-label {
-  display:inline-block;
-  padding:var(--space-xs) var(--space-md);
-  border-radius:var(--radius-pill);
-  background:var(--surface-alt);
-  color:var(--accent);
-  font-size:var(--font-caption);
-  font-weight:var(--weight-bold);
-}
 .auth-screen form {display:grid;gap:var(--space-lg);margin-top:var(--space-xl)}
 .auth-screen button {white-space:normal;min-height:var(--touch-min)}
+.auth-screen a {color:var(--accent);text-underline-offset:var(--space-xs)}
+.auth-screen a:focus-visible {outline:2px solid var(--focus);outline-offset:var(--space-xs)}
+.auth-screen .auth-wide {width:min(100%,36rem)}
+.auth-screen :is(section,article,form) {min-width:0;overflow-wrap:anywhere}
+.auth-screen section > .secondary {margin:var(--space-md) 0 var(--space-xl)}
+.auth-screen section > .cf-button {width:100%}
+.auth-caption {display:block;color:var(--text-secondary);font-size:var(--font-caption);text-align:center}
+.legal-links {display:flex;justify-content:center;column-gap:var(--space-lg);flex-wrap:wrap;margin-block:var(--space-lg) var(--space-xs);font-size:var(--font-caption)}
+.legal-links a,.legal-actions a,.auth-return a {display:inline-flex;align-items:center;justify-content:center;min-height:var(--touch-min)}
+.auth-return {margin:var(--space-md) 0 0}
+.legal,.legal-actions {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-lg);text-align:start}
+.legal h2,.legal p {margin-bottom:var(--space-sm)}
+.legal form {margin:0;text-align:center}
+.legal .cf-notice {text-align:start}
+.legal-kicker {text-transform:uppercase;font-weight:var(--weight-bold);font-size:var(--font-caption);color:var(--accent)}
+.legal-group {border-block-start:1px solid var(--border);padding-block-start:var(--space-lg)}
+.legal-group time {font-size:var(--font-caption);color:var(--text-secondary)}
+.legal-actions {gap:var(--space-sm)}

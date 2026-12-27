@@ -66,7 +66,9 @@ async function capture(page,screen,theme){
       const result=await page.evaluate(()=>{
         const brand=document.querySelector('.auth-brand,#kc-header-wrapper').getBoundingClientRect();
         const card=document.querySelector('.cf-surface,.pf-v5-c-login__main').getBoundingClientRect();
-        return [brand.x+brand.width/2-innerWidth/2,card.x+card.width/2-innerWidth/2,(brand.top+card.bottom-innerHeight)/2];
+        const group=document.querySelector('.auth-screen main,.pf-v5-c-login__container').getBoundingClientRect();
+          return [brand.x+brand.width/2-innerWidth/2,card.x+card.width/2-innerWidth/2,
+            group.height<innerHeight-152?(group.top+group.bottom-innerHeight)/2:0];
       });
       console.log('offsets',screen,width,result);
       assert.ok(result.every(x=>Math.abs(x)<=2));
@@ -100,31 +102,34 @@ async function run(){
     page.setDefaultTimeout(45000);
     page.on('response',r=>{const u=new URL(r.url());if(r.request().isNavigationRequest())console.log(r.status(),u.hostname,u.pathname);});
     await page.goto(base+'/entrar');
+    const legal=process.argv.includes('--legal')?require('./legal-browser.cjs'):null;
+    if(legal){
+      stage='legal-public';
+      const visitor=await browser.newContext();
+      try{await legal(await visitor.newPage(),base,'visitor');}
+      finally{await visitor.close();}
+    }
+    if(process.argv.includes('--ux')){
+      stage='ux';
+      await context.close();
+      await require('./ux.cjs')(browser,base);
+      return;
+    }
     const login=page.getByRole('button',{name:'Entrar',exact:true});
     await login.waitFor();
     for(const width of [320,390,768,1440]){
       await page.setViewportSize({width,height:800});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     }
-    stage='theme-toggle';
-    const toggle=page.locator('.cf-theme-toggle');
-    const icon=factor?'sun':'moon';
-    await toggle.locator('.lucide-'+icon).waitFor();
-    assert.equal(await toggle.getAttribute('title'),factor?'Ativar tema claro':'Ativar tema escuro');
-    assert.equal(await toggle.getAttribute('aria-label'),await toggle.getAttribute('title'));
-    if(factor)assert.equal(await toggle.evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
-    await toggle.focus();
-    await page.keyboard.press('Space');
-    await toggle.locator('.lucide-'+(factor?'moon':'sun')).waitFor();
-    await page.reload();
-    await login.waitFor();
-    const theme=factor?'light':'dark';
+    stage='automatic-preferences';
+    assert.equal(await page.locator('.cf-theme-toggle,select').count(),0);
+    await page.getByRole('link',{name:'English',exact:true}).waitFor();
+    const theme=factor?'dark':'light';
     await page.locator('[data-theme='+theme+']').waitFor();
     await page.evaluate(()=>Promise.all(document.getAnimations().map(a=>a.finished)));
     stage='app-layout';
     await visual(page,'button[type=submit]');
     await capture(page,'app',theme);
-    await toggle.focus();
     await page.keyboard.press('Tab');
     assert.ok(await login.evaluate(el=>el===document.activeElement));
     stage='csrf';
@@ -391,17 +396,29 @@ async function run(){
       if(process.argv.includes('--expiry')||process.argv.includes('--resend'))assert.ok(consumed);
       console.log('PASS TOTP challenge');
     }
-    await page.waitForURL(base+'/entrar*');
     stage='session';
-    await page.getByText('Sessão ativa',{exact:true}).waitFor();
+    const sessionReady=async tab=>{
+      await tab.getByRole('button',{name:'Sair',exact:true}).waitFor();
+      const session=await tab.evaluate(()=>fetch('/auth/session').then(r=>r.json()));
+      assert.equal(session.authenticated,true);
+      if(new URL(tab.url()).pathname==='/legal'){
+        assert.equal(new URL(tab.url()).searchParams.get('view'),'review');
+        const response=await context.request.post(base+'/auth/check',{form:{csrf:session.csrf},headers:{Origin:base}});
+        assert.equal(response.status(),200);
+        assert.equal((await response.json()).authenticated,true);
+      }else{
+        await tab.getByText('Sessão ativa',{exact:true}).waitFor();
+        await tab.getByRole('button',{name:'Verificar sessão'}).click();
+        await tab.getByText('Sessão confirmada pelo servidor.').waitFor();
+      }
+    };
+    await sessionReady(page);
     const cookie=(await context.cookies(base)).find(c=>c.name==='__Host-clubefa');
     assert.ok(cookie?.secure && cookie.httpOnly && cookie.sameSite==='Lax');
-    assert.ok(await page.evaluate(()=>Object.keys(localStorage).every(k=>k==='cf-theme')));
-    await page.getByRole('button',{name:'Verificar sessão'}).click();
-    await page.getByText('Sessão confirmada pelo servidor.').waitFor();
+    assert.ok(await page.evaluate(()=>Object.keys(localStorage).every(k=>['cf-theme','cf-locale'].includes(k))));
     const other=await context.newPage();
     await other.goto(base+'/entrar');
-    await other.getByText('Sessão ativa',{exact:true}).waitFor();
+    await sessionReady(other);
     await checkpoint('verified');
     if(process.argv.includes('--faults')){
       const input=require('node:readline').createInterface({input:process.stdin})[Symbol.asyncIterator]();
@@ -425,8 +442,7 @@ async function run(){
         return response.ok && (await response.json()).authenticated;
       })));
       assert.deepEqual(parallel,[true,true]);
-      await page.getByRole('button',{name:'Verificar sessão'}).click();
-      await page.getByText('Sessão confirmada pelo servidor.').waitFor();
+      await sessionReady(page);
       const result=await context.request.get(base+'/auth/session');
       assert.equal((await result.json()).authenticated,true);
       console.log('PASS after access token expiry');
@@ -443,12 +459,14 @@ async function run(){
       console.log('PASS old cookie rejected');
       return;
     }
+    if(legal){stage='legal-private';await legal(page,base,'member');}
     stage='logout';
     await page.getByRole('button',{name:'Sair'}).click();
     await page.waitForURL(base+'/signed-out');
     assert.equal(await other.evaluate(()=>fetch('/auth/session').then(r=>r.json()).then(x=>x.authenticated)),false);
     const stale=await context.request.get(base+'/auth/session',{headers:{cookie:cookie.name+'='+cookie.value}});
     assert.equal((await stale.json()).authenticated,false);
+    if(legal)await legal(page,base,'logout');
     if(consumed){
       await checkpoint('logout');
       const isolated=await browser.newContext();

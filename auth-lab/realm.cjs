@@ -5,7 +5,7 @@ const password=randomBytes(24).toString('base64url');
 const origin='https://app.localhost:8443';
 const realm={
   realm:'clubefa',enabled:true,displayName:'ClubeFã',sslRequired:'all',
-  loginTheme:'clubefa',internationalizationEnabled:true,supportedLocales:['pt-BR'],defaultLocale:'pt-BR',
+  loginTheme:'clubefa',internationalizationEnabled:true,supportedLocales:['pt-BR','en-US'],defaultLocale:'pt-BR',
   ...require('./policy.cjs'),editUsernameAllowed:false,
   rememberMe:false,bruteForceProtected:true,failureFactor:5,waitIncrementSeconds:60,maxFailureWaitSeconds:900,
   accessTokenLifespan:300,ssoSessionIdleTimeout:1800,ssoSessionMaxLifespan:43200,

@@ -14,6 +14,8 @@ for source in lab clubefa_keycloak; do
 BEGIN;
 UPDATE auth_session.sessions SET sealed=NULL,revoked=now() WHERE revoked IS NULL;
 DELETE FROM auth_session.pending;
+-- A restored snapshot may predate a withdrawal. Disable all purposes until a fresh revision.
+UPDATE legal_privacy.consent_purpose_version SET active=false WHERE active;
 COMMIT;
 SELECT count(*) AS accounts FROM identity.user_account;
 SELECT count(*) AS usable FROM auth_session.sessions WHERE sealed IS NOT NULL OR revoked IS NULL;

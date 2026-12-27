@@ -17,7 +17,7 @@ function contrast(a,b){
 test('tokens: contraste das combinações semânticas fundamentais nos dois temas',()=>{
   const pairs=[['text','background',4.5],['text','surface',4.5],['textSecondary','surface',4.5],
     ['accent','onAccent',4.5],['destructive','onDestructive',4.5],['controlBorder','surface',3],
-    ['focus','background',3],['error','surface',4.5]];
+    ['success','surface',4.5],['text','surfaceAlt',4.5],['accent','surface',4.5],['accent','background',4.5],['focus','background',3],['error','surface',4.5]];
   for(const theme of ['light','dark'])for(const [a,b,min]of pairs){
     const colors=tokens.color[theme];
     assert.ok(contrast(colors[a],colors[b])>=min,`${theme} ${a}/${b}`);

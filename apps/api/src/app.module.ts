@@ -1,3 +1,5 @@
+import { LegalModule } from './legal/legal.module.js';
+import { legalReadiness } from './legal/readiness.js';
 import { AuthModule } from './auth/auth.module.js';
 import { TenancyModule } from './tenancy/transaction.js';
 import { ClubsModule } from './clubs/clubs.module.js';
@@ -16,7 +18,7 @@ export class DatabaseHealth {
   async ready(): Promise<boolean> {
     return probe('db.ready', async () => {
       try {
-        const result = await this.pool.query(`SELECT (${identityReadiness}) AND (${clubsReadiness}) AS ready`);
+        const result = await this.pool.query(`SELECT (${identityReadiness}) AND (${clubsReadiness}) AND (${legalReadiness}) AS ready`);
         return result.rows[0]?.ready === true;
       } catch { return false; }
     });
@@ -40,5 +42,5 @@ export class HealthController {
 @Module({imports:[DatabaseModule],controllers:[HealthController],providers:[DatabaseHealth]})
 export class FoundationModule {}
 
-@Module({imports:[FoundationModule, IdentityModule, ClubsModule, TenancyModule, ...(process.env.SESSION_DATABASE_URL ? [AuthModule] : [])]})
+@Module({imports:[FoundationModule, LegalModule, IdentityModule, ClubsModule, TenancyModule, ...(process.env.SESSION_DATABASE_URL ? [AuthModule] : [])]})
 export class AppModule {}

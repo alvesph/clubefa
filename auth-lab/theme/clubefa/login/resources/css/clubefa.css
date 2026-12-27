@@ -58,3 +58,5 @@ html[data-theme] body :is(input,button,a):focus-visible{outline:2px solid var(--
 html[data-theme] .pf-v5-c-login__main {margin:0}
 html[data-theme] form button[type=submit] {font-weight:var(--weight-semibold)}
 html[data-theme] .pf-v5-c-input-group__item {border:0;box-shadow:none}
+html[data-theme] .cf-language {text-align:center;margin-top:var(--space-lg);font-size:var(--font-caption)}
+html[data-theme] .cf-language a {display:inline-flex;align-items:center;min-height:var(--touch-min);text-decoration:underline;text-underline-offset:var(--space-xs)}

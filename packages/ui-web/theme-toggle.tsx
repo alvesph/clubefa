@@ -11,16 +11,16 @@ function preference():Theme {
     const saved=localStorage.getItem(key);
     if(saved==='light'||saved==='dark')return saved;
   } catch { /* Private browsing may restrict storage. */ }
-  return window.matchMedia(query).matches?'dark':'light';
+  return window.matchMedia?.(query).matches?'dark':'light';
 }
 function subscribe(update:()=>void){
-  const media=window.matchMedia(query);
-  media.addEventListener('change',update);
+  const media=window.matchMedia?.(query);
+  media?.addEventListener('change',update);
   window.addEventListener('storage',update);
   window.addEventListener('pageshow',update);
   window.addEventListener(key,update);
   return ()=>{
-    media.removeEventListener('change',update);
+    media?.removeEventListener('change',update);
     window.removeEventListener('storage',update);
     window.removeEventListener('pageshow',update);
     window.removeEventListener(key,update);
@@ -41,9 +41,9 @@ export function useTheme(){
   return {theme,toggle};
 }
 
-export function ThemeToggle({theme,toggle}:{theme:Theme;toggle:()=>void}){
+export function ThemeToggle({theme,toggle,locale}:{locale?:string;theme:Theme;toggle:()=>void}){
   const Icon=theme==='dark'?Sun:Moon;
-  const label=theme==='dark'?'Ativar tema claro':'Ativar tema escuro';
+  const label=locale==='en-US'?(theme==='dark'?'Switch to light theme':'Switch to dark theme'):theme==='dark'?'Ativar tema claro':'Ativar tema escuro';
   return <button type="button" className="cf-button cf-button--secondary cf-theme-toggle"
     title={label} aria-label={label} onClick={toggle}>
     <Icon key={theme} size={20} aria-hidden="true" focusable="false"/>

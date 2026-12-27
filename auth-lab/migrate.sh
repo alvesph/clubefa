@@ -10,3 +10,4 @@ export MIGRATION_DATABASE_URL="postgresql://clubefa_migrator:$MIGRATION_PASSWORD
 "${compose[@]}" exec -T -e MIGRATION_DATABASE_URL kit npm run db:migrate -w @clubefa/api
 export PGPASSWORD=$MIGRATION_PASSWORD
 "${compose[@]}" exec -T -e PGPASSWORD db psql -v ON_ERROR_STOP=1 -X -h 127.0.0.1 -U clubefa_migrator -d lab < auth-lab/fixture.sql
+"${compose[@]}" exec -T -e PGPASSWORD db psql -v ON_ERROR_STOP=1 -X -h 127.0.0.1 -U clubefa_migrator -d lab < auth-lab/legal.sql
