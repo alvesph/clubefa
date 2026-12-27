@@ -10,3 +10,4 @@ coverage/
 next-env.d.ts
 
 packages/contracts/build-id.json
+/.auth-lab/

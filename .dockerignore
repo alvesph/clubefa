@@ -13,3 +13,5 @@ packages/contracts/build-id.json
 .codex
 .agents
 tests/tenancy
+.auth-lab
+auth-lab

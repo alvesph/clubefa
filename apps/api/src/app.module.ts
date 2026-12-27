@@ -1,3 +1,4 @@
+import { AuthModule } from './auth/auth.module.js';
 import { TenancyModule } from './tenancy/transaction.js';
 import { ClubsModule } from './clubs/clubs.module.js';
 import { clubsReadiness } from './clubs/readiness.js';
@@ -39,5 +40,5 @@ export class HealthController {
 @Module({imports:[DatabaseModule],controllers:[HealthController],providers:[DatabaseHealth]})
 export class FoundationModule {}
 
-@Module({imports:[FoundationModule, IdentityModule, ClubsModule, TenancyModule]})
+@Module({imports:[FoundationModule, IdentityModule, ClubsModule, TenancyModule, ...(process.env.SESSION_DATABASE_URL ? [AuthModule] : [])]})
 export class AppModule {}

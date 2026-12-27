@@ -29,7 +29,7 @@ async function checkField(page) {
   const browser=await chromium.launch(executablePath?{executablePath,headless:true,args:['--disable-gpu','--no-zygote','--single-process','--disable-software-rasterizer','--use-gl=disabled','--disable-features=Vulkan']}:{headless:true});
   const failures=[];
   try{
-    const context=await browser.newContext({reducedMotion:'reduce'});
+    const context=await browser.newContext({reducedMotion:'reduce',colorScheme:'light'});
     const page=await context.newPage();
     page.on('pageerror',err=>failures.push(err.message));
     for(const width of [320,390,768,1024,1440,1920]){
@@ -39,9 +39,9 @@ async function checkField(page) {
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'overflow '+width);
       await checkField(page);
       await page.keyboard.press('Tab');
-      assert.equal(await page.getByRole('button',{name:'Tema Dracula'}).evaluate(e=>e===document.activeElement),true);
+      assert.equal(await page.getByRole('button',{name:'Ativar tema escuro'}).evaluate(e=>e===document.activeElement),true);
       await page.keyboard.press('Enter');
-      await page.getByRole('button',{name:'Tema claro'}).waitFor();
+      await page.getByRole('button',{name:'Ativar tema claro'}).waitFor();
       assert.equal(await page.locator('[data-theme=dark]').count(),1);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
       await checkField(page);
@@ -51,6 +51,7 @@ async function checkField(page) {
       assert.equal(await page.getByRole('button',{name:'Confirmar'}).isEnabled(),true);
       await page.getByLabel('Nome de exibição').fill('Teste');
       assert.equal(await page.getByLabel('Nome de exibição').inputValue(),'Teste');
+      await page.getByRole('button',{name:'Ativar tema claro'}).click();
       console.log('Chromium: '+width+'px light/Dracula, keyboard, loading, form, reflow OK');
     }
     assert.deepEqual(failures,[]);

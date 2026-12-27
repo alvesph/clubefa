@@ -96,7 +96,7 @@ health "$net-new" 503
 export MIGRATION_DATABASE_URL="postgresql://clubefa_migrator:$MIGRATION_PASSWORD@$dst/fixture"
 docker run --rm --network "$net" -e MIGRATION_DATABASE_URL "$p03" npm run db:migrate -w @clubefa/api
 unset MIGRATION_DATABASE_URL
-[[ $(sql "$dst" 'SELECT count(*) FROM drizzle.__drizzle_migrations') == 2 ]]
+[[ $(sql "$dst" 'SELECT count(*) FROM drizzle.__drizzle_migrations') == 3 ]]
 health "$net-new" 200
 drift() {
   echo "Teste de incompatibilidade: $1"
