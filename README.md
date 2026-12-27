@@ -292,20 +292,10 @@ fatia. A URL histórica usa `variant` para apontar ao texto exato sem trocar o i
 
 A origem da aplicação continua `https://app.localhost:8443`. Uma porta de host diferente
 muda o Origin do navegador. POST direto por 18443 com CSRF válido resultou em 403 e corpo
-vazio JSON. Não substituir o cabeçalho no proxy. Mapear o destino de rede dos dois nomes
-mantendo as URLs autorizadas no navegador. Para o laboratório UX em 28443, após validar
-e confiar na CA pública exclusiva do ensaio conforme o procedimento acima, abrir um perfil
-isolado no Windows. Não reutilizar o perfil dos demais laboratórios.
-
-```powershell
-& "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" `
-  "--user-data-dir=$env:TEMP\ClubeFa-UX21" `
-  "--host-resolver-rules=MAP app.localhost:8443 127.0.0.1:28443, MAP id.localhost:8443 127.0.0.1:28443" `
-  "https://app.localhost:8443/entrar"
-```
-
-Antes do login confirmar o seletor de idioma, o tema Paper ou Dracula Vintage e a CA do
-laboratório. Se o navegador ignorar a regra, interromper o ensaio. Não aceitar exceções TLS.
+vazio JSON. Não substituir o cabeçalho no proxy. Com o laboratório na porta padrão e
+a CA pública validada e confiável, abrir https://app.localhost:8443/entrar diretamente.
+Verificar idioma e aparência do sistema, troca de idioma no rodapé e continuidade no
+Keycloak. Preferências manuais locais têm precedência. Não aceitar exceções TLS.
 Fechar o perfil e remover a confiança dessa CA ao final. As capturas públicas de --ux ficam
 em /tmp/ux no browser. Não publicar telas com credenciais, cookies, tokens ou dados reais.
 

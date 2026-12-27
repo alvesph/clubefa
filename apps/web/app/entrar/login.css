@@ -7,11 +7,6 @@
   background:var(--background);
   color:var(--text);
 }
-.auth-tools {
-  position:absolute;
-  inset-block-start:max(var(--space-lg),env(safe-area-inset-top));
-  inset-inline-end:max(var(--space-lg),env(safe-area-inset-right));
-}
 .auth-screen main {width:min(100%,28rem);min-width:0;padding:0}
 .auth-brand {
   display:block;
@@ -30,9 +25,6 @@
 .auth-screen button {white-space:normal;min-height:var(--touch-min)}
 .auth-screen a {color:var(--accent);text-underline-offset:var(--space-xs)}
 .auth-screen a:focus-visible {outline:2px solid var(--focus);outline-offset:var(--space-xs)}
-.auth-tools {display:flex;gap:var(--space-sm)}
-.auth-tools select {color:var(--text);font:inherit;background:var(--surface);border:1px solid var(--control-border);border-radius:var(--radius-sm);padding-inline:var(--space-md)}
-.auth-tools select:focus-visible {outline:2px solid var(--focus);outline-offset:var(--space-xs)}
 .auth-screen .auth-wide {width:min(100%,36rem)}
 .auth-screen :is(section,article,form) {min-width:0;overflow-wrap:anywhere}
 .auth-screen section > .secondary {margin:var(--space-md) 0 var(--space-xl)}

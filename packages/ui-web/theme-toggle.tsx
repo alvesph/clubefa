@@ -11,16 +11,16 @@ function preference():Theme {
     const saved=localStorage.getItem(key);
     if(saved==='light'||saved==='dark')return saved;
   } catch { /* Private browsing may restrict storage. */ }
-  return window.matchMedia(query).matches?'dark':'light';
+  return window.matchMedia?.(query).matches?'dark':'light';
 }
 function subscribe(update:()=>void){
-  const media=window.matchMedia(query);
-  media.addEventListener('change',update);
+  const media=window.matchMedia?.(query);
+  media?.addEventListener('change',update);
   window.addEventListener('storage',update);
   window.addEventListener('pageshow',update);
   window.addEventListener(key,update);
   return ()=>{
-    media.removeEventListener('change',update);
+    media?.removeEventListener('change',update);
     window.removeEventListener('storage',update);
     window.removeEventListener('pageshow',update);
     window.removeEventListener(key,update);

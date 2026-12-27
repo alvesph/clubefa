@@ -15,11 +15,12 @@ module.exports=async function legal(page,base,phase){
     assert.equal(await status(),401);
     await page.locator('.cf-reading p[lang=en-US]').waitFor();
     await widths();
-    await page.locator('select').selectOption('pt-BR');
+    await page.getByRole('link',{name:'Português'}).click();
     await page.locator('.cf-reading p[lang=pt-BR]').waitFor();
     await page.goto(base+'/legal?view=privacy_notice');
     await page.locator('.cf-reading p[lang=pt-BR]').waitFor();
-    await page.locator('.cf-theme-toggle').click();
+    await page.emulateMedia({colorScheme:'dark'});
+    await page.locator('[data-theme=dark]').waitFor();
     await widths();
     await page.goto(base+'/legal?view=rights');
     await page.getByText(/Canal simulado/).waitFor();
