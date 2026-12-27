@@ -18,4 +18,9 @@ Relatórios completos persistem nos comentários dos PRs de código. Este índic
 
 SHA documental usado nos três primeiros relatórios: d6525447d2e1519a0a40b871fd94ca547d75c6f6. Gate 2 aceito no escopo da fundação, placeholders até ativos autorizados. Merge posterior explicitamente autorizado e realizado no PR #4; relatório usou docs/ai c617e0335ce900804ab2cbf659b55196b7c60baa. A suíte completa foi executada antes do merge, não repetida integralmente depois; árvore idêntica e health local confirmado. Dívidas: otimização de chown, avisos de bundle/ESLint/allowScripts, ativos finais e revisão de acessibilidade contínua. A evidência de telemetria se limita a sinais testados localmente, sem Collector ou exportadores externos. [Status](../../PROJECT_STATUS.md).
 
+
+## Checkpoint de revisão — 26/12/2026
+
+| Tarefa | Código | Evidência | Estado |
+|---|---|---|---|
 | P03-004 — revisão de encerramento 26/12 | 2ca8d4b9a59fe639f0859171bd43837f9d24a4de / c40fc389f03f3cf645c117776ee357fa37ab5261 (Copilot, ainda não integrado na consulta) | [PR #15](https://github.com/alvesph/clubefa/pull/15) · [branch QA](https://github.com/alvesph/clubefa/tree/copilot/p03-004-lab-evidence) · pareceres Codex/Claude recebidos de PH | Integração condicionada; A13 falso positivo confirmado por PH, check histórico falho; duas correções do harness, A11 e aprovação dos gates pendentes. Nenhum teste reexecutado por ChatGPT. |
