@@ -121,3 +121,6 @@ Incluir na fatia transversal Retro Sports Editorial, sem alterar gates: ClubIden
 
 ## Checkpoint P03-004A — revisão UX (27/12/2026)
 Fundação técnica em PR #19: candidato validado tecnicamente conforme relatórios recebidos; aceite visual não concedido. Corrigir UX e consolidar a direção dos PRs #17/#18 nesta fatia, inclusive idioma inicial; entregar contratos candidatos faltantes como complemento documental. Manter PR #19 draft, regressão limitada ao impacto, aceite PH e revisão independente do delta. Não antecipar P03-005 nem reabrir P03-004 sem regressão demonstrada. Os gates técnicos aplicáveis ao novo SHA continuam obrigatórios; evidência reaproveitada precisa identificar a origem e impacto. [Tarefa](../tasks/P03-004A.md).
+
+## Limite final de UX da P03-004A
+PH definiu detecção automática de idioma/tema na jornada de acesso, troca pública discreta de idioma no rodapé e personalização permanente pós-login na fatia de perfil/i18n já prevista. Não criar nova tarefa/fase ou antecipar configurações autenticadas, cadastro funcional ou identidade contextual dos clubes. Prosseguir com ajuste pontual, aceite visual, gate do candidato, revisão do delta e autorização de merge. Preservar todos os gates de segurança.
