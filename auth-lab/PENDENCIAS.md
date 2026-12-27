@@ -28,7 +28,7 @@ Referência aprovada 69de3eba2d30acc33bd239ab2136cdf01997848c. Checkpoint do PR 
 | A12 | ThemeToggle compartilhado | Média | Corrigido | Preferência inicial do SO, persistência, ação acessível, redução de movimento e tema no IdP | Moon no claro, Sun no escuro. Teste Chromium com Espaço, Tab, Enter, recarga e dois temas no Keycloak. Story ThemePreference | Não |
 | A13 | GitGuardian 44255109 | Alta | Triagem concluída | Confirmar classificação pelo responsável e conferir o check | PH confirmou no painel oficial “Ignored — Not a secret (false positive)”. Duas interpolações obrigatórias no Compose. Check histórico abaixo | Não para triagem |
 | A14 | Política de senha | Alta | Aberto — lacuna não corrigida | Não ampliar a política nesta fase. Manter o bloqueio atual sem extensão e registrar como dívida até haver suporte nativo ou decisão futura. Corpus de comprometimento deve ser licenciado, versionado e atualizado offline | 25/12/2026: PH decidiu manter bloqueado. `--policy` recusou 14/129, lista local, username e e-mail e aceitou 15/128/unicode; o primeiro nome continuou aceito com HTTP 204 em vez de 400. Nenhuma extensão foi instalada | Sim para uso de dados reais; não para laboratório atual |
-| A15 | Verificação de e-mail e recuperação | Alta | Parcial | Confirmação obrigatória, reenvio limitado, expiração e replay; recuperação em 15 min só após aprovação | Expiração real em 900 s manteve email_verified falso. Confirmação válida mudou para verdadeiro. Reenvio imediato não duplicou a mensagem em 1,5 s; após 30 s, --resend recebeu nova mensagem e manteve a sessão fechada. Replay sem nova sessão. Recuperação permanece desabilitada por decisão de 25/12/2026 | Sim para recuperação futura |
+| A15 | Verificação de e-mail e recuperação | Alta | Parcial | Confirmação obrigatória, reenvio limitado, expiração e replay; recuperação em 15 min só após aprovação | Evidência histórica de expiração contestada pelo Copilot e substituída pelo ensaio A15 abaixo. Confirmação válida mudou para verdadeiro. Reenvio imediato não duplicou a mensagem em 1,5 s; após 30 s, --resend recebeu nova mensagem e manteve a sessão fechada. Replay sem nova sessão. Recuperação permanece desabilitada por decisão de 25/12/2026 | Sim para recuperação futura |
 
 ### Checkpoint do PR #16
 
@@ -104,4 +104,32 @@ Usar o [laboratório descrito no README](../README.md#p03-004--laboratório-loca
 - A manutenção com --inspect-admin lista apenas contagens do papel admin direto no master. Não cobre papéis compostos ou delegações. --rotate altera a chave ativa preservando a anterior. --retire-probe cria uma chave passiva, verifica publicação, desabilita apenas essa chave e verifica ausência no JWKS, sem interromper assinaturas ativas. Não executar rotações por rotina.
 - O ensaio --rotation-drill cria uma sobreposição de duas chaves RS256 em usuários sintéticos sem sessões, confirma a publicação da nova chave e da anterior, desativa apenas a primeira e verifica sua ausência no JWKS real.
 - A API usa `jose@6.3.1`; `createRemoteJWKSet` mantém o cache por 600000 ms por padrão. Não retirar uma chave logo após removê-la do JWKS: preservar sobreposição durante a validade máxima do token e aguardar/inutilizar caches consumidores antes de confirmar recusa.
-- --verify-lab prepara exclusivamente a fixture de TOTP sem sessões. Não utilizar durante uma demonstração. Testar no navegador com --otp --expiry e depois --otp --resend. O tempo do link é aguardado em relógio real. Não registrar códigos, e-mails ou URLs. Um retorno sem sessão não comprova, sozinho, que nenhum efeito interno ocorreu.
+- --verify-lab prepara exclusivamente a fixture de TOTP sem sessões. Não utilizar durante uma demonstração. Usar os dois comandos A15 abaixo. Os modos de e-mail do navegador exigem o acompanhamento dos bancos pelo script. O tempo do link é aguardado em relógio real. Não registrar códigos, e-mails ou URLs. Um retorno sem sessão não comprova, sozinho, que nenhum efeito interno ocorreu.
+
+
+### A15 — expiração de verificação de e-mail
+
+**Evidência anterior contradita.** O registro anterior indicava “Expiração real em 900 s manteve email_verified falso”. Na validação de `0f9f9fb`, o Copilot observou confirmação e sessão no IdP sem sessão BFF. A ausência de sessão BFF isoladamente não comprova rejeição.
+
+Reprodução no Keycloak 26.8.4 em Compose isolado, com uma mensagem nova, TOTP e nenhuma sessão autenticada anterior. O token tinha `iat=1798334369` e `exp=1798335269`. O registro online do IdP tinha `created_on=1798335257`, **12 s antes de exp**. O temporizador relativo do teste terminou antes do instante pretendido. Os relógios consultados no host, IdP e container do navegador ainda marcavam 1798335264 após a confirmação. A origem da diferença entre o temporizador e a hora civil não foi determinada. Não há evidência nessa reprodução de aceitação pelo IdP após exp.
+
+O [verificador do Keycloak](https://github.com/keycloak/keycloak/blob/26.8.4/services/src/main/java/org/keycloak/services/resources/LoginActionsService.java#L570-L600) verifica atividade e assinatura. Em [JsonWebToken](https://github.com/keycloak/keycloak/blob/26.8.4/core/src/main/java/org/keycloak/representations/JsonWebToken.java#L93-L132) a tolerância se aplica ao início da validade. A expiração usa hora atual maior que exp.
+
+**Novo ensaio.** O teste exige uma mensagem nova da fixture, verifica tipo, emissor, cliente, destinatário, subject e 900 s de validade. Consulta relógios do processo, da página e da resposta HTTP antes do clique. O primeiro despertar ainda deixou 15 s até o alvo exp + 3 s. No segundo ambiente descartável, a resposta e o navegador registraram exp + 4 s. O IdP exibiu expiração e o PostgreSQL confirmou os estados abaixo. Nenhuma alteração de relógio, política, imagem ou TTL.
+
+| Etapa | E-mail verificado | Sessões IdP | BFF ativas | BFF total |
+|---|---|---:|---:|---:|
+| Antes e depois do link vencido | Não | 0 | 0 | 0 |
+| Reenvio válido após cooldown | Sim | 1 | 1 | 1 |
+| Logout e replay em contexto novo | Sim | 0 | 0 | 1 |
+
+O reenvio imediato não duplicou o e-mail. Após 31 s houve uma segunda mensagem distinta. Cadastro e recuperação desabilitados, OTP preservado. A recuperação permanece fora deste ensaio.
+
+Para repetir, usar o laboratório descartável do README com Playwright copiado para o browser e fixture de fator pendente, sem sessões. Executar na ordem abaixo, sem uso concorrente da fixture. O script compara o total do BFF com o valor inicial, inclusive quando já existem sessões antigas revogadas. O acesso aos bancos fica em transações somente leitura no container db.
+
+```bash
+bash auth-lab/email-check.sh --expiry
+bash auth-lab/email-check.sh --resend
+```
+
+Rollback pelo revert isolado da correção A15. Não há migration ou mudança de runtime. Se revertido, o teste antigo sozinho continua insuficiente para o aceite.

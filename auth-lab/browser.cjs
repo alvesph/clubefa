@@ -74,6 +74,20 @@ async function capture(page,screen,theme){
   }
 }
 let stage='tls';
+const emailTest=process.argv.includes('--expiry') || process.argv.includes('--resend');
+const input=emailTest?require('node:readline').createInterface({input:process.stdin})[Symbol.asyncIterator]():null;
+async function checkpoint(step){
+  if(!emailTest)return;
+  console.log('READY email '+step);
+  assert.equal((await input.next()).value,step,'run via auth-lab/email-check.sh');
+}
+async function unauthenticated(context){
+  assert.ok(!(await context.cookies(idp)).some(c=>c.name==='KEYCLOAK_IDENTITY'));
+  assert.ok(!(await context.cookies(base)).some(c=>c.name==='__Host-clubefa'));
+  const response=await context.request.get(base+'/auth/session');
+  assert.equal(response.status(),200);
+  assert.equal((await response.json()).authenticated,false);
+}
 async function run(){
   const hosts=['app.localhost','id.localhost'];
 
@@ -266,6 +280,7 @@ async function run(){
     const inbox=async()=>(await mail('messages')).messages.filter(m=>m.To.some(t=>t.Address==='fator@example.invalid'));
     const previous=factor?(await inbox()).map(m=>m.ID):[];
     let consumed;
+    if(emailTest)await unauthenticated(context);
     await page.fill('#username',factor?.user??user);
     await page.fill('#password',factor?.password??password);
     await page.click('#kc-login');
@@ -286,29 +301,69 @@ async function run(){
         assert.ok(!(await context.cookies(base)).some(c=>c.name==='__Host-clubefa'));
         const fresh=async()=>(await inbox()).filter(m=>!previous.includes(m.ID));
         await page.waitForTimeout(1000);
-        const first=(await fresh())[0];
+        const arrivals=await fresh();
+        assert.equal(arrivals.length,1);
+        const first=arrivals[0];
         assert.ok(first);
         const readLink=async message=>{
           const body=await mail('message/'+message.ID);
-          const url=new URL(body.Text.match(/https:\/\/id\.localhost:8443\/realms\/clubefa\/login-actions\/action-token[^\s]+/)[0]);
+          const links=body.Text.match(/https:\/\/id\.localhost:8443\/realms\/clubefa\/login-actions\/action-token[^\s]+/g);
+          assert.equal(links?.length,1);
+          const url=new URL(links[0]);
           assert.equal(url.origin,idp);
-          return url;
+          assert.equal(url.pathname,'/realms/clubefa/login-actions/action-token');
+          assert.equal(url.searchParams.getAll('key').length,1);
+          // Untrusted metadata only for fixture selection and timing. Keycloak verifies the signature.
+          const parts=url.searchParams.get('key').split('.');
+          assert.equal(parts.length,3);
+          const claims=JSON.parse(Buffer.from(parts[1],'base64url').toString());
+          assert.equal(claims.typ,'verify-email');
+          assert.equal(claims.iss,idp+'/realms/clubefa');
+          assert.equal(claims.azp,'clubefa-web');
+          assert.equal(claims.sub,'ba9b1da4-ff85-46e5-950e-33dca367a413');
+          assert.equal(claims.eml,'fator@example.invalid');
+          assert.ok(Number.isSafeInteger(claims.exp) && Number.isSafeInteger(claims.iat));
+          assert.equal(claims.exp-claims.iat,900);
+          return {url,exp:claims.exp};
         };
-        const initial=await readLink(first);
+        const {url:initial,exp}=await readLink(first);
         if(process.argv.includes('--expiry')){
-          const parts=initial.searchParams.get('key').split('.');
-          // Timer only. Acceptance is always decided by Keycloak.
-          const {exp,iat}=JSON.parse(Buffer.from(parts[1],'base64url').toString());
-          console.log('email lifetime seconds',exp-iat);
-          assert.ok(exp>iat && exp-iat<=900);
-          await page.waitForTimeout(Math.max(1,exp*1000-Date.now()+3000));
-          await page.goto(initial.href);
+          stage='email-expiry';
+          const expiry=exp*1000;
+          assert.ok(Date.now()<expiry);
+          // A relative timer can finish before the wall clock reaches exp (e.g. VM clock correction).
+          // Re-read the IdP HTTP date and both browser clocks before spending this one-use link.
+          const deadline=performance.now()+1000000;
+          const endpoint=idp+'/realms/clubefa/.well-known/openid-configuration';
+          for(;;){
+            assert.ok(performance.now()<deadline,'clock did not reach token expiry');
+            const probe=await context.request.get(endpoint);
+            assert.equal(probe.status(),200);
+            const httpTime=Date.parse(probe.headers().date);
+            assert.ok(Number.isFinite(httpTime));
+            const earliest=Math.min(httpTime,Date.now(),await page.evaluate(()=>Date.now()));
+            const remaining=expiry+3000-earliest;
+            console.log('A15 ms remaining to exp+3s',remaining);
+            if(remaining<=0)break;
+            await page.waitForTimeout(remaining);
+          }
+          await unauthenticated(context);
+          await checkpoint('pending');
+          assert.equal((await fresh()).length,1);
+          const now=await page.evaluate(()=>Date.now());
+          assert.ok(now>expiry && Date.now()>expiry);
+          const response=await page.goto(initial.href);
+          const serverTime=Date.parse(await response.headerValue('date'));
+          console.log('A15 seconds past exp (browser, HTTP)',Math.floor((now-expiry)/1000),(serverTime-expiry)/1000);
+          await checkpoint('expired');
+          assert.ok(serverTime>expiry);
           assert.equal(new URL(page.url()).origin,idp);
-          assert.ok(!(await context.cookies(base)).some(c=>c.name==='__Host-clubefa'));
-          assert.equal((await (await context.request.get(base+'/auth/session')).json()).authenticated,false);
-          console.log('PASS expired link did not open BFF session');
+          await unauthenticated(context);
+          assert.match(await page.locator('body').innerText(),/expir|vencid/i);
+          console.log('PASS expired link rejected');
           return;
         }
+        await checkpoint('pending');
         if(process.argv.includes('--resend')){
           const resend=page.locator('a[href*="login-actions/required-action"]').first();
           stage='email-cooldown';
@@ -326,7 +381,7 @@ async function run(){
           assert.equal(messages.length,2);
           const second=messages.find(m=>m.ID!==first.ID);
           assert.ok(second);
-          consumed=await readLink(second);
+          consumed=(await readLink(second)).url;
           assert.ok(consumed.href!==initial.href);
           console.log('PASS immediate resend suppressed, new mail after 30s');
         }else consumed=initial;
@@ -347,6 +402,7 @@ async function run(){
     const other=await context.newPage();
     await other.goto(base+'/entrar');
     await other.getByText('Sessão ativa',{exact:true}).waitFor();
+    await checkpoint('verified');
     if(process.argv.includes('--faults')){
       const input=require('node:readline').createInterface({input:process.stdin})[Symbol.asyncIterator]();
       for(const [name,status,active] of [['idp',503],['store',503],['restored',200,true],['suspended',200,false],['reactivated',200,false]]){
@@ -394,16 +450,17 @@ async function run(){
     const stale=await context.request.get(base+'/auth/session',{headers:{cookie:cookie.name+'='+cookie.value}});
     assert.equal((await stale.json()).authenticated,false);
     if(consumed){
+      await checkpoint('logout');
       const isolated=await browser.newContext();
       try {
         const replay=await isolated.newPage();
         await replay.goto(consumed.href);
-        assert.equal((await (await isolated.request.get(base+'/auth/session')).json()).authenticated,false);
-        assert.ok(!(await isolated.cookies(base)).some(c=>c.name==='__Host-clubefa'));
+        await checkpoint('replay');
+        await unauthenticated(isolated);
         console.log('PASS reused mail link did not open another session');
       }finally{await isolated.close();}
     }
     console.log('PASS TLS PKCE CSRF themes widths session logout second-tab replay');
-  }finally{await browser.close();require('node:fs').rmSync(home,{recursive:true,force:true});}
+  }finally{if(emailTest)process.stdin.destroy();await browser.close();require('node:fs').rmSync(home,{recursive:true,force:true});}
 }
 run().catch(e=>{console.error('failed',stage,e.name,e.code??'');process.exitCode=1;});
