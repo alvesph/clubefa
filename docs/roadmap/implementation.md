@@ -112,3 +112,12 @@ Nome provisório não bloqueia desenvolvimento interno. Nenhum registro, integra
 
 ## Legal & Privacy (ADR 0019)
 [Fundação de documentos legais e privacidade](../tasks/P03-004A.md) após P03-004 e antes de P03-005; revisão específica do plano, sem ampliar autenticação técnica. [Especificação](../product/legal-and-privacy.md). Não liberar dados reais até revisão jurídica e operacional de todas as políticas e salvaguardas pertinentes.
+
+## Retro Sports Editorial — aprovado por PH em 25/12/2026
+Refinamento transversal do Design System: Light — Paper e Dark — Dracula Vintage. Durante a correção visual de P03-004A, validar e promover incrementalmente os tokens compartilhados necessários, revisão Storybook e refinamento de login, coordenados com i18n. O escopo de loading/identidade contextual segue futuro, sem implementação antecipada. Preservar IDs, gates e tarefas em andamento; não iniciar código sem autorização. Aceite: contraste, estados, responsividade, temas, identidade de clubes, acessibilidade, regressão de auth e revisão visual por PH. Ver [Design System](../design/design-system.md) e [tokens candidatos](../design/tokens.proposed.json).
+
+## Identidade contextual e loading esportivo (25/12/2026)
+Incluir na fatia transversal Retro Sports Editorial, sem alterar gates: ClubIdentityStrip e carregamento esportivo contextual; validar stories, fallback, contraste, reduced motion, desempenho e navegação global/clube. Sem implementação antecipada.
+
+## Checkpoint P03-004A — revisão UX (27/12/2026)
+Fundação técnica em PR #19: candidato validado tecnicamente conforme relatórios recebidos; aceite visual não concedido. Corrigir UX e consolidar a direção dos PRs #17/#18 nesta fatia, inclusive idioma inicial; entregar contratos candidatos faltantes como complemento documental. Manter PR #19 draft, regressão limitada ao impacto, aceite PH e revisão independente do delta. Não antecipar P03-005 nem reabrir P03-004 sem regressão demonstrada. Os gates técnicos aplicáveis ao novo SHA continuam obrigatórios; evidência reaproveitada precisa identificar a origem e impacto. [Tarefa](../tasks/P03-004A.md).
