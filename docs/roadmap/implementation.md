@@ -112,3 +112,17 @@ Nome provisório não bloqueia desenvolvimento interno. Nenhum registro, integra
 
 ## Legal & Privacy (ADR 0019)
 [Fundação de documentos legais e privacidade](../tasks/P03-004A.md) após P03-004 e antes de P03-005; revisão específica do plano, sem ampliar autenticação técnica. [Especificação](../product/legal-and-privacy.md). Não liberar dados reais até revisão jurídica e operacional de todas as políticas e salvaguardas pertinentes.
+
+
+## Visibilidade arquitetural e fluxo de aplicação — aprovada por PH em 27/12/2026
+Adicionar trilha **transversal de governança técnica** para que o responsável acompanhe visualmente arquitetura, dependências, endpoints e execução real do ClubeFã, inclusive em desenvolvimento assistido por IA. **Não alterar** ordem das fases P03, gates, ADRs existentes ou escopo do monólito. Nenhuma implementação de ferramenta está autorizada por este registro.
+
+| ID planejado | Resultado | Momento e gate |
+|---|---|---|
+| AV-001 | Inventário do código e diagramas C4 versionados, distinguindo implementado de previsto | Primeira fatia documental, validação de PH |
+| AV-002 | OpenAPI gerada da API NestJS e avaliação de Scalar para consulta local de endpoints | Após verificação de compatibilidade, contratos e segurança |
+| AV-003 | Avaliação local de NestJS Devtools e grafo de dependências com dependency-cruiser/equivalente | Validar licença/custo, overhead, ciclos e fronteiras modulares |
+| AV-004 | Traces reais locais por OpenTelemetry, rotas e spans úteis; Tempo/Service Graph **opcionais e posteriores** | Exportação opt-in, teste de sucesso/erro, sem PII; stack central somente com gate próprio |
+| AV-005 | Regras graduais de PR/CI para mudanças de contratos, dependências e diagramas | Após baseline e aprovação; sem bloquear legado por ruído |
+
+Cada PR de feature deve informar módulos, dependências e endpoints afetados e se altera os diagramas; evoluir controles sem exigir novo serviço na VPS. **Não adotar Istio/service mesh**, não migrar para microsserviços, não habilitar console diagnóstico público ou exporter permanente por padrão. Fonte detalhada: [visibilidade arquitetural](../architecture/architecture-visibility.md).
