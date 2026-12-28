@@ -21,7 +21,7 @@ A ordem é aprovada como direção, com gates. PH autorizou iniciar fase 2 em 22
 
 Admin/autorização mínima e onboarding precisam existir antes de publicar itens reais; fase 8 é evolução, não adiamento de controle. O cronograma pode evoluir: conceito da Agenda já aprovado e documentado, sem construir os fluxos pendentes antes de revisão.
 
-## Próxima tarefa e sequência de gates — checkpoint 26/12/2026
+## Sequência de gates — histórico 26/12/2026 (ver checkpoint atualizado abaixo)
 
 **P03-004 encerrada exclusivamente como fundação isolada.** [PR #15 integrado](https://github.com/alvesph/clubefa/pull/15#issuecomment-8110059891) em main `5d4d9780cb0b1794bee83150f7cfe465b63a9299`; PR #16 em docs/ai `1c738fd6d582f29b0f411ecddc49500309b5374a`; gate técnico reportado aprovado e A11 aceito. Fases 0–2 e P03-001/002/003 integradas. P03-004A é a próxima fatia, com plano técnico aprovado por PH, implementação após merge documental; gate 3 aberto. Sem deploy/dados reais.
 
@@ -124,3 +124,6 @@ Fundação técnica em PR #19: candidato validado tecnicamente conforme relatór
 
 ## Limite final de UX da P03-004A
 PH definiu detecção automática de idioma/tema na jornada de acesso, troca pública discreta de idioma no rodapé e personalização permanente pós-login na fatia de perfil/i18n já prevista. Não criar nova tarefa/fase ou antecipar configurações autenticadas, cadastro funcional ou identidade contextual dos clubes. Prosseguir com ajuste pontual, aceite visual, gate do candidato, revisão do delta e autorização de merge. Preservar todos os gates de segurança.
+
+## Checkpoint atualizado — 28/12/2026
+P03-004A encerrada no escopo isolado, [PR #19](https://github.com/alvesph/clubefa/pull/19#issuecomment-8133618912), main `98343b6b6b82ba3f59b6cce9ab7647f16529cb4d`. Próxima ação exclusiva: preparar P03-005 com decisão PH sobre política de sessões e investigação A14, conforme [plano de prontidão](../engineering/p03-005-readiness-plan.md). Não antecipar P03-006 ou fase 3B; gate 3 aberto. Status anteriores são históricos. Manter todos os gates e IDs. Na fatia transversal de observabilidade/infra, prever mapa leve e atualizado dos serviços, dependências, endpoints e fluxos via inventário/contratos e OTel quando habilitado, sem mesh/Istio nem instalação antecipada; avaliar ferramenta e segurança na fase correspondente. Preservar PR #14 e reconciliar PR #12 sem antecipar código.
