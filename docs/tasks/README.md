@@ -12,7 +12,7 @@ Uma tarefa por vez. Os estados abaixo refletem o checkpoint registrado; consulta
 | [P03-003](P03-003.md) | Política e isolamento multi-tenant | Integrada · PR #10 |
 | [P03-004](P03-004.md) | Autenticação, sessão e MFA | Encerrada no escopo isolado · [PR #15](https://github.com/alvesph/clubefa/pull/15#issuecomment-8110059891) integrado; PR #16 em docs/ai; gates de retorno preservados |
 | [P03-004A](P03-004A.md) | Legal & Privacy antes do cadastro | Encerrada no escopo isolado · [PR #19](https://github.com/alvesph/clubefa/pull/19#issuecomment-8133618912) integrado |
-| [P03-005](P03-005.md) | Cadastro breve do torcedor | Análise de prontidão autorizada; implementação e cadastro real bloqueados até decisões/gates |
+| [P03-005](P03-005.md) | Cadastro breve do torcedor | Implementação incremental sintética autorizada; cadastro real bloqueado até gates |
 | [P03-006](P03-006.md) | Busca de clubes e solicitação de inclusão | Fase 3 · bloqueado |
 | [P03-007](P03-007.md) | Solicitação e verificação de propriedade | Fase 3 · bloqueado |
 | [P03-008](P03-008.md) | Equipe, convites e marca | Fase 3 · bloqueado |
@@ -21,7 +21,7 @@ Uma tarefa por vez. Os estados abaixo refletem o checkpoint registrado; consulta
 
 P03-000 pode ser discutida documentalmente, mas nenhuma tarefa de implementação da fase 3 começa antes de gate 2, ADRs aprovados, integração autorizada da fundação e aceite explícito da fatia. Futuras fases ganharão tarefas ao se aproximar de seus gates, não antecipar código. Use [modelo](TEMPLATE.md).
 
-Próxima ação exclusiva: preparar P03-005, [plano de prontidão](../engineering/p03-005-readiness-plan.md). PH aprovou a política de sessões persistentes e investigação A14 em 28/12/2026; implementar/validar após autorização específica antes de cadastro funcional real. Não iniciar código sem autorização específica. Planejar i18n pt-BR/en-US e fundação operacional (PR #14) nas janelas do [roadmap](../roadmap/implementation.md), sem execução antecipada. P03B-001 a P03B-007 permanecem bloqueadas pelo gate 3.
+Próxima ação exclusiva: implementar P03-005 no laboratório sintético, [plano de prontidão](../engineering/p03-005-readiness-plan.md). PH aprovou em 28/12/2026 D01–D07 após análise recebida; implementar e validar no escopo aprovado, com uma só branch de código e corpus sintético; decisões de corpus definitivo/upgrade adicional e cadastro real continuam condicionadas. Planejar i18n pt-BR/en-US e fundação operacional (PR #14) nas janelas do [roadmap](../roadmap/implementation.md), sem execução antecipada. P03B-001 a P03B-007 permanecem bloqueadas pelo gate 3.
 
 Checkpoint 26/12: P03-004 encerrada ([registro](https://github.com/alvesph/clubefa/pull/15#issuecomment-8110059891)); main `5d4d9780cb0b1794bee83150f7cfe465b63a9299`, docs/ai `1c738fd6d582f29b0f411ecddc49500309b5374a`. P03-004A plano aprovado, implementação após merge documental; P03-005 bloqueada e gates de retorno preservados.
 
