@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 const base='https://app.localhost:8443';
 const idp='https://id.localhost:8443';
 assert.equal(process.env.CF_D01_DISPOSABLE,'1');
-const [user,password]=readFileSync('/run/acesso.txt','utf8').trim().split('\n');
+let [user,password]=readFileSync('/run/acesso.txt','utf8').trim().split('\n');
 const dns=require('node:dns').promises;
 // Use a temporary Chromium profile. No certificate exceptions or global trust changes.
 const home=require('node:fs').mkdtempSync('/tmp/cf-chrome-');
@@ -27,7 +27,8 @@ async function run(){
     if(ready?.ok)break;
     await new Promise(resolve=>setTimeout(resolve,2000));
   }
-  const config=await oidc.discovery(issuer,'clubefa-web',readFileSync(0,'utf8').trim());
+  const [clientSecret,adminSecret]=readFileSync(0,'utf8').trim().split('\n');
+  const config=await oidc.discovery(issuer,'clubefa-web',clientSecret);
   const addr=(await dns.lookup('id.localhost')).address;
   const browser=await chromium.launch({env:{...process.env,HOME:home},args:['--host-resolver-rules=MAP app.localhost '+addr+',MAP id.localhost '+addr,'--no-proxy-server']});
   try{
@@ -51,6 +52,7 @@ async function run(){
       if(action){
         stage='change';
         const next=require('node:crypto').randomBytes(28).toString('base64url');
+        password=next;
         await page.fill('#password-new',next);
         await page.fill('#password-confirm',next);
         const others=page.locator('input[name=logout-sessions]');
@@ -69,6 +71,27 @@ async function run(){
       assert.ok(claims.sid&&claims.auth_time);
       const data=await oidc.tokenIntrospection(config,response.access_token);
       assert.ok(data.active&&data.sid===claims.sid&&data.sub===claims.sub);
+      assert.equal(data.cf_remember,remember);
+      assert.equal(claims.cf_remember,remember);
+      assert.ok(Number.isSafeInteger(claims.cf_started)&&claims.cf_started<=claims.auth_time+1);
+      if(remember){
+        stage='SSO';
+        const nextState=oidc.randomState(),nextNonce=oidc.randomNonce(),verifier=oidc.randomPKCECodeVerifier();
+        const silent=oidc.buildAuthorizationUrl(config,{redirect_uri,scope:'openid profile email',response_type:'code',
+          state:nextState,nonce:nextNonce,code_challenge_method:'S256',code_challenge:await oidc.calculatePKCECodeChallenge(verifier),prompt:'none'});
+        await page.goto(silent.href);
+        const reused=await oidc.authorizationCodeGrant(config,new URL(page.url()),{
+          pkceCodeVerifier:verifier,expectedState:nextState,expectedNonce:nextNonce,idTokenExpected:true});
+        const refreshed=await oidc.refreshTokenGrant(config,reused.refresh_token);
+        assert.ok(refreshed.refresh_token&&refreshed.refresh_token!==reused.refresh_token);
+        for(const session of [reused,refreshed]){
+          const current=await oidc.tokenIntrospection(config,session.access_token);
+          assert.ok(current.active&&current.sid===claims.sid&&current.sub===claims.sub);
+          assert.equal(current.cf_started,claims.cf_started);
+          assert.equal(current.cf_remember,true);
+        }
+        console.log('PASS SSO and rotated refresh preserve session origin and mode');
+      }
       await page.context().close();
       console.log({remember,action,active:data.active,access:response.expires_in,refresh:response.refresh_expires_in,
         idClaim:claims.cf_remember??'absent',introspection:data.cf_remember??'absent',rememberFields:Object.keys(claims).filter(k=>/remember/i.test(k))});
@@ -79,7 +102,7 @@ async function run(){
       assert.equal(result.status(),200);
       return (await result.json()).authenticated;
     }
-    async function bff(remember){
+    async function bff(remember,factor){
       stage='bff-login';
       const page=await browser.newPage();
       await page.goto(base+'/entrar');
@@ -88,9 +111,18 @@ async function run(){
       assert.equal(start.status(),303);
       await page.goto(start.headers().location);
       if(remember)await page.check('#rememberMe');
-      await page.fill('#username',user);
-      await page.fill('#password',password);
+      await page.fill('#username',factor?.user??user);
+      await page.fill('#password',factor?.password??password);
       await page.click('#kc-login');
+      if(factor){
+        await page.locator('#otp').waitFor();
+        const counter=Buffer.alloc(8);
+        counter.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));
+        const mac=require('node:crypto').createHmac('sha1',factor.otp).update(counter).digest();
+        const code=(mac.readUInt32BE(mac[mac.length-1]&15)&0x7fffffff)%1000000;
+        await page.fill('#otp',String(code).padStart(6,'0'));
+        await page.locator('#otp').press('Enter');
+      }
       await page.waitForURL(base+'/entrar**');
       stage='bff-cookie';
       const cookie=(await page.context().cookies(base)).find(c=>c.name==='__Host-clubefa');
@@ -121,6 +153,10 @@ async function run(){
       extended.refresh_expires_in>604740&&extended.refresh_expires_in<=604800;
     console.log({signal,windows,revoked});
     assert.ok(signal&&windows&&revoked.every(Boolean),'D01/D06');
+    await ordinary.close();
+    await remembered.close();
+    stage='admin';
+    await require('./credential-probe.cjs')(adminSecret,bff,authenticated);
   }finally{await browser.close();}
 }
 run().catch(()=>{console.error('FAIL',stage);process.exitCode=1;});
