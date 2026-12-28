@@ -28,7 +28,18 @@ export function sessionVault(secret:string){
   };
 }
 
-export const ttl={normal:{idle:1800,absolute:43200},privileged:{idle:600,absolute:7200},stepUp:300} as const;
-export function validWindow(start:number,last:number,now:number,level:keyof typeof ttl & ('normal'|'privileged')){
+export const ttl={normal:{idle:1800,absolute:43200},persistent:{idle:604800,absolute:2592000},privileged:{idle:600,absolute:7200},stepUp:300} as const;
+export function validWindow(start:number,last:number,now:number,level:keyof typeof ttl & ('normal'|'persistent'|'privileged')){
   return start<=last && last<=now && now-start<ttl[level].absolute && now-last<ttl[level].idle;
+}
+
+// The authenticated session may predate a fresh authorization code (SSO).
+export function sessionStart(claims:Record<string,unknown>,now:number){
+  const auth=claims.auth_time,start=claims.cf_started;
+  if(typeof auth!=='number'||!Number.isSafeInteger(auth)||auth<=0||auth>now+30)throw Error('invalid_auth_time');
+  if(claims.cf_remember!==true)return {persistent:false,issued:Math.min(auth,now)};
+  if(typeof start!=='number'||!Number.isSafeInteger(start)||start<=0||start>now+30)throw Error('invalid_session_start');
+  const issued=Math.min(start,auth,now);
+  if(now-issued>=ttl.persistent.absolute)throw Error('expired_session');
+  return {persistent:true,issued};
 }

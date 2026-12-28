@@ -13,8 +13,8 @@ function cookie(req:Request,name:string){
   const value=matches[0]?.slice(name.length+1);
   return matches.length===1 && value && /^[a-zA-Z0-9_-]{43}$/.test(value)?value:'';
 }
-function set(res:ServerResponse,name:string,value:string,seconds:number){
-  res.appendHeader('Set-Cookie',name+'='+value+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+seconds);
+function set(res:ServerResponse,name:string,value:string,seconds?:number){
+  res.appendHeader('Set-Cookie',name+'='+value+'; Path=/; HttpOnly; Secure; SameSite=Lax'+(seconds===undefined?'':'; Max-Age='+seconds));
 }
 function send(res:ServerResponse,status:number,data:object={}){
   res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});
@@ -68,7 +68,7 @@ class AuthController {
     try {
       if(!key || !await this.limit(req,'callback',30))return redirect(res,'/entrar?erro=acesso');
       const value=await this.sessions.login(key,new URL(req.url??'',origin).searchParams);
-      set(res,sid,value,1800);
+      set(res,sid,value.cookie,value.maxAge);
       set(res,challenge,random(),1800);
       redirect(res,'/entrar');
     } catch (error) {
@@ -85,7 +85,7 @@ class AuthController {
     try {
       const current=key && await this.sessions.check(key,true);
       if(!current)return send(res,401);
-      set(res,sid,key,Math.min(1800,Number(current.remaining)));
+      set(res,sid,key,current.persistent?Number(current.remaining):undefined);
       send(res,200,{authenticated:true});
     } catch {send(res,503);}
   }

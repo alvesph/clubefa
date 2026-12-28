@@ -3,7 +3,10 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {Pool} from 'pg';
 import {IdentityRepository} from '../identity/identity.repository.js';
 import {Provider, type Tokens} from './provider.js';
-import {digest,issuer,random,sessionVault,validWindow} from './security.js';
+import {digest,issuer,random,sessionVault,ttl,validWindow} from './security.js';
+
+const absolute="make_interval(secs=>CASE WHEN persistent THEN "+ttl.persistent.absolute+" ELSE "+ttl.normal.absolute+" END)";
+const idle="make_interval(secs=>CASE WHEN persistent THEN "+ttl.persistent.idle+" ELSE "+ttl.normal.idle+" END)";
 
 @Injectable()
 export class Sessions implements OnModuleDestroy {
@@ -35,7 +38,7 @@ export class Sessions implements OnModuleDestroy {
     const {target,pending}=await this.provider.start(theme,locale);
     await this.db.query('DELETE FROM auth_session.pending WHERE expires<=now(); DELETE FROM auth_session.replay WHERE expires<=now(); DELETE FROM auth_session.limits WHERE expires<=now()');
     await this.db.query(`UPDATE auth_session.sessions SET revoked=now(),sealed=NULL WHERE revoked IS NULL
-      AND (issued<=now()-interval '12 hours' OR touched<=now()-interval '30 minutes')`);
+      AND (issued<=now()-${absolute} OR touched<=now()-${idle})`);
     await this.db.query("INSERT INTO auth_session.pending VALUES ($1,$2,now()+interval '5 minutes')",[hash,this.vault.seal(pending,hash)]);
     return {target,key};
   }
@@ -48,14 +51,19 @@ export class Sessions implements OnModuleDestroy {
     const handle=digest(key);
     const pending=await this.db.query('DELETE FROM auth_session.pending WHERE hash=$1 RETURNING sealed, expires>now() AS valid',[handle]);
     if(!pending.rows[0]?.valid)throw Error('invalid_attempt');
-    const {tokens,sid,subject}=await this.provider.finish(params,this.vault.open(pending.rows[0].sealed,handle));
+    const {tokens,sid,subject,persistent,issued}=await this.provider.finish(params,this.vault.open(pending.rows[0].sealed,handle));
     const id=await this.account(subject);
     if(!id)throw Error('denied');
-    if(!await this.provider.active(tokens,subject,sid))throw Error('inactive');
+    if(!await this.provider.active(tokens,subject,sid,persistent))throw Error('inactive');
     const cookie=random(),hash=digest(cookie);
-    await this.db.query(`INSERT INTO auth_session.sessions(hash,account,issuer,subject,sid,sealed)
-      VALUES ($1,$2,$3,$4,$5,$6)`,[hash,id,issuer,subject,sid,this.vault.seal(tokens,hash)]);
-    return cookie;
+    if(persistent&&process.env.CF_REMEMBER_LAB!=='1')throw Error('denied');
+    const stored=await this.db.query(`INSERT INTO auth_session.sessions(hash,account,issuer,subject,sid,sealed,persistent,issued)
+      SELECT $1,$2,$3,$4,$5,$6,$7,least(to_timestamp($8),now())
+      WHERE to_timestamp($8)>now()-make_interval(secs=>$9)
+      RETURNING floor(extract(epoch FROM issued+${absolute}-now()))::int AS remaining`,
+      [hash,id,issuer,subject,sid,this.vault.seal(tokens,hash),persistent,issued,ttl[persistent?'persistent':'normal'].absolute]);
+    if(!stored.rowCount)throw Error('expired_session');
+    return {cookie,maxAge:persistent?stored.rows[0].remaining:undefined};
   }
   private async revoke(hash:string){
     await this.db.query('UPDATE auth_session.sessions SET revoked=now(),sealed=NULL WHERE hash=$1 AND revoked IS NULL',[hash]);
@@ -76,7 +84,7 @@ export class Sessions implements OnModuleDestroy {
       AND issuer=$2 AND revoked IS NULL`,[hash,issuer]);
     const row=result.rows[0];
     if(!row)return null;
-    if(!validWindow(+row.issued/1000,+row.touched/1000,+row.clock/1000,'normal')){
+    if((row.persistent&&process.env.CF_REMEMBER_LAB!=='1')||!validWindow(+row.issued/1000,+row.touched/1000,+row.clock/1000,row.persistent?'persistent':'normal')){
       await this.revoke(hash);
       return null;
     }
@@ -103,14 +111,14 @@ export class Sessions implements OnModuleDestroy {
         return null;
       }
     }
-    if(!await this.provider.active(tokens,row.subject,row.sid) || await this.account(row.subject)!==row.account){
+    if(!await this.provider.active(tokens,row.subject,row.sid,row.persistent) || await this.account(row.subject)!==row.account){
       await this.revoke(hash);
       return null;
     }
     const checked=await this.db.query(`UPDATE auth_session.sessions SET touched=CASE WHEN $3 THEN now() ELSE touched END
       WHERE hash=$1 AND version=$2 AND revoked IS NULL AND refreshing IS NULL
-        AND issued>now()-interval '12 hours' AND touched>now()-interval '30 minutes'
-      RETURNING account, floor(extract(epoch FROM issued+interval '12 hours'-now())) AS remaining`,[hash,row.version,touch]);
+        AND issued>now()-${absolute} AND touched>now()-${idle}
+      RETURNING account, persistent, floor(extract(epoch FROM issued+${absolute}-now())) AS remaining`,[hash,row.version,touch]);
     return checked.rows[0];
   }
   async logout(key:string){

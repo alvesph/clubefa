@@ -74,8 +74,37 @@ async function run(){
         idClaim:claims.cf_remember??'absent',introspection:data.cf_remember??'absent',rememberFields:Object.keys(claims).filter(k=>/remember/i.test(k))});
       return response;
     }
+    async function authenticated(page){
+      const result=await page.request.get(base+'/auth/session');
+      assert.equal(result.status(),200);
+      return (await result.json()).authenticated;
+    }
+    async function bff(remember){
+      stage='bff-login';
+      const page=await browser.newPage();
+      await page.goto(base+'/entrar');
+      const {csrf}=await (await page.request.get(base+'/auth/session')).json();
+      const start=await page.request.post(base+'/auth/login',{form:{csrf},headers:{Origin:base},maxRedirects:0});
+      assert.equal(start.status(),303);
+      await page.goto(start.headers().location);
+      if(remember)await page.check('#rememberMe');
+      await page.fill('#username',user);
+      await page.fill('#password',password);
+      await page.click('#kc-login');
+      await page.waitForURL(base+'/entrar**');
+      stage='bff-cookie';
+      const cookie=(await page.context().cookies(base)).find(c=>c.name==='__Host-clubefa');
+      assert.ok(cookie?.secure&&cookie.httpOnly&&cookie.sameSite==='Lax');
+      if(remember)assert.ok(cookie.expires>Date.now()/1000+2591800&&cookie.expires<=Date.now()/1000+2592001);
+      else assert.equal(cookie.expires,-1);
+      assert.equal(await authenticated(page),true);
+      console.log('PASS BFF session, persistent:',remember);
+      return page;
+    }
     const normal=await login(false);
     const extended=await login(true);
+    const ordinary=await bff(false);
+    const remembered=await bff(true);
     const changed=await login(false,true);
     assert.equal(new Set([normal,extended,changed].map(r=>r.claims().sid)).size,3);
     stage='revocation';
@@ -85,6 +114,8 @@ async function run(){
       console.log(mode,'after credential change active:',active);
       revoked.push(active===false);
     }
+    for(const page of [ordinary,remembered])assert.equal(await authenticated(page),false);
+    console.log('PASS BFF rejection after password change');
     const signal=normal.claims().cf_remember===false&&extended.claims().cf_remember===true;
     const windows=normal.refresh_expires_in>1740&&normal.refresh_expires_in<=1800&&
       extended.refresh_expires_in>604740&&extended.refresh_expires_in<=604800;

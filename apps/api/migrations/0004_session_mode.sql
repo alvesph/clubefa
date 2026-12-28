@@ -1,0 +1,1 @@
+ALTER TABLE "auth_session"."sessions" ADD COLUMN "persistent" boolean DEFAULT false NOT NULL;

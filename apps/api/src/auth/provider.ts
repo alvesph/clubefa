@@ -1,6 +1,6 @@
 import * as oidc from 'openid-client';
 import {createRemoteJWKSet,jwtVerify} from 'jose';
-import {origin,issuer,clientId,random} from './security.js';
+import {origin,issuer,clientId,random,sessionStart} from './security.js';
 
 const protocol=issuer+'/protocol/openid-connect/';
 const callback=origin+'/auth/callback';
@@ -48,12 +48,13 @@ export class Provider {
     if(!claims || claims.iss!==issuer || claims.aud!==clientId || claims.azp!==clientId ||
       claims.email_verified!==true || typeof claims.sid!=='string' || !claims.sid || !claims.sub ||
       claims.iat>Date.now()/1000+30 || claims.exp<=Date.now()/1000)throw Error('identity_not_verified');
-    return {tokens:this.tokens(response),subject:claims.sub,sid:claims.sid};
+    return {...sessionStart(claims,Math.floor(Date.now()/1000)),tokens:this.tokens(response),subject:claims.sub,sid:claims.sid};
   }
-  async active(tokens:Tokens,subject:string,sid:string){
+  async active(tokens:Tokens,subject:string,sid:string,persistent:boolean){
     const data=await oidc.tokenIntrospection(await this.get(),tokens.access);
     return data.active===true && data.iss===issuer && data.client_id===clientId &&
       (data.aud===clientId || (Array.isArray(data.aud) && data.aud.includes(clientId))) &&
+      (persistent?data.cf_remember===true:data.cf_remember===false||data.cf_remember===undefined) &&
       data.sub===subject && data.sid===sid && typeof data.exp==='number' && data.exp>Date.now()/1000;
   }
   async refresh(tokens:Tokens){

@@ -1,4 +1,4 @@
-import {pgSchema,text,timestamp,integer,uuid,index} from 'drizzle-orm/pg-core';
+import {pgSchema,boolean,text,timestamp,integer,uuid,index} from 'drizzle-orm/pg-core';
 import {userAccounts} from '../identity/schema.js';
 
 const schema=pgSchema('auth_session');
@@ -7,6 +7,7 @@ export const sessions=schema.table('sessions',{
   hash:text('hash').primaryKey(),
   account:uuid('account').notNull().references(()=>userAccounts.id),
   issuer:text('issuer').notNull(), subject:text('subject').notNull(), sid:text('sid').notNull(),
+  persistent:boolean('persistent').default(false).notNull(),
   sealed:text('sealed'), issued:time('issued').defaultNow().notNull(),
   touched:time('touched').defaultNow().notNull(), revoked:time('revoked'),
   version:integer('version').notNull().default(0), refreshing:time('refreshing'),
