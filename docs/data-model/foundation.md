@@ -18,7 +18,7 @@ Contas não são tenants. ClubRegistryEntry global não recebe role por estar no
 ## Dicionário de entidades (campos ilustrativos, nomes de código em inglês)
 | Entidade / owner | Campos mínimos conceituais | Escopo/invariantes |
 |---|---|---|
-| UserAccount / Identity | id, displayName, handleNormalized, status, timestamps | global; handle normalizado único (política a aprovar), contato privado; status active/suspended/deletion_requested candidatos; não expor e-mail |
+| UserAccount / Identity | id, displayName, handleNormalized, status, timestamps | global; handle global normalizado único (3–24 caracteres ASCII a–z, 0–9 e underscore; minúsculas; reservas institucionais, sem reutilização automática; alteração futura mediante política específica; [decisão P03-005](../engineering/p03-005-readiness-plan.md#7-decisões-de-implementação-aprovadas-por-ph--28122026)), contato privado; status active/suspended/deletion_requested candidatos; não expor e-mail |
 | ExternalIdentity / Identity | id, userId, issuer, subject, verifiedAt | unique(issuer,subject); linking explícito, jamais por e-mail coincidente; não persistir token externo sem necessidade |
 | Session / Identity | sessionId/ref, userId, authenticationLevel, expiresAt, revokedAt | sessão revogável, segredo não em plaintext no DB/log; Keycloak e sessão server-side; detalhes dependem P03-004; fatores MFA não são campos públicos |
 | ClubRegistryEntry / Clubs | id, canonicalKey, name, aliases, city, region, country, sport, sourceRef, sourceReviewedAt, state | ID canônico estável; homônimos revisados por contexto, não unique(name) global; estado catalogado/retirado |
