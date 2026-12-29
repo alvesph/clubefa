@@ -33,13 +33,13 @@ export class Sessions implements OnModuleDestroy {
       expires=CASE WHEN l.expires<=now() THEN excluded.expires ELSE l.expires END RETURNING hits`,[this.csrf('limit:'+bucket)]);
     return result.rows[0].hits<=maximum;
   }
-  async begin(theme:'light'|'dark',locale:'pt-BR'|'en-US'='pt-BR'){
+  async begin(theme:'light'|'dark',locale:'pt-BR'|'en-US'='pt-BR',registration=false){
     const key=random(),hash=digest(key);
-    const {target,pending}=await this.provider.start(theme,locale);
+    const {target,pending}=await this.provider.start(theme,locale,registration);
     await this.db.query('DELETE FROM auth_session.pending WHERE expires<=now(); DELETE FROM auth_session.replay WHERE expires<=now(); DELETE FROM auth_session.limits WHERE expires<=now()');
     await this.db.query(`UPDATE auth_session.sessions SET revoked=now(),sealed=NULL WHERE revoked IS NULL
       AND (issued<=now()-${absolute} OR touched<=now()-${idle})`);
-    await this.db.query("INSERT INTO auth_session.pending VALUES ($1,$2,now()+interval '5 minutes')",[hash,this.vault.seal(pending,hash)]);
+    await this.db.query("INSERT INTO auth_session.pending VALUES ($1,$2,now()+make_interval(secs=>$3))",[hash,this.vault.seal(pending,hash),registration?900:300]);
     return {target,key};
   }
   private async account(subject:string){
@@ -51,10 +51,14 @@ export class Sessions implements OnModuleDestroy {
     const handle=digest(key);
     const pending=await this.db.query('DELETE FROM auth_session.pending WHERE hash=$1 RETURNING sealed, expires>now() AS valid',[handle]);
     if(!pending.rows[0]?.valid)throw Error('invalid_attempt');
-    const {tokens,sid,subject,persistent,issued}=await this.provider.finish(params,this.vault.open(pending.rows[0].sealed,handle));
+    const {tokens,sid,subject,persistent,issued,enrollment}=await this.provider.finish(params,this.vault.open(pending.rows[0].sealed,handle));
+    if(!await this.provider.active(tokens,subject,sid,persistent))throw Error('inactive');
+    if(enrollment){
+      if(process.env.CF_SYNTHETIC_REGISTRATION!=='1'||persistent)throw Error('denied');
+      await this.db.query('SELECT auth_session.enroll($1,$2,$3,$4)',[issuer,subject,enrollment.handle,enrollment.display]);
+    }
     const id=await this.account(subject);
     if(!id)throw Error('denied');
-    if(!await this.provider.active(tokens,subject,sid,persistent))throw Error('inactive');
     const cookie=random(),hash=digest(cookie);
     if(persistent&&process.env.CF_REMEMBER_LAB!=='1')throw Error('denied');
     const stored=await this.db.query(`INSERT INTO auth_session.sessions(hash,account,issuer,subject,sid,sealed,persistent,issued)

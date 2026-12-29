@@ -48,16 +48,24 @@ class AuthController {
       if(key && !current)set(res,sid,'',0);
       const token=cookie(req,challenge)||random();
       set(res,challenge,token,1800);
-      send(res,200,{authenticated:!!current,csrf:this.sessions.csrf(token)});
+      send(res,200,{authenticated:!!current,registration:process.env.CF_SYNTHETIC_REGISTRATION==='1',csrf:this.sessions.csrf(token)});
     } catch {send(res,503);}
   }
   @Post('login')
   async login(@Req() req:Request,@Res() res:ServerResponse){
+    return this.begin(req,res,false);
+  }
+  @Post('register')
+  async register(@Req() req:Request,@Res() res:ServerResponse){
+    if(process.env.CF_SYNTHETIC_REGISTRATION!=='1')return send(res,404);
+    return this.begin(req,res,true);
+  }
+  private async begin(req:Request,res:ServerResponse,register:boolean){
     if(!this.valid(req) || cookie(req,sid))return send(res,403);
     try {
       if(!await this.limit(req,'login',10))return send(res,429);
-      const {key,target}=await this.sessions.begin(req.body?.theme==='dark'?'dark':'light',req.body?.locale==='en-US'?'en-US':'pt-BR');
-      set(res,flow,key,300);
+      const {key,target}=await this.sessions.begin(req.body?.theme==='dark'?'dark':'light',req.body?.locale==='en-US'?'en-US':'pt-BR',register);
+      set(res,flow,key,register?900:300);
       redirect(res,target);
     } catch {redirect(res,'/entrar?erro=servico');}
   }

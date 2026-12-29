@@ -36,3 +36,12 @@ export const externalIdentities = identity.table('external_identity', {
   check('identity_issuer_present', sql`${t.issuer} ~ '[^[:space:]]'`),
   check('identity_subject_present', sql`${t.subject} ~ '[^[:space:]]'`),
 ]);
+
+// Retain reservations even after account deletion. No application role can release one.
+export const fanHandles=identity.table('fan_handle',{
+  handle:text('handle').primaryKey(),
+  accountId:uuid('account_id').unique('fan_handle_account').references(()=>userAccounts.id,{onDelete:'set null'}),
+},t=>[
+  check('fan_handle_format',sql`${t.handle} COLLATE "C" ~ '^[a-z0-9_]{3,24}$'`),
+  check('fan_handle_reserved',sql`${t.handle} NOT IN ('admin','api','auth','login','logout','signup','register','clubefa','www','app','assets','static','explorar','jogos','perfil','meu_clube','suporte','support','oficial','official','root','cadastro','legal','privacidade','staff','moderador')`),
+]);
