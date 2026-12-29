@@ -21,7 +21,8 @@ cleanup(){
 trap cleanup EXIT
 # Override the archived templates in the private copy only.
 sed -i -e '/^    ports:/d' -e '/^      loop: {}/d' \
-  -e '/^      - .*data\/import:ro/a\      - ./clubefa.jar:/opt/keycloak/providers/clubefa.jar:ro' \
+  -e '/^      - .*data\/import:ro/a\      - ./clubefa.jar:/opt/keycloak/providers/clubefa.jar:ro\n      - ./auth-lab/providers/start-checked.sh:/opt/keycloak/start-checked.sh:ro' \
+  -e '/^  idp:$/a\    entrypoint: ["/bin/bash","/opt/keycloak/start-checked.sh"]' \
   -e '/^  edge:$/a\    image: cf-p004-lab-edge' \
   -e '/^  browser:$/a\    image: cf-p004-lab-browser\n    network_mode: service:idp' \
   -e '/KC_DB: postgres/a\      KC_BOOTSTRAP_ADMIN_CLIENT_ID: cf-d08-temp\n      CF_SYNTHETIC_REGISTRATION: "1"\n      KC_BOOTSTRAP_ADMIN_CLIENT_SECRET: ${D08_SECRET:?}' \
