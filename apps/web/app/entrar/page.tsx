@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
+import {ClubChoice} from '../cadastro/club-choice';
 import Link from 'next/link';
 import {Button,Skeleton,StatusNotice,useTheme} from '@clubefa/ui-web';
 import {AuthLayout,useLanguage} from './auth-layout';
@@ -8,7 +9,7 @@ import {labels} from '../legal/labels';
 export default function Login(){
   const locale=useLanguage();
   const {theme}=useTheme();
-  const [session,show]=useState<{authenticated:boolean;csrf:string}>();
+  const [session,show]=useState<{authenticated:boolean;csrf:string;registration?:boolean}>();
   const [legal,setLegal]=useState<'loading'|'complete'|'unavailable'>('loading');
   const [error,fail]=useState<'accessError'|'error'|'wrongOrigin'>();
   const [message,notify]=useState<'confirmed'|'signedOut'>();
@@ -39,7 +40,7 @@ export default function Login(){
           if(request!==generation)return;
           if(complete===false){location.replace('/legal?view=review');return;}
           if(complete!==true)throw Error();
-          if(signup){location.replace('/entrar');return;}
+          if(signup&&(!data.registration||!new URLSearchParams(location.search).has('club'))){location.replace('/entrar');return;}
           setLegal('complete');
         }catch{if(request===generation)setLegal('unavailable');}
       }catch{if(request===generation){show(undefined);fail('error');}}
@@ -53,15 +54,19 @@ export default function Login(){
   if(!locale)return null;
   const t=labels[locale];
   const active=session?.authenticated;
-  const intro=!active&&start&&!identify;
+  const register=start&&session?.registration&&!active;
+  const create=locale==='pt-BR'?'Criar conta':'Create account';
+  if(start&&session?.registration&&active&&legal==='complete')
+    return <AuthLayout locale={locale}><ClubChoice csrf={session.csrf} locale={locale}/></AuthLayout>;
+  const intro=!register&&!active&&start&&!identify;
   return <AuthLayout locale={locale}>
-    <h1>{active?t.active:start?(intro?t.simulation:t.identify):t.welcome}</h1>
+    <h1>{register?create:active?t.active:start?(intro?t.simulation:t.identify):t.welcome}</h1>
     {active&&legal==='unavailable'?<StatusNotice kind="error">{t.legalUnavailable}</StatusNotice>:
-      <p className="secondary">{active?(legal==='complete'?t.done:t.loading):intro?t.intro:t.credentials}</p>}
+      <p className="secondary">{register?(locale==='pt-BR'?'Use um e-mail fictício @example.invalid. Consulte os Termos e o Aviso de Privacidade antes de continuar.':'Use a fictional @example.invalid email. Read the Terms and Privacy Notice before continuing.'):active?(legal==='complete'?t.done:t.loading):intro?t.intro:t.credentials}</p>}
     {error&&<StatusNotice kind="error">{t[error]}</StatusNotice>}
     {message&&!error&&<StatusNotice kind="success">{t[message]}</StatusNotice>}
     {session?intro?<Button onClick={()=>proceed(true)}>{t.start}</Button>:
-      <form action={active?'/auth/logout':'/auth/login'} method="post">
+      <form action={active?'/auth/logout':register?'/auth/register':'/auth/login'} method="post">
         <input type="hidden" name="csrf" value={session.csrf}/>
         <input type="hidden" name="theme" value={theme}/>
         <input type="hidden" name="locale" value={locale}/>
@@ -75,8 +80,9 @@ export default function Login(){
             }catch{fail('error');show(undefined);}
           }}>{t.check}</Button>
         </>}
-        <Button type="submit">{active?t.logout:t.login}</Button>
+        <Button type="submit">{active?t.logout:register?t.start:t.login}</Button>
       </form>:error?error!=='wrongOrigin'&&<Button onClick={()=>location.reload()}>{t.retry}</Button>:<Skeleton/>}
+    {!active&&!start&&session?.registration&&<Link href="/cadastro">{create}</Link>}
     {start&&<p className="auth-return"><Link href="/entrar">{t.back}</Link></p>}
   </AuthLayout>;
 }

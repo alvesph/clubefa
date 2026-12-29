@@ -8,7 +8,7 @@ import {labels} from './labels';
 
 
 type HistoryPage={items:LegalHistory[];next:number|null};
-type Screen={requestedLocale?:LegalLocale;partial?:boolean;texts:LegalText[];status?:LegalStatus;csrf?:string;preferences?:Preference[];history?:HistoryPage};
+type Screen={registration?:boolean;requestedLocale?:LegalLocale;partial?:boolean;texts:LegalText[];status?:LegalStatus;csrf?:string;preferences?:Preference[];history?:HistoryPage};
 async function api<T,>(path:string,body?:object):Promise<T>{
   const response=await fetch(path,{cache:'no-store',...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
   if(!response.ok)throw new Error(String(response.status));
@@ -27,9 +27,9 @@ async function load(params:URLSearchParams,locale:LegalLocale):Promise<Screen>{
     const requestedLocale=variant==='en-US'||variant==='pt-BR'?variant:locale;
     return {requestedLocale,texts:[await read(view,Number(revision),requestedLocale)]};
   }
-  const session=await api<{authenticated:boolean;csrf:string}>('/auth/session');
+  const session=await api<{authenticated:boolean;csrf:string;registration?:boolean}>('/auth/session');
   if(!session.authenticated)throw Error();
-  const result:Screen={texts:[],csrf:session.csrf};
+  const result:Screen={texts:[],registration:session.registration,csrf:session.csrf};
   try{
     const status=await api<LegalStatus>(own+'status');
     if(view==='review'){
@@ -146,7 +146,8 @@ export default function Legal(){
             <Button variant="secondary" disabled={busy} onClick={()=>decide({action:p.granted?'revoke':'grant',purpose_version_id:p.purpose_version_id,idempotency_key:crypto.randomUUID()})}>{p.granted?t.withdraw:t.allow}</Button>
           </div>)}
         </article>}
-        {options&&<form action="/entrar" method="get">
+        {options&&<form action={screen.registration?'/cadastro':'/entrar'} method="get">
+          {screen.registration&&<input type="hidden" name="club" value="1"/>}
           <Button type="submit">{screen.preferences?.some(p=>p.granted)?t.finishGranted:t.finish}</Button>
         </form>}
       </>}
