@@ -38,7 +38,10 @@ sed -i 's/emailVerified:false,totp:true/emailVerified:true,totp:true/' auth-lab/
 sed -i 's/length(15) and maxLength(128)/clubefaIdentity(undefined) and length(15) and maxLength(256)/' auth-lab/policy.cjs
 if grep -q 'ports:' compose.auth.yaml; then exit 1; fi
 lab run --rm -T --no-deps provision
-lab up --no-build -d db idp edge
+sed -i 's@/resources/\*@/realms/clubefa/login-actions/registration /resources/*@' auth-lab/Caddyfile
+sed -i '/^  smtp:$/a\    image: cf-p004-lab-smtp' compose.auth.yaml
+sed -i 's/networks: \[default, loop\]/networks: [default]/' compose.auth.yaml
+lab up --no-build -d db idp edge smtp
 lab cp edge:/data/caddy/pki/authorities/local/root.crt .auth-lab/root.crt
 lab up --no-build -d browser
 source .auth-lab/compose.env
@@ -58,6 +61,7 @@ lab exec -T browser node -e 'async function ready(){for(let i=0;i<120;i++){
 }process.exit(1)}ready()'
 lab exec -T -w /app/apps/api -e CF_D01_DISPOSABLE=1 api node < "$root/auth-lab/session-race.cjs"
 lab cp "$root/auth-lab/remember-probe.cjs" browser:/tmp/remember-probe.cjs
+lab cp "$root/auth-lab/registration-probe.cjs" browser:/tmp/registration-probe.cjs
 lab cp "$root/auth-lab/credential-probe.cjs" browser:/tmp/credential-probe.cjs
 printf '%s\n%s\n' "$CLIENT_SECRET" "$D08_SECRET" |
   lab exec -T -e CF_D01_DISPOSABLE=1 browser node /tmp/remember-probe.cjs

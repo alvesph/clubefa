@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const {randomBytes}=require('node:crypto');
 const admin='http://127.0.0.1:8080';
 const realm='/admin/realms/clubefa';
-module.exports=async function verify(secret,bff,authenticated){
+module.exports=async function verify(secret,bff,authenticated,browser,config){
   assert.equal(process.env.CF_D01_DISPOSABLE,'1');
   const response=await fetch(admin+'/realms/master/protocol/openid-connect/token',{
     method:'POST',redirect:'error',body:new URLSearchParams({client_id:'cf-d08-temp',client_secret:secret,grant_type:'client_credentials'})
@@ -13,7 +13,7 @@ module.exports=async function verify(secret,bff,authenticated){
   async function request(path,method='GET',body,expected=200){
     const result=await fetch(admin+realm+path,{method,redirect:'error',signal:AbortSignal.timeout(10000),
       headers:{Authorization:'Bearer '+access_token,'Content-Type':'application/json'},body:JSON.stringify(body)});
-    if(result.status!==expected)throw Error('Unexpected administrative response');
+    if(result.status!==expected){console.log('unexpected HTTP status',result.status,expected);throw Error('Unexpected administrative response');}
     if(method==='GET')return result.json();
   }
   const fixture='/users/ba9b1da4-ff85-46e5-950e-33dca367a411';
@@ -56,4 +56,5 @@ module.exports=async function verify(secret,bff,authenticated){
     catch{console.log('FAIL A14',label);throw Error('policy');}
     console.log('PASS A14',label);
   }
+  await require('./registration-probe.cjs')(request,browser,config);
 };

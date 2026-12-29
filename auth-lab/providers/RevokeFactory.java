@@ -44,7 +44,7 @@ public final class RevokeFactory implements EventListenerProviderFactory {
                 String path = event.getResourcePath();
                 if (path == null) return;
                 String[] parts = path.split("/");
-                if (parts.length < 2 || !"users".equals(parts[0])) return;
+                if (parts.length < 2 || !"users".equals(parts[0]) || "profile".equals(parts[1])) return;
                 if ((parts.length == 2 && event.getOperationType() == OperationType.UPDATE)
                         || (parts.length > 2 && ("reset-password".equals(parts[2])
                         || "credentials".equals(parts[2])))) revoke(event.getRealmId(), parts[1]);

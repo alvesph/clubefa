@@ -156,7 +156,8 @@ async function run(){
     await ordinary.close();
     await remembered.close();
     stage='admin';
-    await require('./credential-probe.cjs')(adminSecret,bff,authenticated);
+    stage='credential-probe';
+    await require('./credential-probe.cjs')(adminSecret,bff,authenticated,browser,config);
   }finally{await browser.close();}
 }
-run().catch(()=>{console.error('FAIL',stage);process.exitCode=1;});
+run().catch(error=>{console.error('FAIL',stage,error.name,error.stack?.match(/[a-z-]+probe[.]cjs:[0-9]+/g));process.exitCode=1;});
