@@ -19,6 +19,12 @@ public final class RememberMapper extends AbstractOIDCProtocolMapper
                             KeycloakSession kc, ClientSessionContext context) {
         if (session != null && context != null && "clubefa".equals(session.getRealm().getName())
                 && "clubefa-web".equals(context.getClientSession().getClient().getClientId())) {
+            String enrollment=session.getNote("cf_enrollment");
+            if(enrollment!=null && enrollment.equals(token.getNonce())){
+                token.getOtherClaims().put("cf_enrollment",true);
+                token.getOtherClaims().put("cf_handle",session.getUser().getUsername());
+                token.getOtherClaims().put("cf_display",session.getUser().getFirstName());
+            }
             token.getOtherClaims().put("cf_started", session.getStarted());
             token.getOtherClaims().put("cf_remember", session.isRememberMe());
         }
