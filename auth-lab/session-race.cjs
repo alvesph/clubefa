@@ -20,13 +20,21 @@ const provider={
   async logoutClaims(value){return value;}
 };
 const sessions=new Sessions(new IdentityRepository(pool),provider);
-async function fixture(){
+async function fixture(persistent=true,age=0,idle=0){
   const key=random(),hash=digest(key),sid=random();
   const sealed=sessions.vault.seal({access:random(),refresh:random(),until:Date.now()-1},hash);
-  await sessions.db.query('INSERT INTO auth_session.sessions(hash,account,issuer,subject,sid,sealed,persistent) VALUES ($1,$2,$3,$4,$5,$6,true)',[hash,account,issuer,subject,sid,sealed]);
+  await sessions.db.query('INSERT INTO auth_session.sessions(hash,account,issuer,subject,sid,sealed,persistent,issued,touched) VALUES ($1,$2,$3,$4,$5,$6,$7,now()-make_interval(secs=>$8),now()-make_interval(secs=>$9))',[hash,account,issuer,subject,sid,sealed,persistent,age,idle]);
   return {key,sid};
 }
 async function run(){
+  for(const [persistent,idle,absolute] of [[false,1800,43200],[true,604800,2592000]]){
+    for(const [age,inactive] of [[idle+1,idle+1],[absolute+1,1]]){
+      const expired=await fixture(persistent,age,inactive);
+      assert.equal(await sessions.check(expired.key,true),null);
+    }
+  }
+  assert.equal(refreshes,0);
+  console.log('PASS PostgreSQL idle and absolute expiry, both modes');
   const first=await fixture();
   const results=await Promise.all(Array.from({length:6},()=>sessions.check(first.key)));
   assert.ok(results.every(row=>row.account===account&&row.persistent));

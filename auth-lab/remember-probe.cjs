@@ -30,7 +30,8 @@ async function run(){
   const [clientSecret,adminSecret]=readFileSync(0,'utf8').trim().split('\n');
   const config=await oidc.discovery(issuer,'clubefa-web',clientSecret);
   const addr=(await dns.lookup('id.localhost')).address;
-  const browser=await chromium.launch({env:{...process.env,HOME:home},args:['--host-resolver-rules=MAP app.localhost '+addr+',MAP id.localhost '+addr,'--no-proxy-server']});
+  const launch={env:{...process.env,HOME:home},args:['--host-resolver-rules=MAP app.localhost '+addr+',MAP id.localhost '+addr,'--no-proxy-server']};
+  const browser=await chromium.launch(launch);
   try{
     async function login(remember,action=false){
       stage='authorization';
@@ -102,9 +103,9 @@ async function run(){
       assert.equal(result.status(),200);
       return (await result.json()).authenticated;
     }
-    async function bff(remember,factor){
+    async function bff(remember,factor,driver=browser){
       stage='bff-login';
-      const page=await browser.newPage();
+      const page=await driver.newPage();
       await page.goto(base+'/entrar');
       const {csrf}=await (await page.request.get(base+'/auth/session')).json();
       const start=await page.request.post(base+'/auth/login',{form:{csrf},headers:{Origin:base},maxRedirects:0});
@@ -132,6 +133,14 @@ async function run(){
       assert.equal(await authenticated(page),true);
       console.log('PASS BFF session, persistent:',remember);
       return page;
+    }
+    for(const remember of [false,true]){
+      const path=home+'/restart-'+remember;
+      const before=await chromium.launchPersistentContext(path,launch);
+      try{await bff(remember,null,before);}finally{await before.close();}
+      const after=await chromium.launchPersistentContext(path,launch);
+      try{assert.equal(await authenticated(await after.newPage()),remember);}finally{await after.close();}
+      console.log('PASS browser restart',remember);
     }
     const normal=await login(false);
     const extended=await login(true);
