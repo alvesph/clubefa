@@ -29,6 +29,20 @@
       "when": 1798340390134,
       "tag": "0003_legal",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1798475779435,
+      "tag": "0004_session_mode",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798553518710,
+      "tag": "0005_fan_onboarding",
+      "breakpoints": true
     }
   ]
 }

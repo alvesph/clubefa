@@ -1,6 +1,6 @@
 import * as oidc from 'openid-client';
 import {createRemoteJWKSet,jwtVerify} from 'jose';
-import {origin,issuer,clientId,random} from './security.js';
+import {origin,issuer,clientId,random,sessionStart} from './security.js';
 
 const protocol=issuer+'/protocol/openid-connect/';
 const callback=origin+'/auth/callback';
@@ -23,22 +23,22 @@ export class Provider {
     this.config=config;
     return config;
   }
-  async start(theme:'light'|'dark',locale:'pt-BR'|'en-US'='pt-BR'){
+  async start(theme:'light'|'dark',locale:'pt-BR'|'en-US'='pt-BR',registration=false){
     const config=await this.get();
     const verifier=oidc.randomPKCECodeVerifier(),nonce=random(),state=random();
     const target=oidc.buildAuthorizationUrl(config,{
       redirect_uri:callback,scope:'openid profile email',response_type:'code',state,nonce,
       code_challenge_method:'S256',code_challenge:await oidc.calculatePKCECodeChallenge(verifier),
-      cf_theme:theme,ui_locales:locale,prompt:'login',max_age:'0',
+      cf_theme:theme,ui_locales:locale,prompt:registration?'create':'login',max_age:'0',
     });
-    return {target:target.href,pending:{verifier,nonce,state}};
+    return {target:target.href,pending:{verifier,nonce,state,registration}};
   }
   private tokens(response:oidc.TokenEndpointResponse):Tokens{
     if(!response.refresh_token || !response.access_token || response.token_type.toLowerCase()!=='bearer'
       || !response.expires_in || response.expires_in>300)throw Error('invalid_tokens');
     return {access:response.access_token,refresh:response.refresh_token,until:Date.now()+response.expires_in*1000};
   }
-  async finish(params:URLSearchParams,pending:{state:string;nonce:string;verifier:string}){
+  async finish(params:URLSearchParams,pending:{state:string;nonce:string;verifier:string;registration?:boolean}){
     if(params.get('iss')!==issuer || params.get('state')!==pending.state || !params.get('code')
       || [...params.keys()].some(k=>params.getAll(k).length!==1))throw Error('bad_callback');
     const response=await oidc.authorizationCodeGrant(await this.get(),new URL(callback+'?'+params),{
@@ -48,12 +48,22 @@ export class Provider {
     if(!claims || claims.iss!==issuer || claims.aud!==clientId || claims.azp!==clientId ||
       claims.email_verified!==true || typeof claims.sid!=='string' || !claims.sid || !claims.sub ||
       claims.iat>Date.now()/1000+30 || claims.exp<=Date.now()/1000)throw Error('identity_not_verified');
-    return {tokens:this.tokens(response),subject:claims.sub,sid:claims.sid};
+    let enrollment;
+    if(pending.registration){
+      if(claims.cf_enrollment!==true || claims.cf_remember!==false ||
+         typeof claims.email!=='string' || !/^[a-z0-9_]{1,64}@example[.]invalid$/.test(claims.email) ||
+         typeof claims.cf_handle!=='string' || !/^[a-z0-9_]{3,24}$/.test(claims.cf_handle) ||
+         typeof claims.cf_display!=='string' || !claims.cf_display.trim() || [...claims.cf_display].length>80)
+        throw Error('invalid_enrollment');
+      enrollment={handle:claims.cf_handle,display:claims.cf_display};
+    }
+    return {enrollment,...sessionStart(claims,Math.floor(Date.now()/1000)),tokens:this.tokens(response),subject:claims.sub,sid:claims.sid};
   }
-  async active(tokens:Tokens,subject:string,sid:string){
+  async active(tokens:Tokens,subject:string,sid:string,persistent:boolean){
     const data=await oidc.tokenIntrospection(await this.get(),tokens.access);
     return data.active===true && data.iss===issuer && data.client_id===clientId &&
       (data.aud===clientId || (Array.isArray(data.aud) && data.aud.includes(clientId))) &&
+      (persistent?data.cf_remember===true:data.cf_remember===false||data.cf_remember===undefined) &&
       data.sub===subject && data.sid===sid && typeof data.exp==='number' && data.exp>Date.now()/1000;
   }
   async refresh(tokens:Tokens){

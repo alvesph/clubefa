@@ -4,7 +4,7 @@ const {validWindow,sessionVault,ttl,random,digest}=require('../apps/api/dist/aut
 const {Provider}=require('../apps/api/dist/auth/provider.js');
 test('prazos ociosos e absolutos expiram no limite',()=>{
   assert.equal(ttl.stepUp,300);
-  for(const [level,idle,max] of [['normal',1800,43200],['privileged',600,7200]]){
+  for(const [level,idle,max] of [['normal',1800,43200],['persistent',604800,2592000],['privileged',600,7200]]){
     assert.ok(validWindow(0,0,idle-1,level));
     assert.equal(validWindow(0,0,idle,level),false);
     assert.ok(validWindow(0,max-20,max-1,level));
@@ -92,4 +92,16 @@ test('logout rejects a retired JWKS key after the remote cache expires',async()=
     Date.now=realNow;
     await new Promise((resolve,reject)=>server.close(error=>error?reject(error):resolve()));
   }
+});
+
+test('Remember Me requires a boolean claim and original session start',()=>{
+  const {sessionStart}=require('../apps/api/dist/auth/security.js');
+  const now=3000000,auth_time=now-5;
+  for(const cf_remember of [undefined,null,false,'true',1]){
+    assert.equal(sessionStart({cf_remember,auth_time},now).persistent,false);
+  }
+  const input={auth_time,cf_remember:true};
+  assert.throws(()=>sessionStart(input,now));
+  assert.throws(()=>sessionStart({...input,cf_started:now-2592000},now));
+  assert.deepEqual(sessionStart({...input,cf_started:1000000},now),{issued:1000000,persistent:true});
 });

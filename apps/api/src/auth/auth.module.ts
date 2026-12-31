@@ -13,8 +13,8 @@ function cookie(req:Request,name:string){
   const value=matches[0]?.slice(name.length+1);
   return matches.length===1 && value && /^[a-zA-Z0-9_-]{43}$/.test(value)?value:'';
 }
-function set(res:ServerResponse,name:string,value:string,seconds:number){
-  res.appendHeader('Set-Cookie',name+'='+value+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age='+seconds);
+function set(res:ServerResponse,name:string,value:string,seconds?:number){
+  res.appendHeader('Set-Cookie',name+'='+value+'; Path=/; HttpOnly; Secure; SameSite=Lax'+(seconds===undefined?'':'; Max-Age='+seconds));
 }
 function send(res:ServerResponse,status:number,data:object={}){
   res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});
@@ -48,16 +48,24 @@ class AuthController {
       if(key && !current)set(res,sid,'',0);
       const token=cookie(req,challenge)||random();
       set(res,challenge,token,1800);
-      send(res,200,{authenticated:!!current,csrf:this.sessions.csrf(token)});
+      send(res,200,{authenticated:!!current,registration:process.env.CF_SYNTHETIC_REGISTRATION==='1',csrf:this.sessions.csrf(token)});
     } catch {send(res,503);}
   }
   @Post('login')
   async login(@Req() req:Request,@Res() res:ServerResponse){
+    return this.begin(req,res,false);
+  }
+  @Post('register')
+  async register(@Req() req:Request,@Res() res:ServerResponse){
+    if(process.env.CF_SYNTHETIC_REGISTRATION!=='1')return send(res,404);
+    return this.begin(req,res,true);
+  }
+  private async begin(req:Request,res:ServerResponse,register:boolean){
     if(!this.valid(req) || cookie(req,sid))return send(res,403);
     try {
       if(!await this.limit(req,'login',10))return send(res,429);
-      const {key,target}=await this.sessions.begin(req.body?.theme==='dark'?'dark':'light',req.body?.locale==='en-US'?'en-US':'pt-BR');
-      set(res,flow,key,300);
+      const {key,target}=await this.sessions.begin(req.body?.theme==='dark'?'dark':'light',req.body?.locale==='en-US'?'en-US':'pt-BR',register);
+      set(res,flow,key,register?900:300);
       redirect(res,target);
     } catch {redirect(res,'/entrar?erro=servico');}
   }
@@ -68,7 +76,7 @@ class AuthController {
     try {
       if(!key || !await this.limit(req,'callback',30))return redirect(res,'/entrar?erro=acesso');
       const value=await this.sessions.login(key,new URL(req.url??'',origin).searchParams);
-      set(res,sid,value,1800);
+      set(res,sid,value.cookie,value.maxAge);
       set(res,challenge,random(),1800);
       redirect(res,'/entrar');
     } catch (error) {
@@ -85,7 +93,7 @@ class AuthController {
     try {
       const current=key && await this.sessions.check(key,true);
       if(!current)return send(res,401);
-      set(res,sid,key,Math.min(1800,Number(current.remaining)));
+      set(res,sid,key,current.persistent?Number(current.remaining):undefined);
       send(res,200,{authenticated:true});
     } catch {send(res,503);}
   }

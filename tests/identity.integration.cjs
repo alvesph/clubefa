@@ -43,10 +43,15 @@ before(async () => {
 after(async () => { await Promise.all([runtime?.end(),owner?.end()]); });
 
 test('journal único e hash do SQL versionado após reaplicação', async () => {
-  const expected = ['0000_identity','0001_clubs','0002_auth','0003_legal'].map(name => ({
+  const migrations = [
+    '0000_identity','0001_clubs','0002_auth','0003_legal',
+    '0004_session_mode','0005_fan_onboarding',
+  ];
+  const expected = migrations.map(name => ({
     hash: createHash('sha256').update(readFileSync('apps/api/migrations/'+name+'.sql')).digest('hex'),
   }));
   const {rows} = await owner.query('SELECT hash FROM drizzle.__drizzle_migrations ORDER BY id');
+  assert.equal(new Set(rows.map(row => row.hash)).size,rows.length);
   assert.deepEqual(rows,expected);
 });
 

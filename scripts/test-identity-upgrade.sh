@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 cd "$(dirname "$0")/.."
 p02=${1:?Informe a imagem API P02}
-p03=${2:?Informe a imagem API P03-002}
+p03=${2:?Informe a imagem API da revisão atual}
 [[ $(docker run --rm --network none "$p02" cat packages/contracts/build-id.json) == '"61783a175a62f35220fe"' ]]
 tmp=$(mktemp -d)
 net="cf-upgrade-$(date +%s)-$$"
@@ -96,7 +96,7 @@ health "$net-new" 503
 export MIGRATION_DATABASE_URL="postgresql://clubefa_migrator:$MIGRATION_PASSWORD@$dst/fixture"
 docker run --rm --network "$net" -e MIGRATION_DATABASE_URL "$p03" npm run db:migrate -w @clubefa/api
 unset MIGRATION_DATABASE_URL
-[[ $(sql "$dst" 'SELECT count(*) FROM drizzle.__drizzle_migrations') == 3 ]]
+[[ $(sql "$dst" 'SELECT count(*) FROM drizzle.__drizzle_migrations') == 6 ]]
 health "$net-new" 200
 drift() {
   echo "Teste de incompatibilidade: $1"

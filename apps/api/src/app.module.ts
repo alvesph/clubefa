@@ -1,3 +1,4 @@
+import {OnboardingController} from './identity/onboarding.controller.js';
 import { LegalModule } from './legal/legal.module.js';
 import { legalReadiness } from './legal/readiness.js';
 import { AuthModule } from './auth/auth.module.js';
@@ -42,5 +43,5 @@ export class HealthController {
 @Module({imports:[DatabaseModule],controllers:[HealthController],providers:[DatabaseHealth]})
 export class FoundationModule {}
 
-@Module({imports:[FoundationModule, LegalModule, IdentityModule, ClubsModule, TenancyModule, ...(process.env.SESSION_DATABASE_URL ? [AuthModule] : [])]})
+@Module({controllers:process.env.CF_SYNTHETIC_REGISTRATION==='1'?[OnboardingController]:[],imports:[FoundationModule, LegalModule, IdentityModule, ClubsModule, TenancyModule, ...(process.env.SESSION_DATABASE_URL ? [AuthModule] : [])]})
 export class AppModule {}
