@@ -193,19 +193,46 @@ test('commit de escrita persiste só em A e erro SQL absorvido não simula suces
 test('tabelas de negócio mantêm classificação e nenhuma permissão nova em clubs',async()=>{
   const {rows}=await pool.query(`
     SELECT n.nspname || '.' || c.relname AS name,
-      c.relrowsecurity OR c.relforcerowsecurity AS rls,
+      c.relrowsecurity AS rls, c.relforcerowsecurity AS forced,
+      pg_get_userbyid(c.relowner) AS owner,
       has_schema_privilege(n.oid,'USAGE,CREATE') AS accessible,
       has_any_column_privilege(c.oid,'SELECT,INSERT,UPDATE,REFERENCES') OR
-        has_table_privilege(c.oid,'DELETE,TRUNCATE,TRIGGER') AS granted
+        has_table_privilege(c.oid,'DELETE,TRUNCATE,TRIGGER,MAINTAIN') AS granted
     FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
     WHERE n.nspname IN ('clubs','identity') AND c.relkind='r' ORDER BY 1`);
   assert.deepEqual(rows.map(r=>r.name),['clubs.club','clubs.club_branding','clubs.registry_entry',
-    'identity.external_identity','identity.user_account']);
+    'identity.external_identity','identity.fan_choice','identity.fan_handle','identity.user_account']);
   for(const row of rows){
-    assert.equal(row.rls,false);
+    // Private account choice vs global handle registry. No lab grants in the base gate.
+    const privateChoice=row.name==='identity.fan_choice';
+    assert.equal(row.rls,privateChoice,row.name);
+    assert.equal(row.forced,privateChoice,row.name);
+    if(privateChoice || row.name==='identity.fan_handle'){
+      assert.equal(row.owner,'clubefa_migrator');
+      assert.equal(row.granted,false,row.name);
+    }
     if(row.name.startsWith('clubs.')){
       assert.equal(row.accessible,false);
       assert.equal(row.granted,false);
+    }
+  }
+});
+
+test('preferência privada tem política por conta e o registro global de @ não admite acesso direto',async()=>{
+  const {rows}=await owner.query(`SELECT tablename,policyname,cmd,roles::text,
+      qual IS NOT NULL AS reading,with_check IS NOT NULL AS writing
+    FROM pg_policies WHERE schemaname='identity' AND tablename IN ('fan_choice','fan_handle')`);
+  assert.deepEqual(rows,[{tablename:'fan_choice',policyname:'own_choice',cmd:'ALL',
+    roles:'{clubefa_runtime}',reading:true,writing:true}]);
+  assert.equal((await owner.query('SELECT * FROM identity.fan_choice')).rowCount,0);
+  for(const tenant of ['',a,b]){
+    for(const sql of ['SELECT * FROM identity.fan_choice','SELECT * FROM identity.fan_handle',
+      'INSERT INTO identity.fan_choice DEFAULT VALUES','INSERT INTO identity.fan_handle DEFAULT VALUES',
+      'SELECT * FROM identity.onboarding_catalog']){
+      await direct(actorA,tenant,'select',async c=>{
+        await c.query("SELECT set_config('clubefa.legal_actor',$1,true)",[actorA]);
+        await assert.rejects(c.query(sql),denied);
+      });
     }
   }
 });
