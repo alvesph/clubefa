@@ -134,3 +134,6 @@ P03-005: gate técnico reportado aprovado em `ed440ec71f79d77ecd5b7ee0495197687c
 | Fatia transversal | Estado e janela | Aceite |
 |---|---|---|
 | [P03-005UX](../tasks/P03-005UX.md) — UX/UI de acesso, cadastro e decisões legais | Planejada após priorização funcional, janela exata a aprovar; obrigatória antes de cadastro real/exposição pública, sem reordenar P03-006 a P03-010 | DS, jornadas separadas, temas/idiomas, contraste, responsividade, teclado/NVDA/zoom, revisão de PH e regressões afetadas. Não adiar acessibilidade nas próximas fatias |
+
+## Checkpoint pós-integração — 31/12/2026
+P03-005 [encerrada](https://github.com/alvesph/clubefa/pull/25#issuecomment-8256461659) no escopo sintético, main `16e01f9d9b80e02f3bf67735a645963a513fc5d7`, docs/ai `106a65949b1541486bd996ef018d577ff6d49328`. PH liberou planejamento e execução da P03-006; [plano](../tasks/P03-006.md) propõe busca pública local, inclusão e histórico próprios, validação de aprovação auditada apenas em ensaio isolado, sem privilégio operacional. Aceite do plano e merge documental antes de código. P03-007/008/009/010, P03-005UX, Gates 3/3B e demais decisões permanecem nos limites aprovados; sem exposição, dados reais, cadastro real ou deploy.
