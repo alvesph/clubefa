@@ -57,3 +57,6 @@ Ao finalizar, publicar relatório como comentário no PR de código e comunicar 
 
 ## 7. Execução local com recursos limitados
 Antes de gate pesado, verificar memória/swap e serviços ativos; serializar builds e ensaios; readiness real antes de restore. Não parar laboratórios de PH/desenvolvimento sem aprovação e não remover volumes persistentes. Se script autorizado tiver cleanup de projeto descartável exclusivo, informar previamente. Se falha ambiental, registrar diagnóstico e repetir somente trecho afetado no SHA congelado. Preservar worktrees sujas, consultar SHA documental em checkout independente.
+
+## 8. Checkpoint 31/12/2026 — P03-005
+Candidato `ed440ec71f79d77ecd5b7ee0495197687cb9ceac` (PR #25) validado tecnicamente conforme relatório Copilot e parecer final Claude favorável condicionado. PH aceitou funcionalidade e acessibilidade (quatro verificações manuais), não a estética definitiva. Próxima ação exclusiva: formalizar e obter autorização de integração, sem reexecutar gates já comprovados. P03-006 permanece bloqueada até merge e liberação específica. [Tarefa](../tasks/P03-005.md), [limites](p03-005-readiness-plan.md), [UX futura](../tasks/P03-005UX.md). Sem cadastro real, deploy ou habilitação de persistência fora do laboratório.

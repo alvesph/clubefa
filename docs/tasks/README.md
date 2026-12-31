@@ -12,7 +12,8 @@ Uma tarefa por vez. Os estados abaixo refletem o checkpoint registrado; consulta
 | [P03-003](P03-003.md) | Política e isolamento multi-tenant | Integrada · PR #10 |
 | [P03-004](P03-004.md) | Autenticação, sessão e MFA | Encerrada no escopo isolado · [PR #15](https://github.com/alvesph/clubefa/pull/15#issuecomment-8110059891) integrado; PR #16 em docs/ai; gates de retorno preservados |
 | [P03-004A](P03-004A.md) | Legal & Privacy antes do cadastro | Encerrada no escopo isolado · [PR #19](https://github.com/alvesph/clubefa/pull/19#issuecomment-8133618912) integrado |
-| [P03-005](P03-005.md) | Cadastro breve do torcedor | Implementação incremental sintética autorizada; cadastro real bloqueado até gates |
+| [P03-005](P03-005.md) | Cadastro breve do torcedor | Gate técnico reportado aprovado; PH aceitou funcionalidade e acessibilidade; aguardando integração autorizada; cadastro real bloqueado |
+| [P03-005UX](P03-005UX.md) | Refinamento UX/UI transversal de acesso/cadastro | Planejada, janela a aprovar, antes de cadastro real/exposição; não altera sequência funcional |
 | [P03-006](P03-006.md) | Busca de clubes e solicitação de inclusão | Fase 3 · bloqueado |
 | [P03-007](P03-007.md) | Solicitação e verificação de propriedade | Fase 3 · bloqueado |
 | [P03-008](P03-008.md) | Equipe, convites e marca | Fase 3 · bloqueado |
@@ -26,3 +27,5 @@ Próxima ação exclusiva: implementar P03-005 no laboratório sintético, [plan
 Checkpoint 26/12: P03-004 encerrada ([registro](https://github.com/alvesph/clubefa/pull/15#issuecomment-8110059891)); main `5d4d9780cb0b1794bee83150f7cfe465b63a9299`, docs/ai `1c738fd6d582f29b0f411ecddc49500309b5374a`. P03-004A plano aprovado, implementação após merge documental; P03-005 bloqueada e gates de retorno preservados.
 
 Checkpoint 27/12: P03-004A integrada e aceita, main `98343b6b6b82ba3f59b6cce9ab7647f16529cb4d`; referência documental de execução `9ca9ef025a3346471072e77f4d6f14670b59330a`; [encerramento](https://github.com/alvesph/clubefa/pull/19#issuecomment-8133618912). P03-005 ainda não iniciada.
+
+Checkpoint 31/12: **formalização e autorização de merge do PR #25** no candidato `ed440ec71f79d77ecd5b7ee0495197687cb9ceac`; P03-006 aguarda integração e liberação específica. [Tarefa P03-005](P03-005.md), [gates de retorno](../engineering/p03-005-readiness-plan.md), [P03-005UX](P03-005UX.md). Gate 3 aberto e demais gates preservados.

@@ -31,3 +31,10 @@ SHA documental usado nos três primeiros relatórios: d6525447d2e1519a0a40b871fd
 |---|---|---|---|
 | P03-004A | `a25f7fe9712fd548c295f5626f799317adf068f3` | [Aceite PH](https://github.com/alvesph/clubefa/pull/19#issuecomment-8132339387) · [PR #19](https://github.com/alvesph/clubefa/pull/19) | Gate consolidado e complemento reportados aprovados; PH confirmou visual, NVDA, zoom; Claude revisão condicionada; evidências anteriores de backend/restore identificadas por SHA. |
 | P03-004A final | `7a7dfd7fd0451b3cbc082f12f3b0ad113f6a6105` | [Correções e validação dirigida](https://github.com/alvesph/clubefa/pull/19#issuecomment-8133488105) · [GitGuardian](https://github.com/alvesph/clubefa/pull/19/checks?check_run_id=161387060213) · [Encerramento](https://github.com/alvesph/clubefa/pull/19#issuecomment-8133618912) | Merge autorizado e confirmado `98343b6b6b82ba3f59b6cce9ab7647f16529cb4d`, árvore idêntica ao candidato. Docs de execução `9ca9ef025a3346471072e77f4d6f14670b59330a`. Sem reexecução independente por ChatGPT; gate 3 ainda aberto, sem deploy/dados reais. |
+
+## Checkpoint P03-005 — 31/12/2026
+
+| Tarefa | Código | Evidência | Estado |
+|---|---|---|---|
+| P03-005 — aceite funcional | `eb3a503e4b5950e6b2f301359dfc8fdf8236112d` | [Laboratório e Chromium](https://github.com/alvesph/clubefa/pull/25#issuecomment-8198261311) · [Retorno PH](https://github.com/alvesph/clubefa/pull/25#issuecomment-8200006013) | Funcional aceito; UX definitiva não aprovada |
+| P03-005 — gate final | `ed440ec71f79d77ecd5b7ee0495197687cb9ceac` | [PR #25](https://github.com/alvesph/clubefa/pull/25) · [checkpoint](../tasks/P03-005.md) | Compose e restore aprovados conforme relatório Copilot (17 identidade, 15 tenancy); GitGuardian reportado aprovado. Evidência anterior não afetada de `ecc59610aaf5364c14128bd7c3474e47826c74da`. Claude favorável condicionado. PH aprovou quatro verificações manuais de acessibilidade em 31/12. Sem reexecução por ChatGPT, merge de código pendente. |
